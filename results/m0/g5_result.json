@@ -1,0 +1,214 @@
+{
+  "G5.A@v1[psu_shared.load_w]": {
+    "pass": true,
+    "got": {
+      "n_exec": 20,
+      "n_obs": 21,
+      "min": 15.0,
+      "max": 55.0,
+      "seen": [
+        15.0,
+        17.0,
+        19.0,
+        21.0,
+        23.0,
+        25.0,
+        27.0,
+        29.0,
+        31.0,
+        33.0,
+        35.0,
+        37.0,
+        39.0,
+        41.0,
+        43.0,
+        45.0,
+        47.0,
+        49.0,
+        51.0,
+        55.0
+      ]
+    },
+    "want": {
+      "n": 20,
+      "min": 15.0,
+      "max": 55.0
+    }
+  },
+  "G5.A@v1[psu_shared.capacity_w]": {
+    "pass": true,
+    "got": {
+      "n_exec": 20,
+      "n_obs": 20,
+      "min": 100.0,
+      "max": 100.0,
+      "seen": [
+        100.0
+      ]
+    },
+    "want": {
+      "n": 20,
+      "min": 100.0,
+      "max": 100.0
+    }
+  },
+  "G5.A@v1[cooling_a.availability]": {
+    "pass": true,
+    "got": {
+      "n_exec": 20,
+      "n_obs": 20,
+      "min": "available",
+      "max": "degraded",
+      "seen": [
+        "available",
+        "degraded"
+      ]
+    },
+    "want": {
+      "n": 20,
+      "seen": [
+        "available",
+        "degraded"
+      ]
+    }
+  },
+  "G5.A@v1[cooling_a.maintenance]": {
+    "pass": true,
+    "got": {
+      "n_exec": 20,
+      "n_obs": 20,
+      "min": "none",
+      "max": "none",
+      "seen": [
+        "none"
+      ]
+    },
+    "want": {
+      "n": 20,
+      "seen": [
+        "none"
+      ]
+    }
+  },
+  "G5.A@v1[cooling_a.permission]": {
+    "pass": true,
+    "got": {
+      "n_exec": 20,
+      "n_obs": 20,
+      "min": "granted",
+      "max": "granted",
+      "seen": [
+        "granted"
+      ]
+    },
+    "want": {
+      "n": 20,
+      "seen": [
+        "granted"
+      ]
+    }
+  },
+  "G5.A@v1[cooling_a.mode]": {
+    "pass": true,
+    "got": {
+      "n_exec": 20,
+      "n_obs": 20,
+      "min": "eco",
+      "max": "normal",
+      "seen": [
+        "eco",
+        "normal"
+      ]
+    },
+    "want": {
+      "n": 20,
+      "seen": [
+        "eco",
+        "normal"
+      ]
+    }
+  },
+  "G5.A@v1[grid_feed.state]": {
+    "pass": true,
+    "got": {
+      "n_exec": 20,
+      "n_obs": 20,
+      "min": "stable",
+      "max": "stable",
+      "seen": [
+        "stable"
+      ]
+    },
+    "want": {
+      "n": 20,
+      "seen": [
+        "stable"
+      ]
+    }
+  },
+  "G5.duplicate_observation_does_not_inflate_count": {
+    "pass": true,
+    "n_obs": 21,
+    "n_exec": 20
+  },
+  "G5.failed_nullvalue_otherversion_othersprocedure_excluded": {
+    "pass": true,
+    "leaked": [],
+    "evidence_count": 20
+  },
+  "G5.max_not_90_or_95_or_70": {
+    "pass": true,
+    "max": 55.0
+  },
+  "G5.categorical_excludes_overdrive_and_boost": {
+    "pass": true,
+    "seen": [
+      "eco",
+      "normal"
+    ]
+  },
+  "G5.other_version_has_own_history_only": {
+    "pass": true,
+    "load": {
+      "type": "numeric",
+      "unit": "W",
+      "n_exec": 1,
+      "n_obs": 1,
+      "min": 95.0,
+      "max": 95.0,
+      "seen": [
+        95.0
+      ],
+      "evidence": [
+        "A2-e001"
+      ]
+    },
+    "mode_seen": [
+      "boost"
+    ]
+  },
+  "G5.shared_property_scoped_per_procedure": {
+    "pass": true,
+    "B": {
+      "type": "numeric",
+      "unit": "W",
+      "n_exec": 5,
+      "n_obs": 5,
+      "min": 70.0,
+      "max": 70.0,
+      "seen": [
+        70.0
+      ],
+      "evidence": [
+        "B1-e001",
+        "B1-e002",
+        "B1-e003",
+        "B1-e004",
+        "B1-e005"
+      ]
+    }
+  },
+  "G5.unknown_version_empty": {
+    "pass": true
+  }
+}

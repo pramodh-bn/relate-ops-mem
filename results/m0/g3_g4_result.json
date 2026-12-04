@@ -1,0 +1,142 @@
+{
+  "G3.closure_A_v1_equals_hand": {
+    "pass": true,
+    "got": [
+      "cooling_a.availability",
+      "cooling_a.maintenance",
+      "cooling_a.mode",
+      "cooling_a.permission",
+      "grid_feed.state",
+      "psu_shared.capacity_w",
+      "psu_shared.load_w"
+    ],
+    "want": [
+      "cooling_a.availability",
+      "cooling_a.maintenance",
+      "cooling_a.mode",
+      "cooling_a.permission",
+      "grid_feed.state",
+      "psu_shared.capacity_w",
+      "psu_shared.load_w"
+    ]
+  },
+  "G3.unrelated_excluded": {
+    "pass": true,
+    "leaked": []
+  },
+  "G3.path[psu_shared.load_w]": {
+    "pass": true,
+    "got": [
+      "A@v1",
+      "cooling_a",
+      "psu_shared",
+      "psu_shared.load_w"
+    ],
+    "want": [
+      "A@v1",
+      "cooling_a",
+      "psu_shared",
+      "psu_shared.load_w"
+    ]
+  },
+  "G3.path[grid_feed.state]": {
+    "pass": true,
+    "got": [
+      "A@v1",
+      "cooling_a",
+      "psu_shared",
+      "grid_feed",
+      "grid_feed.state"
+    ],
+    "want": [
+      "A@v1",
+      "cooling_a",
+      "psu_shared",
+      "grid_feed",
+      "grid_feed.state"
+    ]
+  },
+  "G3.path[cooling_a.mode]": {
+    "pass": true,
+    "got": [
+      "A@v1",
+      "cooling_a",
+      "cooling_a.mode"
+    ],
+    "want": [
+      "A@v1",
+      "cooling_a",
+      "cooling_a.mode"
+    ]
+  },
+  "G3.path_relationship_types[grid_feed.state]": {
+    "pass": true,
+    "got": [
+      "ACTUATES",
+      "DEPENDS_ON",
+      "DEPENDS_ON",
+      "HAS_PROPERTY"
+    ]
+  },
+  "G3.closure_B_v1_equals_hand": {
+    "pass": true,
+    "got": [
+      "aux_b.temp",
+      "grid_feed.state",
+      "psu_shared.capacity_w",
+      "psu_shared.load_w",
+      "pump_b.speed"
+    ],
+    "want": [
+      "aux_b.temp",
+      "grid_feed.state",
+      "psu_shared.capacity_w",
+      "psu_shared.load_w",
+      "pump_b.speed"
+    ]
+  },
+  "G3.multi_hop_depth_ge_2_DEPENDS_ON": {
+    "pass": true
+  },
+  "G3.closure_unknown_procedure_empty": {
+    "pass": true
+  },
+  "G4.contract_reads_A_v1": {
+    "pass": true,
+    "got": [
+      "cooling_a.availability",
+      "cooling_a.maintenance",
+      "cooling_a.permission"
+    ]
+  },
+  "G4.unread_A_v1_equals_hand": {
+    "pass": true,
+    "got": [
+      "cooling_a.mode",
+      "grid_feed.state",
+      "psu_shared.capacity_w",
+      "psu_shared.load_w"
+    ],
+    "want": [
+      "cooling_a.mode",
+      "grid_feed.state",
+      "psu_shared.capacity_w",
+      "psu_shared.load_w"
+    ]
+  },
+  "G4.unread_B_v1_equals_hand": {
+    "pass": true,
+    "got": [
+      "aux_b.temp",
+      "grid_feed.state",
+      "psu_shared.capacity_w",
+      "psu_shared.load_w"
+    ],
+    "want": [
+      "aux_b.temp",
+      "grid_feed.state",
+      "psu_shared.capacity_w",
+      "psu_shared.load_w"
+    ]
+  }
+}

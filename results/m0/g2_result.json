@@ -1,0 +1,63 @@
+{
+  "directory": {
+    "counts_match": true,
+    "ids_match": true,
+    "counts": {
+      "ProcedureVersion": 3,
+      "Component": 6,
+      "Property": 10,
+      "Execution": 28,
+      "Observation": 166,
+      "ContractVersion": 2,
+      "Predicate": 4,
+      "rel_total": 387
+    }
+  },
+  "single_file": {
+    "counts_match": true,
+    "ids_match": true,
+    "counts": {
+      "ProcedureVersion": 3,
+      "Component": 6,
+      "Property": 10,
+      "Execution": 28,
+      "Observation": 166,
+      "ContractVersion": 2,
+      "Predicate": 4,
+      "rel_total": 387
+    }
+  },
+  "read_only_after_exit_single_file": {
+    "rc": 0,
+    "out": "{\"counts\": {\"ProcedureVersion\": 3, \"Component\": 6, \"Property\": 10, \"Execution\": 28, \"Observation\": 166, \"ContractVersion\": 2, \"Predicate\": 4, \"rel_total\": 387}}"
+  },
+  "crash": {
+    "counts_match": true,
+    "ids_match": true,
+    "counts": {
+      "ProcedureVersion": 3,
+      "Component": 6,
+      "Property": 10,
+      "Execution": 28,
+      "Observation": 166,
+      "ContractVersion": 2,
+      "Predicate": 4,
+      "rel_total": 387
+    }
+  },
+  "crash_no_close_dir": {
+    "writer_rc": 0,
+    "reader_rc": 0,
+    "match": true
+  },
+  "second_writer_while_held": {
+    "rc": 1,
+    "stderr": "relate.exceptions.OperationalError: storage locked: \\\\?\\D:\\Workspace\\relate-ops-mem\\results\\m0\\stores\\g2_hold\\.relate.writer"
+  },
+  "read_only_while_held_dir": {
+    "rc": 0,
+    "stdout": "{\"counts\": {\"ProcedureVersion\": 0, \"Component\": 0, \"Property\": 0, \"Execution\": 0, \"Observation\": 0, \"ContractVersion\": 0, \"Predicate\": 0, \"rel_total\": 0}}",
+    "stderr": ""
+  },
+  "overall_required_ok": true
+}

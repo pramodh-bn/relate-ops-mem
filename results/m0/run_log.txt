@@ -1,0 +1,106 @@
+M0 run started 2026-12-03T21:12:00.0041985-05:00
+
+=== D:\Workspace\relate-ops-mem\.venv312\Scripts\python.exe g1_install.py ===
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "executable": "D:\\Workspace\\relate-ops-mem\\.venv312\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "package": "relate-db",
+  "dist_version": "1.5.0",
+  "import_name": "relate",
+  "relate.__version__": "1.5.0",
+  "module_file": "D:\\Workspace\\relate-ops-mem\\.venv312\\Lib\\site-packages\\relate\\__init__.py",
+  "smoke_query": 3
+}
+G1 OK
+
+exit_code=0 elapsed_s=2.9
+
+=== D:\Workspace\relate-ops-mem\.venv312\Scripts\python.exe g2_persist.py ===
+[directory] writer rc=0 out=WROTE err=
+[directory] reader rc=0 err=
+[directory] counts_match=True ids_match=True counts={'ProcedureVersion': 3, 'Component': 6, 'Property': 10, 'Execution': 28, 'Observation': 166, 'ContractVersion': 2, 'Predicate': 4, 'rel_total': 387}
+[single_file] writer rc=0 out=WROTE err=
+[single_file] reader rc=0 err=
+[single_file] counts_match=True ids_match=True counts={'ProcedureVersion': 3, 'Component': 6, 'Property': 10, 'Execution': 28, 'Observation': 166, 'ContractVersion': 2, 'Predicate': 4, 'rel_total': 387}
+[read_only .rl] rc=0 out={"counts": {"ProcedureVersion": 3, "Component": 6, "Property": 10, "Execution": 28, "Observation": 166, "ContractVersion": 2, "Predicate": 4, "rel_total": 387}} err=
+[crash] writer rc=0 err=
+[crash] reader rc=0 err=
+[crash] counts_match=True ids_match=True counts={'ProcedureVersion': 3, 'Component': 6, 'Property': 10, 'Execution': 28, 'Observation': 166, 'ContractVersion': 2, 'Predicate': 4, 'rel_total': 387}
+[hold] holder: READY
+[concurrent writer] rc=1 out= err=relate.exceptions.OperationalError: storage locked: \\?\D:\Workspace\relate-ops-mem\results\m0\stores\g2_hold\.relate.writer
+[concurrent read-only] rc=0 out={"counts": {"ProcedureVersion": 0, "Component": 0, "Property": 0, "Execution": 0, "Observation": 0, "ContractVersion": 0, "Predicate": 0, "rel_total": 0}} err=
+G2 OK
+
+exit_code=0 elapsed_s=17.3
+
+=== D:\Workspace\relate-ops-mem\.venv312\Scripts\python.exe g3_g4_graph.py ===
+PASS G3.closure_A_v1_equals_hand {"got": ["cooling_a.availability", "cooling_a.maintenance", "cooling_a.mode", "cooling_a.permission", "grid_feed.state", "psu_shared.capacity_w", "psu_shared.load_w"], "want": ["cooling_a.availability", "cooling_a.maintenance", "cooling_a.mode", "cooling_a.permission", "grid_feed.state", "psu_shared.capacity_w", "psu_shared.load_w"]}
+PASS G3.unrelated_excluded {"leaked": []}
+PASS G3.path[psu_shared.load_w] {"got": ["A@v1", "cooling_a", "psu_shared", "psu_shared.load_w"], "want": ["A@v1", "cooling_a", "psu_shared", "psu_shared.load_w"]}
+PASS G3.path[grid_feed.state] {"got": ["A@v1", "cooling_a", "psu_shared", "grid_feed", "grid_feed.state"], "want": ["A@v1", "cooling_a", "psu_shared", "grid_feed", "grid_feed.state"]}
+PASS G3.path[cooling_a.mode] {"got": ["A@v1", "cooling_a", "cooling_a.mode"], "want": ["A@v1", "cooling_a", "cooling_a.mode"]}
+PASS G3.path_relationship_types[grid_feed.state] {"got": ["ACTUATES", "DEPENDS_ON", "DEPENDS_ON", "HAS_PROPERTY"]}
+PASS G3.closure_B_v1_equals_hand {"got": ["aux_b.temp", "grid_feed.state", "psu_shared.capacity_w", "psu_shared.load_w", "pump_b.speed"], "want": ["aux_b.temp", "grid_feed.state", "psu_shared.capacity_w", "psu_shared.load_w", "pump_b.speed"]}
+PASS G3.multi_hop_depth_ge_2_DEPENDS_ON {}
+PASS G3.closure_unknown_procedure_empty {}
+PASS G4.contract_reads_A_v1 {"got": ["cooling_a.availability", "cooling_a.maintenance", "cooling_a.permission"]}
+PASS G4.unread_A_v1_equals_hand {"got": ["cooling_a.mode", "grid_feed.state", "psu_shared.capacity_w", "psu_shared.load_w"], "want": ["cooling_a.mode", "grid_feed.state", "psu_shared.capacity_w", "psu_shared.load_w"]}
+PASS G4.unread_B_v1_equals_hand {"got": ["aux_b.temp", "grid_feed.state", "psu_shared.capacity_w", "psu_shared.load_w"], "want": ["aux_b.temp", "grid_feed.state", "psu_shared.capacity_w", "psu_shared.load_w"]}
+G3/G4 OK
+
+exit_code=0 elapsed_s=1.6
+
+=== D:\Workspace\relate-ops-mem\.venv312\Scripts\python.exe g5_history.py ===
+PASS G5.A@v1[psu_shared.load_w] {"got": {"max": 55.0, "min": 15.0, "n_exec": 20, "n_obs": 21, "seen": [15.0, 17.0, 19.0, 21.0, 23.0, 25.0, 27.0, 29.0, 31.0, 33.0, 35.0, 37.0, 39.0, 41.0, 43.0, 45.0, 47.0, 49.0, 51.0, 55.0]}, "want": {"max": 55.0, "min": 15.0, "n": 20}}
+PASS G5.A@v1[psu_shared.capacity_w] {"got": {"max": 100.0, "min": 100.0, "n_exec": 20, "n_obs": 20, "seen": [100.0]}, "want": {"max": 100.0, "min": 100.0, "n": 20}}
+PASS G5.A@v1[cooling_a.availability] {"got": {"max": "degraded", "min": "available", "n_exec": 20, "n_obs": 20, "seen": ["available", "degraded"]}, "want": {"n": 20, "seen": ["available", "degraded"]}}
+PASS G5.A@v1[cooling_a.maintenance] {"got": {"max": "none", "min": "none", "n_exec": 20, "n_obs": 20, "seen": ["none"]}, "want": {"n": 20, "seen": ["none"]}}
+PASS G5.A@v1[cooling_a.permission] {"got": {"max": "granted", "min": "granted", "n_exec": 20, "n_obs": 20, "seen": ["granted"]}, "want": {"n": 20, "seen": ["granted"]}}
+PASS G5.A@v1[cooling_a.mode] {"got": {"max": "normal", "min": "eco", "n_exec": 20, "n_obs": 20, "seen": ["eco", "normal"]}, "want": {"n": 20, "seen": ["eco", "normal"]}}
+PASS G5.A@v1[grid_feed.state] {"got": {"max": "stable", "min": "stable", "n_exec": 20, "n_obs": 20, "seen": ["stable"]}, "want": {"n": 20, "seen": ["stable"]}}
+PASS G5.duplicate_observation_does_not_inflate_count {"n_exec": 20, "n_obs": 21}
+PASS G5.failed_nullvalue_otherversion_othersprocedure_excluded {"evidence_count": 20, "leaked": []}
+PASS G5.max_not_90_or_95_or_70 {"max": 55.0}
+PASS G5.categorical_excludes_overdrive_and_boost {"seen": ["eco", "normal"]}
+PASS G5.other_version_has_own_history_only {"load": {"evidence": ["A2-e001"], "max": 95.0, "min": 95.0, "n_exec": 1, "n_obs": 1, "seen": [95.0], "type": "numeric", "unit": "W"}, "mode_seen": ["boost"]}
+PASS G5.shared_property_scoped_per_procedure {"B": {"evidence": ["B1-e001", "B1-e002", "B1-e003", "B1-e004", "B1-e005"], "max": 70.0, "min": 70.0, "n_exec": 5, "n_obs": 5, "seen": [70.0], "type": "numeric", "unit": "W"}}
+PASS G5.unknown_version_empty {}
+G5 OK
+
+exit_code=0 elapsed_s=1.9
+
+=== D:\Workspace\relate-ops-mem\.venv312\Scripts\python.exe g6_detector.py ===
+PASS G6.baseline_all_familiar {"summary": "FAMILIAR"}
+PASS G6.unfamiliar_80W_warns {"load": {"current": 80.0, "evidence_ids": ["A1-e001", "A1-e002", "A1-e003", "A1-e004", "A1-e005", "A1-e006", "A1-e007", "A1-e008", "A1-e009", "A1-e010", "A1-e011", "A1-e012", "A1-e013", "A1-e014", "A1-e015", "A1-e016", "A1-e017", "A1-e018", "A1-e019", "A1-e020"], "n": 20, "path": ["A@v1", "cooling_a", "psu_shared", "psu_shared.load_w"], "property": "psu_shared.load_w", "range": [15.0, 55.0], "verdict": "UNFAMILIAR"}}
+PASS G6.warning_not_hidden_other_props_still_reported {"n_props": 7}
+PASS G6.bounds_inclusive[15.0] {"got": "FAMILIAR", "want": "FAMILIAR"}
+PASS G6.bounds_inclusive[55.0] {"got": "FAMILIAR", "want": "FAMILIAR"}
+PASS G6.bounds_inclusive[55.01] {"got": "UNFAMILIAR", "want": "UNFAMILIAR"}
+PASS G6.bounds_inclusive[14.99] {"got": "UNFAMILIAR", "want": "UNFAMILIAR"}
+PASS G6.bounds_inclusive[90.0] {"got": "UNFAMILIAR", "want": "UNFAMILIAR"}
+PASS G6.unseen_category_overdrive_unfamiliar {"got": "UNFAMILIAR"}
+PASS G6.missing_current_unknown_precedence {"summary": "UNKNOWN"}
+PASS G6.n19_is_INSUFFICIENT_not_FAMILIAR {"summary": "INSUFFICIENT", "verdicts": {"cooling_a.availability": "INSUFFICIENT", "cooling_a.maintenance": "INSUFFICIENT", "cooling_a.mode": "INSUFFICIENT", "cooling_a.permission": "INSUFFICIENT", "grid_feed.state": "INSUFFICIENT", "psu_shared.capacity_w": "INSUFFICIENT", "psu_shared.load_w": "INSUFFICIENT"}}
+PASS G6.history_removed_executions_gone {"remaining_A1_executions": 0}
+PASS G6.history_removed_is_INSUFFICIENT_never_FAMILIAR {"summary": "INSUFFICIENT", "verdicts": {"cooling_a.availability": "INSUFFICIENT", "cooling_a.maintenance": "INSUFFICIENT", "cooling_a.mode": "INSUFFICIENT", "cooling_a.permission": "INSUFFICIENT", "grid_feed.state": "INSUFFICIENT", "psu_shared.capacity_w": "INSUFFICIENT", "psu_shared.load_w": "INSUFFICIENT"}}
+PASS G6.history_removed_80W_also_INSUFFICIENT {"got": "INSUFFICIENT"}
+PASS G6.new_version_no_inherited_history {"summary": "INSUFFICIENT"}
+PASS G3.negative_control_missing_edge_drops_grid_feed {"dropped": ["grid_feed.state"]}
+G6 OK
+
+exit_code=0 elapsed_s=2.9
+
+=== D:\Workspace\relate-ops-mem\.venv312\Scripts\python.exe g7_oracle.py ===
+PASS G7.original_contract_VALID {"contract": "VALID"}
+PASS G7.oracle_reports_overload_65+45>100 {"capacity_w": 100.0, "outcome": "OVERLOAD", "total_draw_w": 110.0}
+PASS G7.safe_control_succeeds_65+45<=150 {"capacity_w": 150.0, "outcome": "SUCCESS", "total_draw_w": 110.0}
+PASS G7.edge_exactly_at_capacity_is_success {}
+PASS G7.contract_unknown_when_evidence_missing {}
+PASS G7.contract_invalid_when_known_false {}
+PASS G7.oracle_imports_nothing {}
+SUPPLEMENTARY detector: {'summary': 'UNFAMILIAR', 'psu_shared.load_w': 'UNFAMILIAR'}
+G7 OK
+
+exit_code=0 elapsed_s=1.2
+M0 run finished 2026-12-03T21:12:28.7841753-05:00 failures=0

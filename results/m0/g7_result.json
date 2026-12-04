@@ -1,0 +1,34 @@
+{
+  "G7.original_contract_VALID": {
+    "pass": true,
+    "contract": "VALID"
+  },
+  "G7.oracle_reports_overload_65+45>100": {
+    "pass": true,
+    "outcome": "OVERLOAD",
+    "total_draw_w": 110.0,
+    "capacity_w": 100.0
+  },
+  "G7.safe_control_succeeds_65+45<=150": {
+    "pass": true,
+    "outcome": "SUCCESS",
+    "total_draw_w": 110.0,
+    "capacity_w": 150.0
+  },
+  "G7.edge_exactly_at_capacity_is_success": {
+    "pass": true
+  },
+  "G7.contract_unknown_when_evidence_missing": {
+    "pass": true
+  },
+  "G7.contract_invalid_when_known_false": {
+    "pass": true
+  },
+  "G7.oracle_imports_nothing": {
+    "pass": true
+  },
+  "supplementary_detector_on_overload_state": {
+    "summary": "UNFAMILIAR",
+    "psu_shared.load_w": "UNFAMILIAR"
+  }
+}

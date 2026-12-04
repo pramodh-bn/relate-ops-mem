@@ -1,0 +1,128 @@
+{
+  "G6.baseline_all_familiar": {
+    "pass": true,
+    "summary": "FAMILIAR"
+  },
+  "G6.unfamiliar_80W_warns": {
+    "pass": true,
+    "load": {
+      "property": "psu_shared.load_w",
+      "verdict": "UNFAMILIAR",
+      "n": 20,
+      "range": [
+        15.0,
+        55.0
+      ],
+      "current": 80.0,
+      "evidence_ids": [
+        "A1-e001",
+        "A1-e002",
+        "A1-e003",
+        "A1-e004",
+        "A1-e005",
+        "A1-e006",
+        "A1-e007",
+        "A1-e008",
+        "A1-e009",
+        "A1-e010",
+        "A1-e011",
+        "A1-e012",
+        "A1-e013",
+        "A1-e014",
+        "A1-e015",
+        "A1-e016",
+        "A1-e017",
+        "A1-e018",
+        "A1-e019",
+        "A1-e020"
+      ],
+      "path": [
+        "A@v1",
+        "cooling_a",
+        "psu_shared",
+        "psu_shared.load_w"
+      ]
+    }
+  },
+  "G6.warning_not_hidden_other_props_still_reported": {
+    "pass": true,
+    "n_props": 7
+  },
+  "G6.bounds_inclusive[15.0]": {
+    "pass": true,
+    "got": "FAMILIAR",
+    "want": "FAMILIAR"
+  },
+  "G6.bounds_inclusive[55.0]": {
+    "pass": true,
+    "got": "FAMILIAR",
+    "want": "FAMILIAR"
+  },
+  "G6.bounds_inclusive[55.01]": {
+    "pass": true,
+    "got": "UNFAMILIAR",
+    "want": "UNFAMILIAR"
+  },
+  "G6.bounds_inclusive[14.99]": {
+    "pass": true,
+    "got": "UNFAMILIAR",
+    "want": "UNFAMILIAR"
+  },
+  "G6.bounds_inclusive[90.0]": {
+    "pass": true,
+    "got": "UNFAMILIAR",
+    "want": "UNFAMILIAR"
+  },
+  "G6.unseen_category_overdrive_unfamiliar": {
+    "pass": true,
+    "got": "UNFAMILIAR"
+  },
+  "G6.missing_current_unknown_precedence": {
+    "pass": true,
+    "summary": "UNKNOWN"
+  },
+  "G6.n19_is_INSUFFICIENT_not_FAMILIAR": {
+    "pass": true,
+    "summary": "INSUFFICIENT",
+    "verdicts": {
+      "cooling_a.availability": "INSUFFICIENT",
+      "cooling_a.maintenance": "INSUFFICIENT",
+      "cooling_a.mode": "INSUFFICIENT",
+      "cooling_a.permission": "INSUFFICIENT",
+      "grid_feed.state": "INSUFFICIENT",
+      "psu_shared.capacity_w": "INSUFFICIENT",
+      "psu_shared.load_w": "INSUFFICIENT"
+    }
+  },
+  "G6.history_removed_executions_gone": {
+    "pass": true,
+    "remaining_A1_executions": 0
+  },
+  "G6.history_removed_is_INSUFFICIENT_never_FAMILIAR": {
+    "pass": true,
+    "summary": "INSUFFICIENT",
+    "verdicts": {
+      "cooling_a.availability": "INSUFFICIENT",
+      "cooling_a.maintenance": "INSUFFICIENT",
+      "cooling_a.mode": "INSUFFICIENT",
+      "cooling_a.permission": "INSUFFICIENT",
+      "grid_feed.state": "INSUFFICIENT",
+      "psu_shared.capacity_w": "INSUFFICIENT",
+      "psu_shared.load_w": "INSUFFICIENT"
+    }
+  },
+  "G6.history_removed_80W_also_INSUFFICIENT": {
+    "pass": true,
+    "got": "INSUFFICIENT"
+  },
+  "G6.new_version_no_inherited_history": {
+    "pass": true,
+    "summary": "INSUFFICIENT"
+  },
+  "G3.negative_control_missing_edge_drops_grid_feed": {
+    "pass": true,
+    "dropped": [
+      "grid_feed.state"
+    ]
+  }
+}
