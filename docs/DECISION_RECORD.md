@@ -2,3 +2,24 @@
 Status: proposed baseline authorized for M0 only; owner approval needed after gate.
 Accepted: advisory familiarity, exact procedure-version partition, n_min=20, Relate closure and aggregation, independent contracts, human refinement, independent synthetic oracle, H0 mandatory, C-prime equivalence, raw null results. Rejected: automatic rule synthesis, safety claims, graph superiority claims, fourth conceptual review, mandatory hardware/LLM, reuse of unverified triage workspace. Simulator is evaluation-only, not a customer prerequisite.
 Pack-author defaults requiring owner review before preregistration: 60-second freshness, summary precedence, synthetic distributions/seeds, H0 shared-property fixture, warning-only metric excluding abstentions, stop precedence, separate contract/procedure versions. No threshold tuning after evaluation. Record deviations with date, reason, impact and owner approval. M0 failures are not permission to replace Relate with another DB.
+
+# ADR-002 — M0 accepted; environment and M1 decisions (2026-12-03, owner approved)
+M0 accepted: all gates G1–G8 accepted at report level (commit d850a81). Environment: native Windows primary; Python 3.12.10; relate-db==1.5.0; Linux reproducibility deferred. G7 interpretation confirmed: 65 W load + 45 W demand vs 150 W capacity is the safe control.
+M1 owner decisions (source: .kiro/specs/m1-simulator-fixtures/requirements.md, "Owner Decisions"):
+1. Oracle precedence OVERLOAD > THERMAL_FAILURE > VERSION_INCOMPATIBLE > SUCCESS; private oracle record keeps all triggered conditions.
+2. Procedure 2 history load shift +10 W gives 25–100 W, no clipping.
+3. Version distributions and compatibility laws retained; low procedure-2 success rate intentional; report attempts/successes/failures/selection bias; no seed resampling.
+4. Fixed UTC simulated clock, origin 2026-01-01T00:00:00Z; executions 120 s apart; observations 5 s before action; all history before evaluation; freshness 60 s.
+5. Masked observations: explicit null with masked=true; originals never detector-visible.
+6. H0: other procedure's history in same topology; shared property IDs only; matched own and foreign histories with equal distinct eligible successful counts per property; conflicts excluded; deterministic matching fixed before evaluation; no fabricated property mappings.
+7. Incremental harm recall = harmful contract-VALID cases with >=1 UNFAMILIAR property / harmful contract-VALID cases; UNKNOWN/INSUFFICIENT are not novelty detection; H0 ties do not establish superiority.
+8. Regimes = history-distribution and drift-distribution evaluation states.
+9. v1 contract VALID iff availability=true, maintenance=false, permission=true; known violated predicate -> INVALID; otherwise missing evidence -> UNKNOWN. Evaluator not built in M1.
+10. Decision precedence: invalid experiment, C-prime mismatch, zero required denominator or incomparable H0 coverage -> INCONCLUSIVE; otherwise STOP, then NARROW, then GO; thresholds unchanged.
+11. Holdouts expanded with temperature 25 C, component version v2, availability true, maintenance false, permission true.
+12. Conflicting duplicates kept raw; M2 excludes conflicting execution-property pairs from aggregation and reports counts; identical duplicates count once.
+13. SHA-256 over canonical JSON; manifest excludes itself and never contains its own commit hash; input commit recorded; freezing commit recorded separately.
+14. Codex performs an independent read-only review of oracle and generator before freeze; not claimed until findings exist.
+Corrections P0-1..P0-4 (design review): distinct stream seeds (topology=seed, history=+4000, evaluation=+1000, corruption=+2000, masking=+3000), one continuous masking stream per topology, no claim of statistical independence; no privileged information in detector-visible fixtures (no relevance flags, closures, original graph or corruption spec); simulator inputs bound to true-topology property IDs through a simple private mapping with one shared PSU property ID; H0 returns both matched histories, C_full primary, C_matched vs H0 on identical cases and scope, both directions reported, incomparable coverage INCONCLUSIVE.
+Additional approved items A1–A11: random.Random.sample for corruption; allow_nan=False; stable duplicate tie-break; manifest hash exclusion and source hashing; explicit rejection of unknown procedure IDs/versions; action draw from procedure definition (45 W / 25 W); pinned jsonschema; labels private and private utilities not importable by detector code; clock origin; Hypothesis as pinned dev dependency used selectively; prior distributions, thresholds and four-hour timebox retained.
+Protocol refinement approved by owner: Arm C reported as C_full (primary) and C_matched (comparator for H0). Gate thresholds unchanged. PREREG.md remains DRAFT until freeze checks, independent review and owner approval.
