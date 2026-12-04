@@ -1,0 +1,304 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "2. Environment and package scaffolding": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356216958
+      }
+    ],
+    "2.2 Create package scaffolding and domain primitives": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356217410
+      },
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356229794
+      }
+    ],
+    "3. Checkpoint - Environment ready": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356217645
+      }
+    ],
+    "4.1 Implement SimulatedClock": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356218046
+      }
+    ],
+    "4.2 Implement the self-contained Oracle": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356218440
+      }
+    ],
+    "4.3 Write Oracle unit tests": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356218668
+      }
+    ],
+    "4.4 Write Hypothesis property tests for the Oracle": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356218962
+      }
+    ],
+    "4.5 Implement the Topology_Generator": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356219140
+      }
+    ],
+    "4.6 Implement Private_Mapping binding": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356219356
+      }
+    ],
+    "4.7 Write topology tests": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356219510
+      }
+    ],
+    "4.8 Write binding tests": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356219700
+      }
+    ],
+    "4.9 Write static import isolation test for the Simulator": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356219870
+      }
+    ],
+    "5. Checkpoint - Simulator core": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356220034
+      }
+    ],
+    "6.1 Implement canonical JSON and hashing": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356220194
+      }
+    ],
+    "6.2 Write JSON Schemas": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356220342
+      }
+    ],
+    "6.3 Implement validated fixture writer": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356220493
+      }
+    ],
+    "6.4 Write canonical JSON and schema tests": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356220642
+      }
+    ],
+    "7.1 Implement stream setup and seed guard": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356220779
+      }
+    ],
+    "7.2 Implement history generation": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356220927
+      }
+    ],
+    "7.3 Implement evaluation generation and masking": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356221053
+      }
+    ],
+    "7.4 Implement graph corruption": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356221178
+      }
+    ],
+    "7.5 Implement holdouts and counterexample fixtures": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356221314
+      }
+    ],
+    "7.6 Implement H0 history matching": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356221440
+      }
+    ],
+    "7.7 Write history generation tests": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356221563
+      }
+    ],
+    "7.8 Write evaluation and masking tests": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356221692
+      }
+    ],
+    "7.9 Write corruption tests": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356221833
+      }
+    ],
+    "7.10 Write counterexample and holdout tests": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356221962
+      }
+    ],
+    "7.11 Write H0 matching tests": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356222092
+      }
+    ],
+    "7.12 Write stream isolation tests": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356222225
+      }
+    ],
+    "8. Checkpoint - Generation components": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356222379
+      }
+    ],
+    "9.1 Implement the Fixture_Manifest": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356222516
+      }
+    ],
+    "9.2 Implement generate and verify CLI with safe output handling": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356222646
+      }
+    ],
+    "9.3 Write detector isolation and leakage tests": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356222769
+      }
+    ],
+    "9.4 Write integration tests": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356222893
+      }
+    ],
+    "10. Checkpoint - Pipeline complete": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356223188
+      }
+    ],
+    "11.0 Draft docs/PREREG.md (status DRAFT) before final generation": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356223307
+      }
+    ],
+    "11.1 Run generation and the full test suite with raw output": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356223431
+      }
+    ],
+    "11.2 Export committed manifest copy and demo fixture": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356223554
+      }
+    ],
+    "12.1 Confirm PREREG draft state and manifest hash currency": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356223683
+      }
+    ],
+    "12.2 Prepare Codex review checklist and source bundle": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356223809
+      }
+    ],
+    "12.3 Write docs/M1_REPORT.md": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356223946
+      }
+    ],
+    "12.4 Final checkpoint - Stop for Owner": [
+      {
+        "executionId": "b06b0439-01dc-4bef-aa78-008ccb2a1258",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796356224080
+      }
+    ]
+  }
+}
