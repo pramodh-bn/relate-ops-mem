@@ -1,0 +1,4 @@
+date: 2026-12-03
+reason: Windows Application Control blocked the Hypothesis 6.170.28 native extension (.pyd)
+impact: older Hypothesis (6.155.7 pure-Python) used instead of 6.170.28
+approval: owner approved

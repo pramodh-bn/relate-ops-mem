@@ -1,4 +1,4 @@
 relate-db==1.5.0
 pytest==9.2.0
-hypothesis==6.170.28
+hypothesis==6.155.7
 jsonschema==4.26.0
