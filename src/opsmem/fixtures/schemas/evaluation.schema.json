@@ -1,0 +1,214 @@
+{
+  "$defs": {
+    "observation": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "masked": {
+                "const": true
+              }
+            },
+            "required": [
+              "masked"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "masked": {
+                "const": false
+              }
+            },
+            "required": [
+              "masked"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "string",
+                  "boolean"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bool"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "float"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "masked": {
+          "type": "boolean"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+          "type": "string"
+        },
+        "property_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "float",
+            "bool",
+            "category"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "masked",
+        "observed_at",
+        "property_id",
+        "type",
+        "unit",
+        "value"
+      ],
+      "type": "object"
+    },
+    "state": {
+      "additionalProperties": false,
+      "properties": {
+        "decision_time": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/observation"
+          },
+          "type": "array"
+        },
+        "procedure_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "procedure_version_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "state_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "topology_id": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision_time",
+        "observations",
+        "procedure_id",
+        "procedure_version_id",
+        "state_id",
+        "topology_id"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "opsmem/fixtures/schemas/evaluation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "fixture_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "procedure_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "states": {
+      "items": {
+        "$ref": "#/$defs/state"
+      },
+      "type": "array"
+    },
+    "topology_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "fixture_id",
+    "schema_version",
+    "states",
+    "topology_id"
+  ],
+  "title": "Evaluation_Fixture",
+  "type": "object"
+}

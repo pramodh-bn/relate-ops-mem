@@ -1,0 +1,1 @@
+Owner-run full suite in a native terminal outside the agent sandbox, reported to agent on 2026-12-05: 100% passed. Command: .venv312\Scripts\python.exe -m pytest tests/ -q. Raw output was not captured by the agent; test count not confirmed by owner (agent collection showed 690).

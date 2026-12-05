@@ -1,0 +1,223 @@
+{
+  "$defs": {
+    "component": {
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "psu",
+            "actuated"
+          ]
+        }
+      },
+      "required": [
+        "component_id",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "edge": {
+      "additionalProperties": false,
+      "properties": {
+        "from_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "to_id": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_id",
+        "to_id"
+      ],
+      "type": "object"
+    },
+    "private_mapping": {
+      "additionalProperties": false,
+      "properties": {
+        "capacity_property_id": {
+          "$ref": "#/$defs/role_map"
+        },
+        "load_property_id": {
+          "$ref": "#/$defs/role_map"
+        },
+        "temperature_property_id": {
+          "$ref": "#/$defs/role_map"
+        },
+        "version_property_id": {
+          "$ref": "#/$defs/role_map"
+        }
+      },
+      "required": [
+        "capacity_property_id",
+        "load_property_id",
+        "temperature_property_id",
+        "version_property_id"
+      ],
+      "type": "object"
+    },
+    "role_map": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxProperties": 2,
+      "minProperties": 2,
+      "propertyNames": {
+        "enum": [
+          "procedure_1",
+          "procedure_2"
+        ]
+      },
+      "type": "object"
+    }
+  },
+  "$id": "opsmem/fixtures/schemas/true_topology.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "components": {
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "type": "array"
+    },
+    "fixture_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "private_mapping": {
+      "$ref": "#/$defs/private_mapping"
+    },
+    "procedures": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "procedure_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "procedure_1",
+              "procedure_2"
+            ]
+          },
+          "target_component_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "version_id": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "procedure_id",
+          "role",
+          "target_component_id",
+          "version_id"
+        ],
+        "type": "object"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "properties": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "component_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "property_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "relevant": {
+            "type": "boolean"
+          },
+          "role": {
+            "enum": [
+              "load_w",
+              "capacity_w",
+              "temperature_c",
+              "component_version",
+              "unrelated",
+              "availability",
+              "maintenance",
+              "permission"
+            ]
+          },
+          "type": {
+            "enum": [
+              "float",
+              "bool",
+              "category"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "component_id",
+          "property_id",
+          "relevant",
+          "role",
+          "type",
+          "unit"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "psus": {
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "topology_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "true_edges": {
+      "items": {
+        "$ref": "#/$defs/edge"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "components",
+    "fixture_id",
+    "private_mapping",
+    "procedures",
+    "properties",
+    "psus",
+    "schema_version",
+    "seed",
+    "topology_id",
+    "true_edges"
+  ],
+  "title": "True_Topology with Private_Mapping",
+  "type": "object"
+}

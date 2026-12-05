@@ -6,3 +6,4 @@ fixtures/m1/
 results/m1/stores/
 .pytest_cache/
 .hypothesis/
+.tmp_pytest/

@@ -1,0 +1,131 @@
+{
+  "$defs": {
+    "entry": {
+      "additionalProperties": false,
+      "properties": {
+        "latent_state": {
+          "additionalProperties": false,
+          "properties": {
+            "capacity_w": {
+              "type": "number"
+            },
+            "component_version": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "draw_w": {
+              "type": "number"
+            },
+            "load_w": {
+              "type": "number"
+            },
+            "procedure_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "temperature_c": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "capacity_w",
+            "component_version",
+            "draw_w",
+            "load_w",
+            "procedure_id",
+            "temperature_c"
+          ],
+          "type": "object"
+        },
+        "oracle_record": {
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "$ref": "#/$defs/outcome"
+            },
+            "triggered": {
+              "items": {
+                "enum": [
+                  "OVERLOAD",
+                  "THERMAL_FAILURE",
+                  "VERSION_INCOMPATIBLE"
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "outcome",
+            "triggered"
+          ],
+          "type": "object"
+        },
+        "outcome": {
+          "$ref": "#/$defs/outcome"
+        },
+        "procedure_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "regime": {
+          "enum": [
+            "history",
+            "drift"
+          ]
+        },
+        "state_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "topology_id": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "latent_state",
+        "oracle_record",
+        "outcome",
+        "procedure_id",
+        "regime",
+        "state_id",
+        "topology_id"
+      ],
+      "type": "object"
+    },
+    "outcome": {
+      "enum": [
+        "SUCCESS",
+        "OVERLOAD",
+        "THERMAL_FAILURE",
+        "VERSION_INCOMPATIBLE"
+      ]
+    }
+  },
+  "$id": "opsmem/fixtures/schemas/label.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "fixture_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "labels": {
+      "items": {
+        "$ref": "#/$defs/entry"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1"
+    }
+  },
+  "required": [
+    "fixture_id",
+    "labels",
+    "schema_version"
+  ],
+  "title": "Label_File",
+  "type": "object"
+}
