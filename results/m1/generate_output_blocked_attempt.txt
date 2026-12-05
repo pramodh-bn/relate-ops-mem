@@ -1,0 +1,14 @@
+HEAD=2648de36ae5b3a9527f7bfcf3e38531d2925ef71
+NOTE=removed pre-existing empty ignored dir fixtures/m1/private before run (generator refused non-empty target)
+EXIT_CODE=2
+ELAPSED_S=0.2893792
+--- output (stdout+stderr merged) ---
+python.exe : REFUSED: target D:\Workspace\relate-ops-mem\fixtures\m1 is not empty and holds no fixture manifest; 
+refusing to replace it
+At line:4 char:4
++ $o=& $py -m opsmem.fixtures generate --out fixtures/m1 2>&1 | Out-Str ...
++    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (REFUSED: target...g to replace it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
