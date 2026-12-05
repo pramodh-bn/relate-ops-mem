@@ -42,3 +42,9 @@ The Owner approved a pre-step: neutralise detector-visible names that reveal cor
 - Deleted `results_full_tmp.txt`. It was a pytest -q log ending "690 passed in 3802.55s (1:03:22)".
 - Full suite (`results/m1/pytest_task11_0.txt`): 690 collected, 646 passed, 44 errors, EXIT_CODE=1. Every error is a fixture-setup `PermissionError: [WinError 5]` when pytest creates its `tmp_path` base directory under the Kiro OS sandbox. No test failed on an assertion. The errors are in test_pipeline (11), test_canonical_json (12), test_detector_isolation (5), test_import_isolation (1) and test_leakage (15). Integration tests therefore did not run. The suite has to be rerun outside the sandbox before 11.0 can be marked complete.
 - Leftover: `.tmp_pytest/` in the repo root, created by a workaround attempt. The sandbox denied deleting it. It is not tracked by git, but delete it by hand.
+
+## Session entry: task 11.1 blocked (generation refused)
+
+- HEAD 2648de3. `python -m opsmem.fixtures generate --out fixtures/m1` exited 2: "REFUSED: target fixtures/m1 is not empty and holds no fixture manifest". The target holds only an empty, git-ignored `fixtures/m1/private/` directory.
+- The sandbox denied `Remove-Item` on that directory (Access is denied). I did not work around it. Verify, pytest and the manifest checks were not run. Raw output: `results/m1/generate_output.txt`.
+- Owner action: delete the empty `fixtures/m1` directory in a native terminal, then rerun 11.1. Consider whether `generate` should accept a target that contains only empty directories (a code change, not made here).
