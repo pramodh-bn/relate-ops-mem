@@ -38,6 +38,14 @@
       "minimum": 0,
       "type": "number"
     },
+    "clean_view_file": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "corrupted_view_file": {
+      "minLength": 1,
+      "type": "string"
+    },
     "corruption_id": {
       "minLength": 1,
       "type": "string"

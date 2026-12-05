@@ -40,6 +40,9 @@ from .io import load_schema
 __all__ = [
     "CorruptionError",
     "CorruptionResult",
+    "VIEW_FILES",
+    "VIEW_FIXTURE_SUFFIXES",
+    "view_assignment",
     "canonical_edge_id",
     "corruption_counts",
     "corrupt_graph",
@@ -54,6 +57,24 @@ class CorruptionError(Exception):
 class CorruptionResult:
     spec: dict[str, Any]  # private; validated against corruption.schema.json
     detector_topology: dict[str, Any]  # detector-visible; detector_topology schema
+
+
+VIEW_FILES: tuple[str, str] = ("topology_view_1.json", "topology_view_2.json")
+VIEW_FIXTURE_SUFFIXES: tuple[str, str] = ("topology-view-1", "topology-view-2")
+
+
+def view_assignment(topology_seed: int) -> dict[str, int]:
+    """Neutral view slot (0 or 1) of the clean and the graph-corrupted topology file.
+
+    Detector-visible names must not reveal which topology variant is damaged,
+    so both variants use the same neutral naming ``topology_view_1`` /
+    ``topology_view_2``. The slot of the clean variant is fixed per Topology by
+    the parity of the Topology seed (even: clean is view 1; odd: clean is
+    view 2), so the assignment is deterministic and alternates across
+    Topologies. The assignment is recorded only in private fixtures.
+    """
+    clean = topology_seed % 2
+    return {"clean": clean, "corrupted": 1 - clean}
 
 
 def canonical_edge_id(edge: Edge) -> str:
@@ -121,7 +142,10 @@ def corrupt_graph(
         key=canonical_edge_id,
     )
 
+    slots = view_assignment(topology.seed)
     spec = {
+        "clean_view_file": VIEW_FILES[slots["clean"]],
+        "corrupted_view_file": VIEW_FILES[slots["corrupted"]],
         "schema_version": "1",
         "corruption_id": corruption_id,
         "fixture_id": fixture_id,

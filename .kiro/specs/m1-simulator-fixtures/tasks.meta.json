@@ -666,6 +666,16 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430705620
+      },
+      {
+        "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796432083402
+      },
+      {
+        "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796432179781
       }
     ],
     "9.2 Implement generate and verify CLI with safe output handling": [
@@ -678,6 +688,31 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430705709
+      },
+      {
+        "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796432181184
+      },
+      {
+        "executionId": "afb7789f-f9fe-4130-adaa-55d949a04f9d",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796433680610
+      },
+      {
+        "executionId": "4c2e2882-ff2d-4b52-a50e-e0c69117fe71",
+        "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
+        "timestamp": 1796476876441
+      },
+      {
+        "executionId": "1fdfdcda-aeff-40bc-bbea-b1661ab2f41f",
+        "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
+        "timestamp": 1796478620607
+      },
+      {
+        "executionId": "1fdfdcda-aeff-40bc-bbea-b1661ab2f41f",
+        "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
+        "timestamp": 1796480647588
       }
     ],
     "9.3 Write detector isolation and leakage tests": [
@@ -690,6 +725,16 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430705819
+      },
+      {
+        "executionId": "7f32c8ed-eeb1-410e-954a-42162117c8a4",
+        "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
+        "timestamp": 1796482783810
+      },
+      {
+        "executionId": "7f32c8ed-eeb1-410e-954a-42162117c8a4",
+        "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
+        "timestamp": 1796483744836
       }
     ],
     "9.4 Write integration tests": [
@@ -702,6 +747,16 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430705944
+      },
+      {
+        "executionId": "7f32c8ed-eeb1-410e-954a-42162117c8a4",
+        "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
+        "timestamp": 1796482784274
+      },
+      {
+        "executionId": "7f32c8ed-eeb1-410e-954a-42162117c8a4",
+        "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
+        "timestamp": 1796483745305
       }
     ],
     "10. Checkpoint - Pipeline complete": [
@@ -714,6 +769,16 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430706059
+      },
+      {
+        "executionId": "e67e753d-fff9-4f04-ad66-b0081ad3bbf2",
+        "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
+        "timestamp": 1796484474932
+      },
+      {
+        "executionId": "e67e753d-fff9-4f04-ad66-b0081ad3bbf2",
+        "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
+        "timestamp": 1796487609577
       }
     ],
     "11.0 Draft docs/PREREG.md (status DRAFT) before final generation": [
@@ -726,6 +791,21 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430706173
+      },
+      {
+        "executionId": "cd9248a1-5ca3-4e4f-b73c-b6df8dbb39c0",
+        "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
+        "timestamp": 1796487638054
+      },
+      {
+        "executionId": "1f3c187b-2052-45bf-b0f4-760e77328cec",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796501978558
+      },
+      {
+        "executionId": "23007dce-e2c8-4e41-baa3-09cf2509727d",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796506031784
       }
     ],
     "11.1 Run generation and the full test suite with raw output": [
@@ -819,6 +899,13 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796431988054
+      }
+    ],
+    "9. Manifest, CLI and integration tests": [
+      {
+        "executionId": "7f32c8ed-eeb1-410e-954a-42162117c8a4",
+        "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
+        "timestamp": 1796483745355
       }
     ]
   }

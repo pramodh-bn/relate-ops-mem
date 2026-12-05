@@ -42,8 +42,31 @@
             "enum": [
               "primary",
               "counterexample",
-              "holdout"
+              "holdout",
+              "history",
+              "topology",
+              "label",
+              "corruption"
             ]
+          },
+          "type": "object"
+        },
+        "corruption": {
+          "type": "object"
+        },
+        "hash_normalization": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "input_tree_dirty": {
+          "type": "boolean"
+        },
+        "shortfall_flags": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object"
           },
           "type": "object"
         },
@@ -129,11 +152,15 @@
       },
       "required": [
         "attempt_counts",
+        "corruption",
         "evaluation_state_counts",
         "failure_counts",
+        "file_categories",
         "file_hashes",
+        "hash_normalization",
         "hypothesis_version",
         "input_commit",
+        "input_tree_dirty",
         "jsonschema_version",
         "prereg_hash",
         "protocol_hash",

@@ -193,15 +193,15 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
 - [x] 8. Checkpoint - Generation components
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 9. Manifest, CLI and integration tests
-  - [~] 9.1 Implement the Fixture_Manifest
+- [x] 9. Manifest, CLI and integration tests
+  - [x] 9.1 Implement the Fixture_Manifest
     - Create `src/opsmem/fixtures/manifest.py` with `ReproducibleContent`, `RuntimeMetadata`, `FixtureManifest`: five Stream_Seeds per Topology, attempt/success/failure/state counts, corruption rates, SHA-256 of every fixture file excluding the manifest itself, hashes of every module in `SOURCE_MODULES_HASHED`, schemas, `docs/PREREG.md` and `docs/EXPERIMENT_PROTOCOL.md`, Python, jsonschema and Hypothesis versions, and the input git commit. No freezing commit id
     - Write it to `<out>/private/manifest.json`; keep runtime metadata outside the reproducible portion
     - Provide an export function that writes the `ReproducibleContent` portion (no runtime metadata, no private labels) as canonical JSON so a copy can be committed under `results/m1/`
     - The PREREG hash must be computed from the PREREG file as it exists at generation time. Generation must therefore run after task 11.0
     - _Requirements: 7.6, 7.7, 7.8, 7.11, 6.10_
 
-  - [~] 9.2 Implement generate and verify CLI with safe output handling
+  - [x] 9.2 Implement generate and verify CLI with safe output handling
     - Create `src/opsmem/fixtures/cli.py` and `__main__.py` with `generate --out <dir>` (default `fixtures/m1/`) and `verify --out <dir>` (re-hashes files, reports each mismatch, exits non-zero on mismatch). No network, key or Relate store
     - `generate` writes the full output into a fresh temporary directory next to the target, runs schema validation of every file and recomputes every hash against the manifest, and only then replaces the generated artifacts in the target (atomic rename where the platform allows; otherwise rename the old directory aside, rename the new one in, then delete the old one). On any failure the temporary directory is removed and the target is left unchanged
     - Refuse to write when the target directory contains a `FROZEN` marker file, exit non-zero with a message naming the marker, unless the explicit `--allow-overwrite-frozen` flag is given. Never delete or modify a path outside the target's generated artifact set. M1 itself never creates a `FROZEN` marker
@@ -209,7 +209,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - Support a `--demo` option that generates only one Topology and only the detector-visible files (no `private/` directory) for `fixtures/m1_demo/`
     - _Requirements: 7.3, 7.9, 7.10, 7.12_
 
-  - [~] 9.3 Write detector isolation and leakage tests
+  - [x] 9.3 Write detector isolation and leakage tests
     - Create `tests/unit/test_detector_isolation.py` (passes vacuously while `src/opsmem/detector` is absent; include a negative self-test) and `tests/unit/test_leakage.py`
     - Allowed in detector-visible History_Fixtures: historical Execution outcomes, because history is what a detector learns from. Test that every history record has its outcome and that it equals the Oracle's judgment
     - Prohibited in every detector-visible file: held-out evaluation outcomes and labels, Oracle_Records, Private_Mapping entries, relevance flags, relevant-property closures, removed or added corruption edges, corruption references, and original values of masked observations. Test each prohibition against the evaluation fixtures, topology files and counterexample files (outcome keys are checked only in evaluation and topology files, not history)
@@ -217,7 +217,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - **Property 18: Detector-visible fixtures never contain private-only fields** (private-only excludes historical outcomes)
     - **Validates: Requirements 6.2, 6.5, 6.6, 6.7, 6.11, 6.12, 6.13, 6.14, 6.15, 8.20**
 
-  - [~] 9.4 Write integration tests
+  - [x] 9.4 Write integration tests
     - Create `tests/integration/test_pipeline.py` with at most two full generations total, always using `--out` under pytest `tmp_path` (never `fixtures/m1/`): two clean-directory runs yield identical `ReproducibleContent` and file hashes with runtime metadata excluded; exactly 2,400 primary states; manifest omits its own hash and hashes every listed source module; `verify` exits non-zero after a file is altered in a temp copy; manifest records five seeds per Topology
     - CLI safety tests (use a small single-Topology generation, not a third full run): output goes to the `--out` directory only; a failure injected after temporary writing (for example a schema violation) leaves a pre-existing target unchanged and removes the temporary directory; a target containing a `FROZEN` marker is refused with non-zero exit and its files are unchanged; the same target is overwritten only with `--allow-overwrite-frozen`; `--demo` output contains one Topology and no `private/` directory; `.gitattributes` exists and sets `eol=lf` for `*.py`, `*.json` and `*.md`
     - **Property 22: Generation is fully reproducible except for runtime metadata**
@@ -233,46 +233,46 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - **Property 23: Fixture records carry their required fields**
     - **Validates: Requirements 4.5, 4.8, 4.9, 4.17, 6.3, 7.13**
 
-- [~] 10. Checkpoint - Pipeline complete
+- [x] 10. Checkpoint - Pipeline complete
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 11. Evidence capture
-  - [~] 11.0 Draft docs/PREREG.md (status DRAFT) before final generation
+  - [x] 11.0 Draft docs/PREREG.md (status DRAFT) before final generation
     - Moved here from the former position of task 12.1 so that the manifest's PREREG hash is current when fixtures are generated and verified. Complete this task before 11.1
     - Update `docs/PREREG.md` with items from Requirement 9: 12 seeds, five Stream_Seed formulas and values, draw order per stream, sample sizes, distributions, clock origin and spacing, `random.Random` on Python 3.12.10, Arms A, B, C_full, C_matched, C-prime, H0, H0 matching and confounding, metric definitions, Contract_Verdict_Rule, gate precedence, C-prime rule, corruption rule, counterexamples and holdouts, 2,400-state primary set, duplicate handling, private/detector-visible separation, Codex as reviewer with review stated as not performed, existing thresholds unchanged
     - Keep status DRAFT and leave the freeze checklist unchecked. Do not mark anything FROZEN. Add a section stating that after the independent review and an Owner-approved freeze (not part of M1), the manifest must be refreshed and every hash re-verified so that no stale preregistration hash remains
     - Do not edit `docs/PREREG.md` or `docs/EXPERIMENT_PROTOCOL.md` after this task and before 11.1 completes. If either changes later, rerun 11.1 and 11.2
     - _Requirements: 2.12, 2.14, 3.8, 3.15, 5.9, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.12, 9.13, 9.14, 9.15, 9.16, 9.17, 9.18, 9.19, 9.20, 9.21, 9.22, 9.23, 9.27, 9.28, 9.29_
 
-  - [~] 11.1 Run generation and the full test suite with raw output
+  - [ ] 11.1 Run generation and the full test suite with raw output
     - Run `python -m opsmem.fixtures generate --out fixtures/m1` then `verify --out fixtures/m1`, and `python -m pytest tests/ -v`. Save raw output and exit codes to `results/m1/generate_output.txt`, `results/m1/verify_output.txt`, `results/m1/pytest_output.txt`, `results/m1/pytest_exit_code.txt`
     - Do not open the Label_File for any purpose other than validation and hashing. If a test fails, fix the code, not the test, and log the failure and fix
     - If any source, schema or PREREG file changes after this run, rerun this task so the manifest hashes are current
     - _Requirements: 6.8, 8.1, 8.17, 8.18_
 
-  - [~] 11.2 Export committed manifest copy and demo fixture
+  - [ ] 11.2 Export committed manifest copy and demo fixture
     - Write the reproducible manifest content (no runtime metadata, no private labels) to `results/m1/manifest_reproducible.json`
     - Run `generate --demo --out fixtures/m1_demo` for one Topology, detector-visible files only, and verify it. Confirm `git status` shows `fixtures/m1/` ignored and `fixtures/m1_demo/` and `results/m1/` trackable. Do not commit unless the Owner asks
     - Regenerate into a second temporary directory and confirm the reproducible manifest content matches, as evidence that the full dataset is regenerable from the generator and seeds. Save the output to `results/m1/regeneration_check.txt`
     - _Requirements: 7.8, 7.9, 7.10, 8.16_
 
 - [ ] 12. Documents, review package and report
-  - [~] 12.1 Confirm PREREG draft state and manifest hash currency
+  - [ ] 12.1 Confirm PREREG draft state and manifest hash currency
     - Confirm `docs/PREREG.md` still reads DRAFT and unfrozen, and that its hash in `results/m1/manifest_reproducible.json` equals the current file hash. Record the result in `results/m1/prereg_hash_check.txt`. If it differs, rerun 11.1 and 11.2
     - _Requirements: 7.7, 9.27_
 
-  - [~] 12.2 Prepare Codex review checklist and source bundle
+  - [ ] 12.2 Prepare Codex review checklist and source bundle
     - Create `docs/M1_REVIEW_CHECKLIST.md` (failure laws, strict versus inclusive boundaries, precedence, draw values, version rules, stream separation, no detector imports) and `results/m1/review_bundle/` containing `oracle.py`, generator sources, relevant PREREG sections and the checklist
     - State that the review has not been performed. Do not write findings on Codex's behalf
     - _Requirements: 3.13, 3.14, 3.15, 9.29_
 
-  - [~] 12.3 Write docs/M1_REPORT.md
+  - [ ] 12.3 Write docs/M1_REPORT.md
     - Include every command run with exit codes, files created or changed, actual test and generation results, git status evidence, attempt/success/failure counts and selection bias, deviations (with date, reason, impact, approval status, including the items in the requirements Deviations section that affect protocol or PREREG), limitations, test changes, unresolved items (independent review not performed, PREREG not frozen, M1 not complete without Owner approval), elapsed time against the four-hour timebox, and a statement that no network cost, paid service or hardware was used and secrets are redacted
     - State that after independent review and an Owner-approved freeze (outside M1) the manifest must be refreshed and all hashes re-verified
     - End with a GO or NO-GO (or conditional GO) recommendation for M2 with evidence. Do not claim the review occurred or that PREREG is frozen
     - _Requirements: 1.1, 3.15, 4.17, 9.27, 10.1, 10.2, 10.3, 10.4, 10.5, 10.7, 10.8_
 
-  - [~] 12.4 Final checkpoint - Stop for Owner
+  - [ ] 12.4 Final checkpoint - Stop for Owner
     - Ensure all tests pass, ask the user if questions arise. Do not start M2 work, commit the freeze or change PREREG status. Wait for Owner authorization
     - _Requirements: 9.27, 10.6, 11.1, 11.3_
 
