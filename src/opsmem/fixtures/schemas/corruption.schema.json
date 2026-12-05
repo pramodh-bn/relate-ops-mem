@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "edge": {
+      "additionalProperties": false,
+      "properties": {
+        "from_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "to_id": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_id",
+        "to_id"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "opsmem/fixtures/schemas/corruption.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "added_count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "added_edges": {
+      "items": {
+        "$ref": "#/$defs/edge"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "addition_rate_achieved": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "corruption_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "fixture_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "removal_rate_achieved": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "removed_count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "removed_edges": {
+      "items": {
+        "$ref": "#/$defs/edge"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "topology_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "true_edge_count": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "added_edges",
+    "addition_rate_achieved",
+    "corruption_id",
+    "fixture_id",
+    "removal_rate_achieved",
+    "removed_edges",
+    "schema_version",
+    "seed",
+    "topology_id",
+    "true_edge_count"
+  ],
+  "title": "Corruption specification",
+  "type": "object"
+}

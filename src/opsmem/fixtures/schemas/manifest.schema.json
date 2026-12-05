@@ -1,0 +1,183 @@
+{
+  "$id": "opsmem/fixtures/schemas/manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "fixture_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "reproducible": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_counts": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "evaluation_state_counts": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "failure_counts": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "file_categories": {
+          "additionalProperties": {
+            "enum": [
+              "primary",
+              "counterexample",
+              "holdout"
+            ]
+          },
+          "type": "object"
+        },
+        "file_hashes": {
+          "additionalProperties": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "hypothesis_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "input_commit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "jsonschema_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "prereg_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "protocol_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "python_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_hashes": {
+          "additionalProperties": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "stream_seeds": {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "corruption": {
+                "type": "integer"
+              },
+              "evaluation": {
+                "type": "integer"
+              },
+              "history": {
+                "type": "integer"
+              },
+              "masking": {
+                "type": "integer"
+              },
+              "topology": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "corruption",
+              "evaluation",
+              "history",
+              "masking",
+              "topology"
+            ],
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "success_counts": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "attempt_counts",
+        "evaluation_state_counts",
+        "failure_counts",
+        "file_hashes",
+        "hypothesis_version",
+        "input_commit",
+        "jsonschema_version",
+        "prereg_hash",
+        "protocol_hash",
+        "python_version",
+        "source_hashes",
+        "stream_seeds",
+        "success_counts"
+      ],
+      "type": "object"
+    },
+    "runtime": {
+      "additionalProperties": false,
+      "properties": {
+        "elapsed_seconds": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+          "type": "string"
+        },
+        "host_name": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "elapsed_seconds",
+        "generated_at",
+        "host_name"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1"
+    }
+  },
+  "required": [
+    "fixture_id",
+    "reproducible",
+    "runtime",
+    "schema_version"
+  ],
+  "title": "Fixture_Manifest",
+  "type": "object"
+}

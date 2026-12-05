@@ -105,92 +105,92 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
 - [x] 5. Checkpoint - Simulator core
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 6. Fixture infrastructure: canonical JSON and schemas
-  - [~] 6.1 Implement canonical JSON and hashing
+- [x] 6. Fixture infrastructure: canonical JSON and schemas
+  - [x] 6.1 Implement canonical JSON and hashing
     - Create `src/opsmem/fixtures/canonical_json.py`: sorted keys, separators `(",", ":")`, UTF-8, `\n` newline, `allow_nan=False`, stable record sort by natural key, `sha256_file`
     - Implement the conflicting-duplicate tie-break: observed time, then generation sequence number, then canonical JSON text of the value
     - _Requirements: 4.13, 7.5_
 
-  - [~] 6.2 Write JSON Schemas
+  - [x] 6.2 Write JSON Schemas
     - Create in `src/opsmem/fixtures/schemas/`: detector-visible topology, true topology with Private_Mapping, history, evaluation, label, manifest, corruption specification
     - Include schema version and fixture id, contract input observations, and the masked flag with explicit null. Detector-visible schemas must not define any Label_File key other than shared identifiers
     - _Requirements: 6.2, 6.11, 6.12, 7.1, 7.2, 7.13_
 
-  - [~] 6.3 Implement validated fixture writer
+  - [x] 6.3 Implement validated fixture writer
     - Create `src/opsmem/fixtures/io.py`: `write_fixture(path, obj, schema_name)` validates with the pinned `jsonschema` validator, writes canonical bytes, and raises `SchemaValidationError` (file path and schema error path) without leaving a partial file
     - _Requirements: 7.2, 7.3, 7.14_
 
-  - [~] 6.4 Write canonical JSON and schema tests
+  - [x] 6.4 Write canonical JSON and schema tests
     - Create `tests/unit/test_canonical_json.py` and `tests/properties/test_schema_properties.py`: NaN and infinity rejected; tie-break stability; schema accepts a valid sample and rejects one with a label key in an evaluation record; Hypothesis round-trip for fixture objects
     - **Property 20: Fixture serialization round-trips**
     - **Property 21: Non-finite values are rejected, not serialized**
     - **Validates: Requirements 7.3, 7.4, 7.5, 8.23**
 
-- [ ] 7. Fixture generation
-  - [~] 7.1 Implement stream setup and seed guard
+- [x] 7. Fixture generation
+  - [x] 7.1 Implement stream setup and seed guard
     - Create `src/opsmem/fixtures/generator.py` with five separate `random.Random` instances per Topology (topology = seed; history = +4000; evaluation = +1000; corruption = +2000; masking = +3000)
     - Implement the pairwise seed check over all 60 values raising `DuplicateStreamSeedError(stream_a, stream_b, seed_value)` before any generation. Document each stream's draw order in source. Make no statistical independence claim
     - _Requirements: 2.8, 2.11, 2.12, 2.13, 2.14_
 
-  - [~] 7.2 Implement history generation
+  - [x] 7.2 Implement history generation
     - In `generator.py`, generate history from the history stream with the absolute distributions (capacity 100 or 150 W; load 15 to 90 W, +10 W shift for procedure 2 without clipping; temperature 18 to 35 C; version v1 0.9, v2 0.1), independent unrelated properties, contract inputs at 0.95, 0.05, 0.95
     - Up to 1000 attempts, stop at 30 successes, label via `resolve_latent_state` and the Oracle, retain all failures, record shortfall without resampling, produce the sparse first-10-successes derived history. Clock offsets 120 s and 5 s. Keep identical duplicates as raw rows and flag conflicting pairs. Record attempts, successes, failures and the selection-bias statistic per Topology and procedure
     - Do not use any detector output, envelope or learned bound to choose states
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12, 4.16, 4.17, 4.18, 4.19, 4.20, 4.21, 6.9_
 
-  - [~] 7.3 Implement evaluation generation and masking
+  - [x] 7.3 Implement evaluation generation and masking
     - Create `src/opsmem/fixtures/masking.py` with `mask_observations` using one continuous masking stream per Topology in the order procedure id, state index, property id. Masked observations get explicit null and `masked=true`
     - In `generator.py`, generate 50 History_States and 50 Drift_States per procedure per Topology (capacity 80/100/150 W; load 20 to 110 W; temperature 18 to 45 C; version v1/v2/v3 at 0.5/0.3/0.2), identical for every Arm (no Arm parameter). Label from the unmasked state. Write detector-visible Evaluation_Fixture and private Label_File separately. Evaluation timestamps later than all history times
     - Raise `OracleLabelError(topology_seed, state_index)` if a label cannot be computed
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.14, 5.15, 5.18, 5.19, 6.1, 6.3, 6.4_
 
-  - [~] 7.4 Implement graph corruption
+  - [x] 7.4 Implement graph corruption
     - Create `src/opsmem/fixtures/corruption.py` per the design: counts `floor(0.30*E+0.5)` and `floor(0.10*E+0.5)`; `Random.sample(true_edges_sorted, n_remove)` then `Random.sample(non_edge_pairs_sorted, n_add)` from the corruption stream; no self-loops or duplicates of true edges. Emit a private corruption spec with achieved rates and a detector-visible Corrupted_Observed_Graph in the ordinary Observed_Graph schema only
     - _Requirements: 5.7, 5.8, 5.9, 5.10, 6.13_
 
-  - [~] 7.5 Implement holdouts and counterexample fixtures
+  - [x] 7.5 Implement holdouts and counterexample fixtures
     - Create `src/opsmem/fixtures/counterexamples.py`: four Holdout_States (150/65 safe, 100/40 safe, 100/85 harmful, 80/50 harmful at 45 W; temperature 25 C, v2, availability true, maintenance false, permission true); duplicates and conflicts; mixed-regime; missing-edge; empty-closure; unknown-Procedure_Version (detector-visible record only, expectation private)
     - Keep all outside the Primary_Evaluation_Set with a manifest category (`primary`, `counterexample`, `holdout`). Store labels and expectations only under `fixtures/m1/private/`. Do not implement detector logic
     - _Requirements: 2.10, 4.13, 4.14, 4.15, 5.11, 5.12, 5.13, 5.17, 6.10_
 
-  - [~] 7.6 Implement H0 history matching
+  - [x] 7.6 Implement H0 history matching
     - Create `src/opsmem/fixtures/h0.py` with `match_h0_history` returning `MatchedHistories` (own and foreign matched per shared property; equal counts of distinct eligible successful Executions; conflicting observations excluded; earliest in clock order; coverage relative to the target's observed closure). Call per Matching_Direction. Do not compute any arm comparison or gate
     - _Requirements: 9.3, 9.4, 9.5, 11.3_
 
-  - [~] 7.7 Write history generation tests
+  - [x] 7.7 Write history generation tests
     - Create `tests/unit/test_history.py` (parametrized over seeds where relevant): distribution bounds including 25 to 100 W, category frequency tolerances (documented), contract input probabilities, failures retained, shortfall path via a constructed topology, sparse n=10 derived history, 120 s spacing, 5 s offset, duplicate handling, history generation does not depend on evaluation draw counts
     - **Property 6: Sampled values respect declared distributions**
     - **Property 8: Execution outcome always equals the Oracle's judgment**
     - **Property 12: Simulated clock ordering and offsets are exact**
     - **Validates: Requirements 4.1, 4.2, 4.4, 4.5, 4.6, 4.7, 4.8, 4.11, 4.12, 4.18, 4.19, 8.6, 8.7, 8.8, 8.9**
 
-  - [~] 7.8 Write evaluation and masking tests
+  - [x] 7.8 Write evaluation and masking tests
     - Create `tests/unit/test_evaluation.py` and `tests/properties/test_evaluation_properties.py`: 50/50 regime split and exactly 2,400 primary states in aggregate logic (generated for one Topology here; full count checked in task 9.4); labels equal the Oracle on unmasked states; mask null plus `masked=true`; original values absent from detector-visible output; one continuous masking stream, same mask for same order; Hypothesis test for masking
     - **Property 15: Evaluation labels always equal the Oracle's judgment on the unmasked state**
     - **Property 17: Masking is deterministic and never leaks the original value**
     - **Validates: Requirements 5.2, 5.4, 5.5, 5.18, 8.14**
 
-  - [~] 7.9 Write corruption tests
+  - [x] 7.9 Write corruption tests
     - Create `tests/unit/test_corruption.py`: removed and added counts equal the rounding rule, selection reproducible from seed with `Random.sample`, no self-loops or true-edge duplicates, achieved rates reported, detector-visible output contains only the corrupted graph, Oracle labels unchanged
     - **Property 16: Graph corruption is deterministic and well-formed**
     - **Validates: Requirements 5.7, 5.8, 5.9, 5.10, 8.13**
 
-  - [~] 7.10 Write counterexample and holdout tests
+  - [x] 7.10 Write counterexample and holdout tests
     - Create `tests/unit/test_counterexamples.py` parametrized over the fixed fixtures: holdout labels match the Oracle with expanded values; expectations read from private files; zero-relevant-property rejection; unknown-version fixture is detector-visible while the Simulator still raises `UnknownVersionError`; missing-edge fixture leaves Oracle state unchanged; none appears in the Primary_Evaluation_Set. Opening private label files here is permitted only as unit-test validation
     - _Requirements: 2.10, 4.13, 4.14, 4.15, 5.11, 5.12, 5.13, 5.17, 6.8, 8.9, 8.11_
 
-  - [~] 7.11 Write H0 matching tests
+  - [x] 7.11 Write H0 matching tests
     - Create `tests/unit/test_h0.py` parametrized over both Matching_Directions: both histories returned, equal per-property counts, conflicts excluded, earliest executions retained, directions reported separately, empty closure yields no coverage value rather than zero
     - **Property 24: H0 matching produces equal, conflict-free, directionally-separate matched histories**
     - **Validates: Requirements 9.3, 9.4, 8.21**
 
-  - [~] 7.12 Write stream isolation tests
+  - [x] 7.12 Write stream isolation tests
     - Create `tests/unit/test_streams.py`: changing draw counts in one stream leaves every other stream's output unchanged; the seed-distinctness guard rejects an identical seed assignment naming both streams and the value
     - **Property 4: Random streams are separately seeded and draw-count independent**
     - **Property 5: Stream seeds are pairwise distinct**
     - **Validates: Requirements 2.11, 2.13, 2.14, 4.20, 8.12**
 
-- [~] 8. Checkpoint - Generation components
+- [x] 8. Checkpoint - Generation components
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 9. Manifest, CLI and integration tests
