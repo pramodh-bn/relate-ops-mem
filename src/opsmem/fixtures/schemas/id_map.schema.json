@@ -1,0 +1,52 @@
+{
+  "$id": "opsmem/fixtures/schemas/id_map.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "fixture_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "id_map": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minProperties": 1,
+      "type": "object"
+    },
+    "opaque_count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "readable_contract_inputs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "scheme": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "topology_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "fixture_id",
+    "id_map",
+    "opaque_count",
+    "readable_contract_inputs",
+    "schema_version",
+    "scheme",
+    "topology_id"
+  ],
+  "title": "Private id map (internal property id to detector-visible id)",
+  "type": "object"
+}

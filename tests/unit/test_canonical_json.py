@@ -127,7 +127,7 @@ def test_tiebreak_stable_under_every_permutation():
 
 
 def test_schema_files_present():
-    assert len(SCHEMA_NAMES) == 7
+    assert len(SCHEMA_NAMES) == 8  # id_map added by ADR-004 (private id map)
 
 
 @pytest.mark.parametrize("name", SCHEMA_NAMES)

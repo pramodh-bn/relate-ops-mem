@@ -209,7 +209,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - Support a `--demo` option that generates only one Topology and only the detector-visible files (no `private/` directory) for `fixtures/m1_demo/`
     - _Requirements: 7.3, 7.9, 7.10, 7.12_
 
-  - [x] 9.3 Write detector isolation and leakage tests
+  - [-] 9.3 Write detector isolation and leakage tests
     - Create `tests/unit/test_detector_isolation.py` (passes vacuously while `src/opsmem/detector` is absent; include a negative self-test) and `tests/unit/test_leakage.py`
     - Allowed in detector-visible History_Fixtures: historical Execution outcomes, because history is what a detector learns from. Test that every history record has its outcome and that it equals the Oracle's judgment
     - Prohibited in every detector-visible file: held-out evaluation outcomes and labels, Oracle_Records, Private_Mapping entries, relevance flags, relevant-property closures, removed or added corruption edges, corruption references, and original values of masked observations. Test each prohibition against the evaluation fixtures, topology files and counterexample files (outcome keys are checked only in evaluation and topology files, not history)

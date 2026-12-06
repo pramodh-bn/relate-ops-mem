@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -74,6 +75,37 @@ def small_target(small_template, tmp_path):
 @pytest.fixture
 def one_topology(monkeypatch):
     monkeypatch.setattr(cli, "TOPOLOGY_SEEDS", (SMALL_SEED,))
+
+
+def test_generated_naming_projection_files_and_manifest_record(small_template):
+    """ADR-004: private id map and cx map exist, are hashed and recorded; visible names are neutral."""
+    tid = f"t{SMALL_SEED}"
+    rc = _manifest(small_template)["reproducible"]
+    np_ = rc["naming_projection"]
+    assert np_["scheme"] == "sha256-sorted-opaque-v1"
+    assert np_["id_map_files"] == {tid: f"private/{tid}/id_map.json"}
+    assert np_["counterexample_map_file"] == "private/counterexamples/cx_map.json"
+    assert np_["counterexample_ids"] == [f"cx{i:02d}" for i in range(1, 8)]
+    for rel in (*np_["id_map_files"].values(), np_["counterexample_map_file"]):
+        assert rel in rc["file_hashes"]
+    id_map = json.loads((small_template / np_["id_map_files"][tid]).read_text(encoding="utf-8"))
+    cx_map = json.loads((small_template / np_["counterexample_map_file"]).read_text(encoding="utf-8"))
+    assert len(id_map["id_map"]) == 28 and id_map["opaque_count"] == 22
+    assert sorted(cx_map["map"]) == np_["counterexample_ids"]
+    assert {v["name"] for v in cx_map["map"].values()} >= {"holdouts", "mixed_regime", "unknown_version"}
+    # visible counterexample directories are exactly the cx ids that have visible parts
+    visible_dirs = sorted(p.name for p in (small_template / "counterexamples").iterdir())
+    assert visible_dirs and all(d in cx_map["map"] for d in visible_dirs)
+    assert cx_map["map"][sorted(set(cx_map["map"]) - set(visible_dirs))[0]]["name"] == "zero_relevant_property"
+    # every visible property id maps back through the private id map
+    visible_to_internal = {v: k for k, v in id_map["id_map"].items()}
+    for p in small_template.rglob("*.json"):
+        rel = p.relative_to(small_template).parts
+        if "private" in rel:
+            continue
+        text = p.read_text(encoding="utf-8")
+        for pid in set(re.findall(r'"property_id":"([^"]+)"', text)):
+            assert pid in visible_to_internal, (p.name, pid)
 
 
 def test_generated_detector_visible_names_and_ids_are_neutral(small_template):

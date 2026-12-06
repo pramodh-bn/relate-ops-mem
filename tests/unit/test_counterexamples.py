@@ -14,6 +14,7 @@ from dataclasses import replace
 import pytest
 
 from opsmem.fixtures.counterexamples import (
+    CX_IDS,
     TOPOLOGY_SEED,
     UNKNOWN_EXPECTATION,
     build_all_counterexamples,
@@ -263,7 +264,7 @@ def test_duplicates_and_conflicts(entries, topo):
 
     # Identical duplicate: two rows, same value and time, not flagged.
     dup_rows = [
-        o for xid, o in raw if xid.endswith("dup0") and o["property_id"] == load_id
+        o for xid, o in raw if xid.endswith(f"{CX_IDS['duplicates_conflicts']}-x00") and o["property_id"] == load_id
     ]
     assert len(dup_rows) == 2
     assert dup_rows[0]["value"] == dup_rows[1]["value"]
@@ -273,7 +274,7 @@ def test_duplicates_and_conflicts(entries, topo):
     # Conflict pair: flagged on both records, and only on those.
     flagged = [(xid, o) for xid, o in raw if o["conflict"]]
     assert len(flagged) == 2
-    assert {xid for xid, _ in flagged} == {f"{topo.topology_id}-{ROLE}-dup1"}
+    assert {xid for xid, _ in flagged} == {f"{topo.topology_id}-{ROLE}-{CX_IDS['duplicates_conflicts']}-x01"}
     assert {o["property_id"] for _, o in flagged} == {cap_id}
     assert sorted(o["value"] for _, o in flagged) == [100, 150]
     assert priv["conflict_group_count"] == 1

@@ -10,18 +10,25 @@ Outcome keys are checked only in evaluation and topology files, not history.
 Uses one small generated Topology (seed 4101) under ``tmp_path_factory``.
 Nothing is written to ``fixtures/m1``.
 
+ADR-004 naming tests (end of file) check that detector-visible ids, fixture_ids,
+paths and file names carry no role suffix, relevance word or category word, and
+that the id projection leaves every sampled value unchanged.
+
 **Validates: Requirements 6.2, 6.5, 6.6, 6.7, 6.11, 6.12, 6.13, 6.14, 6.15, 8.20**
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 import pytest
+from jsonschema import Draft202012Validator, FormatChecker
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
@@ -32,9 +39,22 @@ from opsmem.fixtures.corruption import (
     corrupt_graph,
     view_assignment,
 )
-from opsmem.fixtures.counterexamples import build_all_counterexamples
+from opsmem.fixtures.counterexamples import (
+    CX_IDS,
+    FIXTURE_NAMES,
+    TOPOLOGY_SEED as CX_TOPOLOGY_SEED,
+    assign_cx_ids,
+    build_all_counterexamples,
+)
 from opsmem.fixtures.generator import generate_evaluation, generate_history
 from opsmem.fixtures.io import load_schema, write_fixture
+from opsmem.fixtures.projection import (
+    CONTRACT_ROLES,
+    ProjectionError,
+    build_id_map,
+    id_map_file,
+    project_visible,
+)
 from opsmem.fixtures.streams import TOPOLOGY_SEEDS, make_streams, stream_seeds
 from opsmem.simulator.binding import resolve_latent_state
 from opsmem.simulator.oracle import Oracle
@@ -125,7 +145,12 @@ def detector_topology_obj(topo, gen: TopologyGenerator) -> dict[str, Any]:
 
 
 class Bundle:
-    """One topology's in-memory fixtures, detector-visible and private."""
+    """One topology's in-memory fixtures, detector-visible and private.
+
+    ``history``, ``evaluation``, ``detector_topology`` and ``corr`` hold INTERNAL
+    property ids (what the generator produces). ``detector_files()`` returns the
+    projected, detector-visible objects exactly as the CLI writes them.
+    """
 
     def __init__(self, seed: int) -> None:
         gen = TopologyGenerator()
@@ -146,18 +171,20 @@ class Bundle:
         )
         self.true_topology = _listify(self.topo.to_dict())
         self.detector_topology = detector_topology_obj(self.topo, gen)
+        self.id_map = build_id_map(self.topo)
 
     def detector_files(self) -> dict[str, tuple[str, Any]]:
         """relative path -> (kind, object) for every detector-visible file."""
         slots = view_assignment(self.topo.seed)
+        vis = lambda obj: project_visible(obj, self.id_map)  # noqa: E731
         files: dict[str, tuple[str, Any]] = {
-            VIEW_FILES[slots["clean"]]: ("topology", self.detector_topology),
-            VIEW_FILES[slots["corrupted"]]: ("topology", self.corr.detector_topology),
-            "evaluation.json": ("evaluation", self.evaluation),
+            VIEW_FILES[slots["clean"]]: ("topology", vis(self.detector_topology)),
+            VIEW_FILES[slots["corrupted"]]: ("topology", vis(self.corr.detector_topology)),
+            "evaluation.json": ("evaluation", vis(self.evaluation)),
         }
         for role in ROLES:
-            files[f"history_{role}.json"] = ("history", self.history["full"][role])
-            files[f"history_{role}_sparse.json"] = ("history", self.history["sparse"][role])
+            files[f"history_{role}.json"] = ("history", vis(self.history["full"][role]))
+            files[f"history_{role}_sparse.json"] = ("history", vis(self.history["sparse"][role]))
         return files
 
     def private_key_universe(self) -> set[str]:
@@ -173,7 +200,18 @@ def bundle(seed: int) -> Bundle:
 
 @lru_cache(maxsize=None)
 def counterexamples() -> dict[str, Any]:
+    """Counterexample entries with INTERNAL property ids (builders' output)."""
     return build_all_counterexamples()
+
+
+@lru_cache(maxsize=None)
+def cx_id_map() -> dict[str, str]:
+    return build_id_map(TopologyGenerator().generate(CX_TOPOLOGY_SEED))
+
+
+def visible_cx_part(name: str, part: str) -> Any:
+    """A counterexample visible part exactly as the CLI writes it (projected)."""
+    return project_visible(counterexamples()[name]["detector_visible"][part], cx_id_map())
 
 
 def forbidden_keys_for(kind: str, private_keys: set[str]) -> set[str]:
@@ -224,8 +262,12 @@ def written(tmp_path_factory, b: Bundle) -> Path:
     for rel, (kind, obj) in b.detector_files().items():
         write_fixture(root / b.topo.topology_id / rel, obj, schemas[kind])
     for name, entry in counterexamples().items():
-        for part, obj in entry["detector_visible"].items():
-            write_fixture(root / "counterexamples" / name / part, obj, entry["schemas"][part])
+        for part in entry["detector_visible"]:
+            write_fixture(
+                root / "counterexamples" / entry["cx_id"] / part,
+                visible_cx_part(name, part),
+                entry["schemas"][part],
+            )
     return root
 
 
@@ -419,7 +461,8 @@ def test_no_label_file_key_beyond_shared_identifiers(b: Bundle):
             leaked -= {"outcome"}
         assert not leaked, (rel, leaked)
     for name, entry in counterexamples().items():
-        for part, obj in entry["detector_visible"].items():
+        for part in entry["detector_visible"]:
+            obj = visible_cx_part(name, part)
             leaked = collect_keys(obj) & extra
             if KIND_OF_PART[part] == "history":
                 leaked -= {"outcome"}
@@ -447,7 +490,7 @@ def test_no_identifier_appears_in_more_than_one_topology():
     seen: dict[str, str] = {}
     for seed in (4101, 4102, 4103):
         topo = gen.generate(seed)
-        vis = detector_topology_obj(topo, gen)
+        vis = project_visible(detector_topology_obj(topo, gen), build_id_map(topo))
         ids = set()
         for c in vis["components"]:
             ids.add(c["component_id"])
@@ -465,7 +508,7 @@ def test_no_identifier_appears_in_more_than_one_topology():
 
 def test_no_held_out_state_id_in_history(written: Path, b: Bundle):
     held_ids = {
-        s["state_id"] for s in counterexamples()["holdouts"]["detector_visible"]["evaluation.json"]["states"]
+        s["state_id"] for s in visible_cx_part("holdouts", "evaluation.json")["states"]
     }
     held_ids |= {s["state_id"] for s in b.evaluation["states"]}
     assert held_ids
@@ -538,10 +581,11 @@ def test_detector_visible_names_and_fixture_ids_do_not_reveal_corruption(seed: i
     names = list(bd.detector_files())
     ids = [fid for _, (_, obj) in bd.detector_files().items() for fid in _fixture_ids(obj)]
     for name, entry in counterexamples().items():
-        names.append(f"counterexamples/{name}")
-        for part, obj in entry["detector_visible"].items():
-            names.append(f"counterexamples/{name}/{part}")
-            ids.extend(_fixture_ids(obj))
+        cx = entry["cx_id"]
+        names.append(f"counterexamples/{cx}")
+        for part in entry["detector_visible"]:
+            names.append(f"counterexamples/{cx}/{part}")
+            ids.extend(_fixture_ids(visible_cx_part(name, part)))
     assert names and ids
     for s in names + ids:
         assert "corrupt" not in s.lower(), s
@@ -563,3 +607,251 @@ def test_topology_view_names_are_neutral_and_assignment_alternates():
     assert set(b0.detector_files()) >= set(VIEW_FILES)
     ids = [b0.detector_topology["fixture_id"], b0.corr.detector_topology["fixture_id"]]
     assert len(set(ids)) == 2
+
+
+# ---------------------------------------------------------------- ADR-004 naming leaks
+
+# Role suffixes, relevance words and category words that must not appear in any
+# detector-visible id, fixture_id, path or file name.
+FORBIDDEN_NAME_WORDS = (
+    "load", "capacity", "temperature", "version", "vibration", "unrelated",
+    "holdout", "mixed", "regime", "missing", "edge", "empty", "closure",
+    "unknown", "duplicate", "conflict", "corrupt",
+    # remaining role and unrelated-property suffixes the generator uses internally
+    "component_version", "humidity", "fan_speed", "voltage", "current",
+    "pressure", "uptime", "error_count", "relevant",
+)
+OPAQUE_ID = re.compile(r"^t\d+-p\d{2}$")
+ALL_SEEDS = tuple(TOPOLOGY_SEEDS)
+
+
+def _id_strings(obj: Any) -> list[str]:
+    """Every string value held under an id-like key (``*_id``, ``version``)."""
+    out: list[str] = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if isinstance(v, str) and (k.endswith("_id") or k == "version"):
+                out.append(v)
+            else:
+                out.extend(_id_strings(v))
+    elif isinstance(obj, list):
+        for v in obj:
+            out.extend(_id_strings(v))
+    return out
+
+
+def _assert_no_forbidden_word(strings, where: str) -> None:
+    for s in strings:
+        low = s.lower()
+        for word in FORBIDDEN_NAME_WORDS:
+            assert word not in low, f"{where}: {s!r} contains {word!r}"
+
+
+def test_visible_ids_fixture_ids_paths_and_file_names_carry_no_role_or_category_word(
+    written: Path, b: Bundle
+):
+    n_ids = 0
+    for path in sorted(written.rglob("*.json")):
+        rel = path.relative_to(written).as_posix()
+        # path components and the file name, each checked separately
+        _assert_no_forbidden_word(rel.split("/"), f"path {rel}")
+        ids = _id_strings(_read(path))
+        assert ids, rel
+        _assert_no_forbidden_word(ids, rel)
+        n_ids += len(ids)
+    assert n_ids > 500
+    cx_dirs = sorted(p.name for p in (written / "counterexamples").iterdir())
+    assert cx_dirs and all(re.fullmatch(r"cx\d{2}", d) for d in cx_dirs)
+    # every visible property id is either opaque or a readable contract input
+    seen_opaque = seen_contract = 0
+    for path in written.rglob("*.json"):
+        for pid in _property_ids(_read(path)):
+            if OPAQUE_ID.match(pid):
+                seen_opaque += 1
+            else:
+                assert pid.rsplit("-", 1)[1] in CONTRACT_ROLES, pid
+                seen_contract += 1
+    assert seen_opaque and seen_contract
+
+
+def _property_ids(obj: Any) -> list[str]:
+    out: list[str] = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "property_id":
+                out.append(v)
+            else:
+                out.extend(_property_ids(v))
+    elif isinstance(obj, list):
+        for v in obj:
+            out.extend(_property_ids(v))
+    return out
+
+
+@pytest.mark.parametrize("seed", ALL_SEEDS)
+def test_visible_topology_ids_carry_no_role_word_and_order_is_uncorrelated_with_role(seed: int):
+    gen = TopologyGenerator()
+    topo = gen.generate(seed)
+    idm = build_id_map(topo)
+    vis = project_visible(detector_topology_obj(topo, gen), idm)
+    _assert_no_forbidden_word(_id_strings(vis), f"topology {seed}")
+    ids = [o["property_id"] for o in vis["property_ownership"]]
+    assert ids == sorted(ids)  # list order follows visible ids, not internal (role) order
+    relevant_vis = {idm[p.property_id] for p in topo.properties if p.relevant}
+    assert len(relevant_vis) == 6  # 2 shared-PSU properties + temperature and version of 2 targets
+    opaque = sorted(v for v in idm.values() if OPAQUE_ID.match(v))
+    assert len(opaque) == 22
+    ranks = sorted(opaque.index(v) + 1 for v in relevant_vis)
+    # relevant ids are not the first (or last) ones in visible id order
+    assert ranks != list(range(1, 7)) and ranks != list(range(17, 23)), (seed, ranks)
+    assert not set(opaque[:4]) <= relevant_vis, seed  # the first four opaque ids are not the relevant ones
+    ownership_order = [o["property_id"] for o in vis["property_ownership"] if OPAQUE_ID.match(o["property_id"])]
+    assert ownership_order == opaque
+
+
+def test_visible_id_order_is_uncorrelated_with_role_and_internal_order_across_topologies():
+    gen = TopologyGenerator()
+    mean_ranks, rhos = [], []
+    for seed in ALL_SEEDS:
+        topo = gen.generate(seed)
+        idm = build_id_map(topo)
+        opaque = sorted(v for v in idm.values() if OPAQUE_ID.match(v))
+        internal = [p.property_id for p in topo.properties if OPAQUE_ID.match(idm[p.property_id])]
+        vis_rank = [opaque.index(idm[i]) + 1 for i in internal]  # internal order = role order
+        n = len(vis_rank)
+        d2 = sum((a - c) ** 2 for a, c in zip(vis_rank, range(1, n + 1)))
+        rhos.append(1 - 6 * d2 / (n * (n * n - 1)))
+        mean_ranks += [opaque.index(idm[p.property_id]) + 1 for p in topo.properties if p.relevant]
+    pooled = sum(mean_ranks) / len(mean_ranks)
+    assert 9.0 < pooled < 14.0, pooled  # centre of 1..22 is 11.5
+    assert max(abs(r) for r in rhos) < 0.6, rhos
+    assert sum(abs(r) for r in rhos) / len(rhos) < 0.3, rhos
+
+
+def test_id_map_is_deterministic_bijective_sha256_ordered_and_keeps_contract_inputs():
+    gen = TopologyGenerator()
+    for seed in (4101, 4106):
+        topo = gen.generate(seed)
+        m1, m2 = build_id_map(topo), build_id_map(gen.generate(seed))
+        assert m1 == m2 and list(m1) == list(m2)
+        assert set(m1) == {p.property_id for p in topo.properties}
+        assert len(set(m1.values())) == len(m1)  # bijection
+        by_id = {p.property_id: p for p in topo.properties}
+        opaque_internal = sorted(
+            (i for i, p in by_id.items() if p.role not in CONTRACT_ROLES),
+            key=lambda i: hashlib.sha256(i.encode("utf-8")).hexdigest(),
+        )
+        assert [m1[i] for i in opaque_internal] == [f"{topo.topology_id}-p{n:02d}" for n in range(1, 23)]
+        for i, p in by_id.items():
+            if p.role in CONTRACT_ROLES:
+                assert m1[i] == i  # readable; named after the target component
+        content = id_map_file(topo, m1)
+        assert content["opaque_count"] == 22 and len(content["readable_contract_inputs"]) == 6
+    with pytest.raises(ProjectionError):
+        project_visible({"property_id": "t4101-nope"}, build_id_map(gen.generate(4101)))
+
+
+def test_projection_is_deterministic_and_leaves_sampled_values_unchanged(b: Bundle):
+    inv = {v: k for k, v in b.id_map.items()}
+    assert len(inv) == len(b.id_map)
+    # deterministic
+    assert project_visible(b.evaluation, b.id_map) == project_visible(b.evaluation, build_id_map(b.topo))
+    assert canonical_dumps(project_visible(b.history["full"]["procedure_1"], b.id_map)) == canonical_dumps(
+        project_visible(b.history["full"]["procedure_1"], b.id_map)
+    )
+    # history: values (and type, unit, time, conflict flag) per internal id are identical
+    checked = 0
+    for variant in ("full", "sparse"):
+        for role in ROLES:
+            raw = b.history[variant][role]
+            vis = project_visible(raw, b.id_map)
+            assert len(raw["executions"]) == len(vis["executions"])
+            for rex, vex in zip(raw["executions"], vis["executions"]):
+                assert {k: v for k, v in rex.items() if k != "observations"} == {
+                    k: v for k, v in vex.items() if k != "observations"
+                }
+                before = {o["property_id"]: o for o in rex["observations"]}
+                after = {inv[o["property_id"]]: {**o, "property_id": inv[o["property_id"]]} for o in vex["observations"]}
+                assert before == after
+                checked += len(before)
+    assert checked > 1000
+    # evaluation: masks and values per internal id are identical
+    for rs, vs in zip(b.evaluation["states"], project_visible(b.evaluation, b.id_map)["states"]):
+        before = {o["property_id"]: o for o in rs["observations"]}
+        after = {inv[o["property_id"]]: {**o, "property_id": inv[o["property_id"]]} for o in vs["observations"]}
+        assert before == after
+    # the projected files still validate against the unchanged schemas
+    for rel, (kind, obj) in b.detector_files().items():
+        schema = load_schema(SCHEMA_OF_KIND[kind])
+        assert not list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(
+            json.loads(canonical_dumps(obj).decode("utf-8"))
+        )), rel
+
+
+def test_projected_history_still_matches_h0_and_relate_style_id_lookups(b: Bundle):
+    """Ids stay consistent across topology, history and evaluation files of one topology."""
+    files = b.detector_files()
+    topo_ids = {
+        o["property_id"]
+        for rel, (kind, obj) in files.items()
+        if kind == "topology"
+        for o in obj["property_ownership"]
+    }
+    assert len(topo_ids) == 28
+    for rel, (kind, obj) in files.items():
+        if kind == "topology":
+            continue
+        assert set(_property_ids(obj)) == topo_ids, rel
+    # matching by identical id still finds the shared properties (h0 compares ids only)
+    from opsmem.fixtures.h0 import match_h0_history
+
+    own = files["history_procedure_1.json"][1]
+    foreign = files["history_procedure_2.json"][1]
+    res = match_h0_history(own, foreign, topo_ids)
+    assert set(res.shared_properties) == topo_ids
+
+
+def test_counterexample_ids_are_neutral_fixed_and_do_not_encode_category():
+    assert assign_cx_ids() == CX_IDS == assign_cx_ids()
+    assert sorted(CX_IDS.values()) == [f"cx{i:02d}" for i in range(1, 8)]
+    assert set(CX_IDS) == set(FIXTURE_NAMES)
+    entries = counterexamples()
+    # numbers neither follow the definition order nor group by category
+    assert [CX_IDS[n] for n in FIXTURE_NAMES] != sorted(CX_IDS.values())
+    by_cx = {CX_IDS[n]: entries[n]["category"] for n in FIXTURE_NAMES}
+    ordered = [by_cx[c] for c in sorted(by_cx)]
+    assert ordered != sorted(ordered) and ordered != sorted(ordered, reverse=True)
+    for name, entry in entries.items():
+        assert entry["cx_id"] == CX_IDS[name]
+        for part in entry["detector_visible"]:
+            obj = visible_cx_part(name, part)
+            _assert_no_forbidden_word(_id_strings(obj), f"{name}/{part}")
+            for sid in _id_strings(obj):
+                assert not re.search(r"-(h|m|u)\d{3}$", sid), sid  # old category-letter state ids
+        # private parts keep the same neutral state ids so labels still join
+        for obj in entry["private"].values():
+            for sid in _id_strings(obj):
+                assert not re.search(r"-(h|m|u)\d{3}$", sid), sid
+
+
+def test_naming_leak_checks_can_fail():
+    """The word and order checks reject the pre-ADR-004 names."""
+    topo = TopologyGenerator().generate(SEED)
+    internal = [p.property_id for p in topo.properties]
+    for word_id in ("t4101-psu02-load_w", "t4101-c01-vibration", "t4101-c01-component_version"):
+        assert word_id in internal
+        with pytest.raises(AssertionError):
+            _assert_no_forbidden_word([word_id], "old id")
+    for old_fixture_id in ("t4101-holdouts", "t4101-mixed-regime-query", "t4101-missing-edge-topology",
+                           "t4101-unknown-version", "t4101-empty-closure-topology",
+                           "t4101-history-duplicates-conflicts"):
+        with pytest.raises(AssertionError):
+            _assert_no_forbidden_word([old_fixture_id], "old fixture id")
+    # internal id order is role order: its relevant ids are clustered, unlike the visible order
+    idm = build_id_map(topo)
+    relevant_internal_rank = sorted(i + 1 for i, p in enumerate(topo.properties) if p.relevant)
+    assert relevant_internal_rank != sorted(
+        sorted(v for v in idm.values() if OPAQUE_ID.match(v)).index(idm[p.property_id]) + 1
+        for p in topo.properties
+        if p.relevant
+    )

@@ -133,6 +133,7 @@ class ReproducibleContent:
     hash_normalization: str = HASH_NORMALIZATION
     corruption: dict[str, Any] = field(default_factory=dict)
     shortfall_flags: dict[str, dict[str, bool]] = field(default_factory=dict)
+    naming_projection: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -257,7 +258,9 @@ def build_manifest(output_root: str | Path, stats: Mapping[str, Any], repo_root:
     ``evaluation_state_counts`` ({topology: n}), ``corruption`` (achieved
     removal/addition rates per topology), and optionally ``stream_seeds``
     (default: the documented formulas for the 12 Topologies),
-    ``shortfall_flags``, ``file_categories`` (relative path -> category),
+    ``shortfall_flags``, ``naming_projection`` (ADR-004: id-projection scheme and
+    the private id-map file paths; the files themselves are in ``file_hashes``),
+    ``file_categories`` (relative path -> category),
     ``elapsed_seconds``, ``host_name``, ``generated_at`` (runtime only).
     """
     out = Path(output_root)
@@ -305,6 +308,7 @@ def build_manifest(output_root: str | Path, stats: Mapping[str, Any], repo_root:
         input_tree_dirty=dirty,
         corruption=dict(stats.get("corruption", {})),
         shortfall_flags={str(k): dict(v) for k, v in stats.get("shortfall_flags", {}).items()},
+        naming_projection=dict(stats.get("naming_projection", {})),
     )
     runtime = RuntimeMetadata(
         generated_at=stats.get("generated_at")

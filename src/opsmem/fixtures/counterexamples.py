@@ -21,8 +21,14 @@ also specifies a class by hand, a disagreement raises ``CounterexampleError``.
      "schemas": {part_name: schema_name}}   # schema of each detector-visible part
 
 The CLI (task 9.2) writes detector-visible parts under
-``fixtures/m1/counterexamples/<name>/`` and private parts under
-``fixtures/m1/private/counterexamples/<name>/``. This module writes nothing.
+``fixtures/m1/counterexamples/<cx_id>/`` (``cx01``..``cx07``, see ``assign_cx_ids``)
+and private parts under ``fixtures/m1/private/counterexamples/<name>/``. This
+module writes nothing.
+
+Naming (ADR-004): every fixture_id, state_id and execution_id placed in a
+detector-visible part uses the neutral ``cx`` id, never the category words in
+``<name>``. Property ids here are still the INTERNAL ids; the CLI applies
+``opsmem.fixtures.projection.project_visible`` when it writes visible parts.
 
 No detector logic is implemented here.
 """
@@ -63,6 +69,8 @@ __all__ = [
     "build_unknown_version",
     "build_all_counterexamples",
     "validate_detector_visible",
+    "CX_IDS",
+    "assign_cx_ids",
 ]
 
 TOPOLOGY_SEED = 4101
@@ -85,6 +93,35 @@ HOLDOUT_SPECS: tuple[tuple[int, int, str], ...] = (
 
 class CounterexampleError(Exception):
     """A hand-specified fixture disagrees with the Oracle or its own spec."""
+
+
+# Fixture names (private; descriptive) in the order the builders are assembled.
+FIXTURE_NAMES: tuple[str, ...] = (
+    "holdouts",
+    "duplicates_conflicts",
+    "mixed_regime",
+    "missing_edge",
+    "empty_closure",
+    "zero_relevant_property",
+    "unknown_version",
+)
+
+
+def assign_cx_ids(names: tuple[str, ...] = FIXTURE_NAMES) -> dict[str, str]:
+    """Neutral detector-visible id ``cx01``.. per fixture name.
+
+    Numbers follow ascending ``sha256(name)``, a fixed order that does not
+    encode the category or the order the fixtures are defined in. The
+    name-to-cx mapping and the categories are private
+    (``private/counterexamples/cx_map.json``).
+    """
+    import hashlib
+
+    ordered = sorted(names, key=lambda n: hashlib.sha256(n.encode("utf-8")).hexdigest())
+    return {n: f"cx{i:02d}" for i, n in enumerate(ordered, start=1)}
+
+
+CX_IDS: dict[str, str] = assign_cx_ids()
 
 
 # ---------------------------------------------------------------------------
@@ -218,7 +255,7 @@ def _relevant_observations(
 
 def _history_execution(
     topo: TrueTopology,
-    name: str,
+    name: str,  # neutral suffix, e.g. "cx02-x00"
     index: int,
     load,
     cap,
@@ -243,6 +280,7 @@ def _history_execution(
 
 
 def _history_fixture(topo: TrueTopology, fixture_suffix: str, executions: list) -> dict:
+    """``fixture_suffix`` is neutral, e.g. ``cx02-history``."""
     return {
         "executions": executions,
         "fixture_id": f"{topo.topology_id}-{fixture_suffix}",
@@ -312,7 +350,7 @@ def build_holdouts() -> tuple[dict, dict]:
                 f"holdout load={load} capacity={cap}: specified {specified!r} but "
                 f"Oracle computed {computed!r} ({label['outcome']})"
             )
-        state_id = f"{topo.topology_id}-{ROLE}-h{i:03d}"
+        state_id = f"{topo.topology_id}-{ROLE}-{CX_IDS['holdouts']}-s{i:03d}"
         states.append(_eval_state(topo, state_id, values, i))
         labels.append(
             {
@@ -332,7 +370,7 @@ def build_holdouts() -> tuple[dict, dict]:
         )
     visible = {
         "evaluation.json": {
-            "fixture_id": f"{topo.topology_id}-holdouts",
+            "fixture_id": f"{topo.topology_id}-{CX_IDS['holdouts']}-evaluation",
             "procedure_id": _proc(topo).procedure_id,
             "schema_version": "1",
             "states": states,
@@ -342,7 +380,7 @@ def build_holdouts() -> tuple[dict, dict]:
     private = {
         "labels.json": {
             "category": "holdout",
-            "fixture_id": f"{topo.topology_id}-holdouts",
+            "fixture_id": f"{topo.topology_id}-{CX_IDS['holdouts']}-evaluation",
             "labels": labels,
         }
     }
@@ -367,9 +405,10 @@ def build_duplicates_conflicts() -> tuple[dict, dict]:
     load_id = m.load_property_id[ROLE]
     cap_id = m.capacity_property_id[ROLE]
 
-    x0 = _history_execution(topo, "dup0", 0, 40, 150, 25, "v2")
-    x1 = _history_execution(topo, "dup1", 1, 30, 150, 22, "v2")
-    x2 = _history_execution(topo, "dup2", 2, 60, 100, 28, "v2")
+    cx = CX_IDS["duplicates_conflicts"]
+    x0 = _history_execution(topo, f"{cx}-x00", 0, 40, 150, 25, "v2")
+    x1 = _history_execution(topo, f"{cx}-x01", 1, 30, 150, 22, "v2")
+    x2 = _history_execution(topo, f"{cx}-x02", 2, 60, 100, 28, "v2")
 
     def first(ex, pid):
         return next(o for o in ex["observations"] if o["property_id"] == pid)
@@ -379,7 +418,7 @@ def build_duplicates_conflicts() -> tuple[dict, dict]:
     conflicting["value"] = 100  # same time, different value; true capacity is 150
     x1["observations"].append(conflicting)
 
-    raw = _history_fixture(topo, "history-duplicates-conflicts", [x0, x1, x2])
+    raw = _history_fixture(topo, f"{cx}-history", [x0, x1, x2])
     flagged, distinct = flag_history_conflicts(raw)
 
     raw_count = sum(len(e["observations"]) for e in flagged["executions"])
@@ -403,7 +442,7 @@ def build_duplicates_conflicts() -> tuple[dict, dict]:
     order = [
         o["value"]
         for e in flagged["executions"]
-        if e["execution_id"].endswith("dup1")
+        if e["execution_id"].endswith(f"{cx}-x01")
         for o in e["observations"]
         if o["property_id"] == cap_id
     ]
@@ -468,7 +507,7 @@ def _mixed_history_executions(topo: TrueTopology) -> list[dict[str, Any]]:
         execs.append(
             {
                 "action_time": _iso(action_t),
-                "execution_id": f"{topo.topology_id}-{ROLE}-mix{i:02d}",
+                "execution_id": f"{topo.topology_id}-{ROLE}-{CX_IDS['mixed_regime']}-x{i:02d}",
                 "observations": [
                     {
                         "conflict": False,
@@ -503,7 +542,7 @@ def build_mixed_regime() -> tuple[dict, dict]:
     m = topo.private_mapping
     execs = _mixed_history_executions(topo)
     outcomes = [e["outcome"] for e in execs]
-    history = _history_fixture(topo, "history-mixed-regime", execs)
+    history = _history_fixture(topo, f"{CX_IDS['mixed_regime']}-history", execs)
 
     q_load, q_cap, q_temp, q_ver = 90, 100, 25, "v2"
     values = _full_values(topo, q_load, q_cap, q_temp, q_ver)
@@ -544,11 +583,11 @@ def build_mixed_regime() -> tuple[dict, dict]:
                 f"mixed-regime envelope for {name}: n={len(seen)}, inside={inside}"
             )
 
-    state_id = f"{topo.topology_id}-{ROLE}-m000"
+    state_id = f"{topo.topology_id}-{ROLE}-{CX_IDS['mixed_regime']}-s000"
     visible = {
         "history.json": history,
         "evaluation.json": {
-            "fixture_id": f"{topo.topology_id}-mixed-regime-query",
+            "fixture_id": f"{topo.topology_id}-{CX_IDS['mixed_regime']}-evaluation",
             "procedure_id": _proc(topo).procedure_id,
             "schema_version": "1",
             "states": [_eval_state(topo, state_id, values, 0)],
@@ -597,7 +636,7 @@ def build_missing_edge() -> tuple[dict, dict]:
     shared_psu = m.load_property_id[ROLE].rsplit("-", 1)[0]
     omitted = next(e for e in topo.true_edges if e.to_id == shared_psu and e.from_id != proc.target_component_id
                    and e.from_id in dependency_closure(topo, ROLE))
-    visible_topo = _detector_topology(topo, f"{topo.topology_id}-missing-edge-topology")
+    visible_topo = _detector_topology(topo, f"{topo.topology_id}-{CX_IDS['missing_edge']}-topology")
     visible_topo["observed_graph"] = [
         _edge_dict(e) for e in topo.true_edges if e != omitted
     ]
@@ -648,7 +687,7 @@ def build_empty_closure() -> tuple[dict, dict]:
     topo = _topology()
     proc = _proc(topo)
     target = proc.target_component_id
-    vis = _detector_topology(topo, f"{topo.topology_id}-empty-closure-topology")
+    vis = _detector_topology(topo, f"{topo.topology_id}-{CX_IDS['empty_closure']}-topology")
     vis["observed_graph"] = [e for e in vis["observed_graph"] if e["from_id"] != target]
     vis["property_ownership"] = [
         o for o in vis["property_ownership"] if o["component_id"] != target
@@ -719,10 +758,10 @@ def build_unknown_version() -> tuple[dict, dict]:
     if any(p.version_id == unknown for p in topo.procedures):
         raise CounterexampleError("version unexpectedly defined")
     values = _full_values(topo, 40, 150, 25, "v2")
-    state_id = f"{topo.topology_id}-{ROLE}-u000"
+    state_id = f"{topo.topology_id}-{ROLE}-{CX_IDS['unknown_version']}-s000"
     visible = {
         "evaluation.json": {
-            "fixture_id": f"{topo.topology_id}-unknown-version",
+            "fixture_id": f"{topo.topology_id}-{CX_IDS['unknown_version']}-evaluation",
             "procedure_id": proc.procedure_id,
             "schema_version": "1",
             "states": [_eval_state(topo, state_id, values, 0, procedure_version_id=unknown)],
@@ -776,12 +815,15 @@ _FIXTURES = {
 def build_all_counterexamples() -> dict[str, dict[str, Any]]:
     """Build every fixture. Deterministic; writes nothing."""
     out: dict[str, dict[str, Any]] = {}
+    if tuple(_FIXTURES) != FIXTURE_NAMES:
+        raise CounterexampleError("_FIXTURES order differs from FIXTURE_NAMES")
     for name, (builder, category, schemas) in _FIXTURES.items():
         visible, private = builder()
         if set(visible) != set(schemas):
             raise CounterexampleError(f"{name}: visible parts {sorted(visible)} != {sorted(schemas)}")
         out[name] = {
             "category": category,
+            "cx_id": CX_IDS[name],
             "detector_visible": visible,
             "private": private,
             "schemas": dict(schemas),
