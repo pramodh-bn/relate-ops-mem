@@ -272,7 +272,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - End with a GO or NO-GO (or conditional GO) recommendation for M2 with evidence. Do not claim the review occurred or that PREREG is frozen
     - _Requirements: 1.1, 3.15, 4.17, 9.27, 10.1, 10.2, 10.3, 10.4, 10.5, 10.7, 10.8_
 
-  - [ ] 12.4 Final checkpoint - Stop for Owner
+  - [-] 12.4 Final checkpoint - Stop for Owner
     - Ensure all tests pass, ask the user if questions arise. Do not start M2 work, commit the freeze or change PREREG status. Wait for Owner authorization
     - _Requirements: 9.27, 10.6, 11.1, 11.3_
 

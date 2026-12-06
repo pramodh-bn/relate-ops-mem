@@ -39,7 +39,7 @@ Sessions, from git commit times and the journal:
 | 12-03 | `b3d49ce` 22:23, `b3ff4f1` 22:55 | Environment decisions (ADR-002), M1 spec, scaffolding, domain primitives, Hypothesis pin |
 | 12-04 | `fd84de3` (merge of PR #1) 00:16, `1831d79` 19:37, `7abfa7b` 19:54 | Simulator core; fixture generation, schemas, tests; checkpoint 8 |
 | 12-05 | `2648de3` 16:27, `d8da9cc` 16:41, `c35cbcd` 19:41 | Manifest, CLI, leakage and integration tests, topology view rename, draft PREREG; blocked 11.1 attempt; PR #4 review fixes. Work paused for a machine restart and for owner actions (native-terminal suite run, deleting an empty directory). |
-| 12-06 | `f771131` 10:16, `b32b41d` 10:22 | Final generation and full suite (11.1), manifest export, demo, regeneration check (11.2). Tasks 12.1 and 12.2 (uncommitted at time of writing). |
+| 12-06 | `f771131` 10:16, `b32b41d` 10:22 | Final generation and full suite (11.1), manifest export, demo, regeneration check (11.2). Tasks 12.1 and 12.2 (task 12 deliverables committed in `4972dbc`; review-fix commit follows). |
 
 Run durations that are recorded: generate 406.0 s (`generate_output.txt`), full pytest 765.05 s, demo generation 20.6 s, regeneration 183.6 s.
 
@@ -48,8 +48,8 @@ Run durations that are recorded: generate 406.0 s (`generate_output.txt`), full 
 | Command | Exit | Result | Evidence |
 |---|---|---|---|
 | `pip install -r requirements-dev.txt` | 0 | pins installed | `pip_install.txt`, `env.txt` |
-| `pytest` (checkpoint 5) | not recorded in file | 292 tests collected | `pytest_checkpoint5.txt` |
-| `pytest` (checkpoint 8) | not recorded in file | 645 tests collected; 645 passed per commit `7abfa7b` message | `pytest_checkpoint8.txt` |
+| `pytest` (checkpoint 5) | 0 (`EXIT_CODE=0` in file) | 292 passed in 1.98s | `pytest_checkpoint5.txt` |
+| `pytest` (checkpoint 8) | 0 (`EXIT_CODE=0` in file) | 645 passed in 60.97s (0:01:00) | `pytest_checkpoint8.txt` |
 | `pytest tests/` (task 11.0, in agent sandbox) | 1 | 646 passed, 44 errors, 83.78 s | `pytest_task11_0.txt` |
 | `python -m opsmem.fixtures generate --out fixtures/m1` (HEAD `2648de3`) | **2** | REFUSED: target held an empty ignored `private/` directory; sandbox denied cleanup | `generate_output_blocked_attempt.txt` |
 | `python -m opsmem.fixtures generate --out fixtures/m1` (HEAD `c35cbcd`) | 0 | 135 files, 29,443,920 bytes, 404.969 s reported by generator, 406.0 s wall | `generate_output.txt`, `generate_head.txt` |
@@ -80,7 +80,7 @@ Tests (`tests/`):
 Documents and evidence:
 
 - `docs/PREREG.md` (DRAFT), `docs/M1_REVIEW_CHECKLIST.md`, `docs/M1_REPORT.md`, `docs/JOURNAL.md` entries, `docs/DECISION_RECORD.md` ADR-002 and ADR-003
-- `results/m1/*` (including `review_bundle/`, 26 files: 25 hashed sources plus README)
+- `results/m1/*` (including `review_bundle/`, 28 files: 27 hashed (23 source/schema files, `docs/PREREG.md`, `docs/M1_REVIEW_CHECKLIST.md`, `docs/JOURNAL.md`, `tests/unit/test_import_isolation.py`) plus README)
 - `fixtures/m1_demo/` (committed demo, 8 files, detector-visible only)
 - `fixtures/m1/` (135 files, git-ignored; full set including `private/`)
 - `docs/EXPERIMENT_PROTOCOL.md`, `spikes/m0` and `results/m0` were not modified by M1.
@@ -146,8 +146,8 @@ The configured mask probability is 0.10 per observation (one `random() < 0.10` d
 
 | Point | Collected | Result | Exit | Evidence |
 |---|---|---|---|---|
-| Checkpoint 5 | 292 | collection recorded; final line not checked in this report | n/a | `pytest_checkpoint5.txt` |
-| Checkpoint 8 | 645 | 645 passed (commit `7abfa7b`) | n/a | `pytest_checkpoint8.txt` |
+| Checkpoint 5 | 292 | 292 passed in 1.98s | 0 | `pytest_checkpoint5.txt` |
+| Checkpoint 8 | 645 | 645 passed in 60.97s | 0 | `pytest_checkpoint8.txt` |
 | Task 10 checkpoint | 686 | 686 passed (JOURNAL) | 0 | JOURNAL |
 | Task 11.0 run, agent sandbox | 690 | 646 passed, 44 errors, 83.78 s | 1 | `pytest_task11_0.txt` |
 | Owner run 2026-12-05, native terminal | not confirmed | "100% passed" | not captured | `pytest_owner_run_11_0.txt` |
@@ -157,7 +157,7 @@ The 44 errors in the 11.0 run were environmental. Every one is a fixture-setup `
 
 The journal also notes an earlier stray log, `results_full_tmp.txt`, ending `690 passed in 3802.55s (1:03:22)` (deleted; not in the evidence set).
 
-**Test changes (Requirement 8.18):** one definition change, the H0 coverage rule on 2026-12-04, which updated tests in `tests/unit/test_h0.py` (section 8, item D3). No test was skipped, deleted or weakened.
+**Test changes (Requirement 8.18):** one definition change, the H0 coverage rule on 2026-12-04, which updated tests in `tests/unit/test_h0.py` (section 8, item D2). No test was skipped, deleted or weakened.
 
 ## 8. Deviations
 
@@ -241,7 +241,7 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 | Merge to `main` | Not delegated; open. |
 | M1 acceptance and M2 go/no-go | Open. No M2 work has started. |
 | Approval record for the label-schema regime move and for deviations marked "orchestrator approved" | Open. |
-| Uncommitted files | `docs/M1_REPORT.md`, `docs/M1_REVIEW_CHECKLIST.md`, `docs/JOURNAL.md`, `results/m1/prereg_hash_check.txt`, `results/m1/review_bundle/`, task files. Nothing committed or pushed by this task. |
+| Commit state | Task 12 deliverables committed in `4972dbc` on `feature/m1-simulator-fixtures`; review-fix commit follows. |
 
 ## 11. Cost, hardware and secrets
 

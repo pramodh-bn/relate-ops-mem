@@ -3,6 +3,7 @@
 **Review status: NOT PERFORMED.** This bundle is the input to the independent read-only review. No findings exist yet.
 
 - Source commit (`git rev-parse HEAD` when the bundle was built): `b32b41d8e445741c4db2e6e91bfa9baa28fa1b9d`
+- Review-fix addition: `docs/JOURNAL.md` and `tests/unit/test_import_isolation.py` were copied in after PR #4 review round 1 (finding 7), because checklist items B7 and G1 name them. The journal copy is a snapshot of the repository file at that time.
 - Branch: feature/m1-simulator-fixtures. The working tree may hold uncommitted changes relative to this commit, so the hashes below describe the copied bytes.
 - SHA-256 rule: the manifest's rule (`opsmem.fixtures.manifest.hash_source_file`), over bytes with CRLF replaced by LF. Computed with `.venv312\Scripts\python.exe` and `PYTHONPATH=src`.
 - Paths in this bundle mirror repository paths. Held-out labels and `fixtures/m1/private/` are deliberately not included.
@@ -37,6 +38,8 @@
 | `src/opsmem/fixtures/schemas/true_topology.schema.json` | `e810c26b4282dbcd3814dd0f84821ba810778256d26e5bd53fcde97123c7abfc` |
 | `docs/PREREG.md` | `9dd99ae39887b5e4d2b974530b6076dc56ba8c0206d427ec1f51a727c572ab78` |
 | `docs/M1_REVIEW_CHECKLIST.md` | `2332a171b4320574a5868a9435b6c73ccc7749c96e598e00331932aac4aaa2e8` |
+| `docs/JOURNAL.md` | `8d07f9ca2d482b06b78e630074392f86956e0daaea1707c2136a578a2dc9af95` |
+| `tests/unit/test_import_isolation.py` | `d896614e0f26197501df6c54909118257bdae3e5b552d77da9a7d0b976d3d9f2` |
 
 ## Prompt to paste into Codex
 
@@ -46,7 +49,7 @@ You are the independent reviewer (read-only) of the OpsMem M1 Oracle and fixture
 Rules:
 - Read-only. Do NOT edit, create or delete anything under src/, tests/, fixtures/ or docs/PREREG.md.
 - Do NOT open fixtures/m1/private/ or any held-out/holdout label, and do not tune or check anything against held-out labels.
-- Review only the files in results/m1/review_bundle/ (they mirror the repository paths; SHA-256 values are in results/m1/review_bundle/README.md).
+- Review only the files in results/m1/review_bundle/ (they mirror the repository paths, including `docs/JOURNAL.md` and `tests/unit/test_import_isolation.py`; SHA-256 values are in results/m1/review_bundle/README.md).
 - Work through every item of docs/M1_REVIEW_CHECKLIST.md (also in the bundle). For each item inspect the named file and function and answer yes, no, or finding with a short explanation citing file and line.
 - Check the code against docs/PREREG.md; report any mismatch between PREREG text and code.
 - Write your findings only to docs/M1_CODEX_REVIEW.md. Include the commit reviewed, your verdict (no findings / findings that must be fixed / findings to note), and the checklist slots. Do not claim anything you did not inspect.
