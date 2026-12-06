@@ -256,7 +256,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - Regenerate into a second temporary directory and confirm the reproducible manifest content matches, as evidence that the full dataset is regenerable from the generator and seeds. Save the output to `results/m1/regeneration_check.txt`
     - _Requirements: 7.8, 7.9, 7.10, 8.16_
 
-- [ ] 12. Documents, review package and report
+- [x] 12. Documents, review package and report
   - [x] 12.1 Confirm PREREG draft state and manifest hash currency
     - Confirm `docs/PREREG.md` still reads DRAFT and unfrozen, and that its hash in `results/m1/manifest_reproducible.json` equals the current file hash. Record the result in `results/m1/prereg_hash_check.txt`. If it differs, rerun 11.1 and 11.2
     - _Requirements: 7.7, 9.27_
@@ -272,7 +272,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - End with a GO or NO-GO (or conditional GO) recommendation for M2 with evidence. Do not claim the review occurred or that PREREG is frozen
     - _Requirements: 1.1, 3.15, 4.17, 9.27, 10.1, 10.2, 10.3, 10.4, 10.5, 10.7, 10.8_
 
-  - [-] 12.4 Final checkpoint - Stop for Owner
+  - [x] 12.4 Final checkpoint - Stop for Owner
     - Ensure all tests pass, ask the user if questions arise. Do not start M2 work, commit the freeze or change PREREG status. Wait for Owner authorization
     - _Requirements: 9.27, 10.6, 11.1, 11.3_
 
