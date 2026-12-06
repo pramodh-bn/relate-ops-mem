@@ -236,7 +236,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
 - [x] 10. Checkpoint - Pipeline complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 11. Evidence capture
+- [x] 11. Evidence capture
   - [x] 11.0 Draft docs/PREREG.md (status DRAFT) before final generation
     - Moved here from the former position of task 12.1 so that the manifest's PREREG hash is current when fixtures are generated and verified. Complete this task before 11.1
     - Update `docs/PREREG.md` with items from Requirement 9: 12 seeds, five Stream_Seed formulas and values, draw order per stream, sample sizes, distributions, clock origin and spacing, `random.Random` on Python 3.12.10, Arms A, B, C_full, C_matched, C-prime, H0, H0 matching and confounding, metric definitions, Contract_Verdict_Rule, gate precedence, C-prime rule, corruption rule, counterexamples and holdouts, 2,400-state primary set, duplicate handling, private/detector-visible separation, Codex as reviewer with review stated as not performed, existing thresholds unchanged
@@ -244,35 +244,35 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - Do not edit `docs/PREREG.md` or `docs/EXPERIMENT_PROTOCOL.md` after this task and before 11.1 completes. If either changes later, rerun 11.1 and 11.2
     - _Requirements: 2.12, 2.14, 3.8, 3.15, 5.9, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.12, 9.13, 9.14, 9.15, 9.16, 9.17, 9.18, 9.19, 9.20, 9.21, 9.22, 9.23, 9.27, 9.28, 9.29_
 
-  - [ ] 11.1 Run generation and the full test suite with raw output
+  - [x] 11.1 Run generation and the full test suite with raw output
     - Run `python -m opsmem.fixtures generate --out fixtures/m1` then `verify --out fixtures/m1`, and `python -m pytest tests/ -v`. Save raw output and exit codes to `results/m1/generate_output.txt`, `results/m1/verify_output.txt`, `results/m1/pytest_output.txt`, `results/m1/pytest_exit_code.txt`
     - Do not open the Label_File for any purpose other than validation and hashing. If a test fails, fix the code, not the test, and log the failure and fix
     - If any source, schema or PREREG file changes after this run, rerun this task so the manifest hashes are current
     - _Requirements: 6.8, 8.1, 8.17, 8.18_
 
-  - [ ] 11.2 Export committed manifest copy and demo fixture
+  - [x] 11.2 Export committed manifest copy and demo fixture
     - Write the reproducible manifest content (no runtime metadata, no private labels) to `results/m1/manifest_reproducible.json`
     - Run `generate --demo --out fixtures/m1_demo` for one Topology, detector-visible files only, and verify it. Confirm `git status` shows `fixtures/m1/` ignored and `fixtures/m1_demo/` and `results/m1/` trackable. Do not commit unless the Owner asks
     - Regenerate into a second temporary directory and confirm the reproducible manifest content matches, as evidence that the full dataset is regenerable from the generator and seeds. Save the output to `results/m1/regeneration_check.txt`
     - _Requirements: 7.8, 7.9, 7.10, 8.16_
 
-- [ ] 12. Documents, review package and report
-  - [ ] 12.1 Confirm PREREG draft state and manifest hash currency
+- [x] 12. Documents, review package and report
+  - [x] 12.1 Confirm PREREG draft state and manifest hash currency
     - Confirm `docs/PREREG.md` still reads DRAFT and unfrozen, and that its hash in `results/m1/manifest_reproducible.json` equals the current file hash. Record the result in `results/m1/prereg_hash_check.txt`. If it differs, rerun 11.1 and 11.2
     - _Requirements: 7.7, 9.27_
 
-  - [ ] 12.2 Prepare Codex review checklist and source bundle
+  - [x] 12.2 Prepare Codex review checklist and source bundle
     - Create `docs/M1_REVIEW_CHECKLIST.md` (failure laws, strict versus inclusive boundaries, precedence, draw values, version rules, stream separation, no detector imports) and `results/m1/review_bundle/` containing `oracle.py`, generator sources, relevant PREREG sections and the checklist
     - State that the review has not been performed. Do not write findings on Codex's behalf
     - _Requirements: 3.13, 3.14, 3.15, 9.29_
 
-  - [ ] 12.3 Write docs/M1_REPORT.md
+  - [x] 12.3 Write docs/M1_REPORT.md
     - Include every command run with exit codes, files created or changed, actual test and generation results, git status evidence, attempt/success/failure counts and selection bias, deviations (with date, reason, impact, approval status, including the items in the requirements Deviations section that affect protocol or PREREG), limitations, test changes, unresolved items (independent review not performed, PREREG not frozen, M1 not complete without Owner approval), elapsed time against the four-hour timebox, and a statement that no network cost, paid service or hardware was used and secrets are redacted
     - State that after independent review and an Owner-approved freeze (outside M1) the manifest must be refreshed and all hashes re-verified
     - End with a GO or NO-GO (or conditional GO) recommendation for M2 with evidence. Do not claim the review occurred or that PREREG is frozen
     - _Requirements: 1.1, 3.15, 4.17, 9.27, 10.1, 10.2, 10.3, 10.4, 10.5, 10.7, 10.8_
 
-  - [ ] 12.4 Final checkpoint - Stop for Owner
+  - [x] 12.4 Final checkpoint - Stop for Owner
     - Ensure all tests pass, ask the user if questions arise. Do not start M2 work, commit the freeze or change PREREG status. Wait for Owner authorization
     - _Requirements: 9.27, 10.6, 11.1, 11.3_
 

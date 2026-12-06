@@ -818,6 +818,21 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430706276
+      },
+      {
+        "executionId": "2cff546b-fd9c-4ed0-b9ee-97446caa374c",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796506613715
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796568018502
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570187559
       }
     ],
     "11.2 Export committed manifest copy and demo fixture": [
@@ -830,6 +845,16 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430706373
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570196847
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570530201
       }
     ],
     "12.1 Confirm PREREG draft state and manifest hash currency": [
@@ -842,6 +867,16 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430706456
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570541028
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570620466
       }
     ],
     "12.2 Prepare Codex review checklist and source bundle": [
@@ -854,6 +889,16 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430706550
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570541192
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570620703
       }
     ],
     "12.3 Write docs/M1_REPORT.md": [
@@ -866,6 +911,16 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430706669
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570621219
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570757983
       }
     ],
     "12.4 Final checkpoint - Stop for Owner": [
@@ -878,6 +933,16 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430706837
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796571053755
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796571344896
       }
     ],
     "4. Simulator core: clock, Oracle, topology, binding": [
@@ -906,6 +971,20 @@
         "executionId": "7f32c8ed-eeb1-410e-954a-42162117c8a4",
         "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
         "timestamp": 1796483745355
+      }
+    ],
+    "11. Evidence capture": [
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570530314
+      }
+    ],
+    "12. Documents, review package and report": [
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796571345012
       }
     ]
   }

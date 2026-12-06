@@ -42,3 +42,23 @@ The Owner approved a pre-step: neutralise detector-visible names that reveal cor
 - Deleted `results_full_tmp.txt`. It was a pytest -q log ending "690 passed in 3802.55s (1:03:22)".
 - Full suite (`results/m1/pytest_task11_0.txt`): 690 collected, 646 passed, 44 errors, EXIT_CODE=1. Every error is a fixture-setup `PermissionError: [WinError 5]` when pytest creates its `tmp_path` base directory under the Kiro OS sandbox. No test failed on an assertion. The errors are in test_pipeline (11), test_canonical_json (12), test_detector_isolation (5), test_import_isolation (1) and test_leakage (15). Integration tests therefore did not run. The suite has to be rerun outside the sandbox before 11.0 can be marked complete.
 - Leftover: `.tmp_pytest/` in the repo root, created by a workaround attempt. The sandbox denied deleting it. It is not tracked by git, but delete it by hand.
+
+## Session entry: task 11.1 blocked (generation refused)
+
+- HEAD 2648de3. `python -m opsmem.fixtures generate --out fixtures/m1` exited 2: "REFUSED: target fixtures/m1 is not empty and holds no fixture manifest". The target holds only an empty, git-ignored `fixtures/m1/private/` directory.
+- The sandbox denied `Remove-Item` on that directory (Access is denied). I did not work around it. Verify, pytest and the manifest checks were not run. Raw output: `results/m1/generate_output_blocked_attempt.txt` (renamed so the real 11.1 run cannot overwrite it).
+- Owner action: delete the empty `fixtures/m1` directory in a native terminal, then rerun 11.1. Consider whether `generate` should accept a target that contains only empty directories (a code change, not made here).
+## Session entry: task 11.1 results (sandbox off)
+- Branch feature/m1-simulator-fixtures, input commit c35cbcd0db90b4c4d14a4596ecbde5c03e6ff8af, `input_tree_dirty` false. Generate (135 files, 29,443,920 bytes, 405 s wall; manifest runtime 223.2 s) and verify exit 0: `results/m1/generate_output.txt`, `generate_head.txt`, `verify_output.txt`.
+- Manifest: 12 topologies (4101 to 4112), 30 successes per procedure per topology, no shortfall flags. Evaluation states 200 per topology, 2400 total. Attempts per topology: procedure_1 34 to 44, procedure_2 272 to 458. The manifest records failure counts per procedure but not by outcome.
+- Corruption achieved: removal rate 0.25 to 0.40, addition rate 0.0 to 0.20 (topologies 4107, 4108, 4112 had zero additions).
+- Full suite `python -m pytest tests/ -q`: 690 passed, 0 failed, 0 errors, 765.05 s (0:12:45). Raw output: `results/m1/pytest_output.txt`. The exit code file records 0 as inferred, because the process handle was not kept; the output shows no failures or errors.
+- `fixtures/m1/` is git-ignored (.gitignore line 5). The manifest hashes only src simulator/fixtures dirs, schemas, docs/PREREG.md and docs/EXPERIMENT_PROTOCOL.md, so the uncommitted DECISION_RECORD.md and tasks edits do not affect it.
+- Nothing committed or pushed.
+
+## 2026-12-06 M1 task 11.2: manifest export, demo fixture, regeneration check
+Exported reproducible manifest to results/m1/manifest_reproducible.json. Generated and verified fixtures/m1_demo (8 files, 1 topology, no private/; exit 0 both). Full regeneration into a temp directory matched fixtures/m1 on all reproducible fields and all 134 file hashes except input_commit (c35cbcd vs f771131, identical src tree). fixtures/m1 is git-ignored; fixtures/m1_demo and results/m1 are not. Nothing committed.
+
+- M1 task 12.1: PREREG confirmed DRAFT (checklist 0/7 checked); prereg_hash, protocol_hash and 25 source hashes match current files in both manifests; evidence in results/m1/prereg_hash_check.txt.
+## 2026-12-06 M1 task 12.2: Created docs/M1_REVIEW_CHECKLIST.md and results/m1/review_bundle/ (25 files with SHA-256, Codex prompt) for the independent read-only review; review status NOT PERFORMED, no findings written, nothing committed.
+## 2026-12-06 M1 task 12.3: Wrote docs/M1_REPORT.md from results/m1 evidence (CONDITIONAL GO for M2; Codex review NOT PERFORMED, PREREG still DRAFT, wall-clock span about 60 h vs four-hour timebox, focused time not measured); nothing committed.

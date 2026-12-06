@@ -1,0 +1,143 @@
+{
+  "$defs": {
+    "component": {
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "psu",
+            "actuated"
+          ]
+        }
+      },
+      "required": [
+        "component_id",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "edge": {
+      "additionalProperties": false,
+      "properties": {
+        "from_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "to_id": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_id",
+        "to_id"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "opsmem/fixtures/schemas/detector_topology.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "components": {
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "type": "array"
+    },
+    "fixture_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "observed_graph": {
+      "items": {
+        "$ref": "#/$defs/edge"
+      },
+      "type": "array"
+    },
+    "procedure_targets": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "procedure_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "target_component_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "version": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "procedure_id",
+          "target_component_id",
+          "version"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "property_ownership": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "component_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "property_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "float",
+              "bool",
+              "category"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "component_id",
+          "property_id",
+          "type",
+          "unit"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "topology_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "components",
+    "fixture_id",
+    "observed_graph",
+    "procedure_targets",
+    "property_ownership",
+    "schema_version",
+    "topology_id"
+  ],
+  "title": "Detector_Visible_Topology",
+  "type": "object"
+}
