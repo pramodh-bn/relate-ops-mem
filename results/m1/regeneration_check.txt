@@ -21,3 +21,13 @@ EXIT_CODE: 0
 ELAPSED: 98.29 s
 
 Temp directory %TEMP%\m1_regen deleted after comparison (Remove-Item succeeded; Test-Path afterwards = False).
+
+=== Hash-refresh comparison (2026-12-06) ===
+Compared results/m1/manifest_reproducible.json (regenerated at HEAD a5eef6749690eaa519d5d88638010e249bae1b61) against git show HEAD:results/m1/manifest_reproducible.json (previous run, input_commit f72f02f7a8d11d1febbf73c88b526e1a30f2441d). Full regeneration was not rerun for this section.
+file_hashes entries: previous=134 new=134; same key set=True; differing hashes=[]
+source_hashes entries: previous=25 new=25; differing=[]
+reproducible keys differing: ['input_commit', 'prereg_hash']
+  input_commit: f72f02f7a8d11d1febbf73c88b526e1a30f2441d -> a5eef6749690eaa519d5d88638010e249bae1b61
+  prereg_hash: a2c8a29946a5e150262262371507f1d4675ac0567c32b7c1149c0c40ffdc75d2 -> 6e3a2396c46568c201993117d5eeaa4523e712ccbe9c3d5b43ee7dcdbd26d3cb
+input_tree_dirty: False
+RESULT: all 134 fixture file hashes IDENTICAL; only input_commit and prereg_hash changed.

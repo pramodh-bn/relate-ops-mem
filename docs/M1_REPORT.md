@@ -1,10 +1,10 @@
-# M1 Report: Simulator and Fixtures
+﻿# M1 Report: Simulator and Fixtures
 
-Spec: `.kiro/specs/m1-simulator-fixtures`. Branch: `feature/m1-codex-fixes` (post-Codex-review state, HEAD `f72f02f`; the original M1 work is on `feature/m1-simulator-fixtures`, merged in PR #4). Built from repository evidence in `results/m1/`, `docs/JOURNAL.md`, `docs/DECISION_RECORD.md`, `docs/PREREG.md` and `git log`. Nothing in this report is estimated unless it says so.
+Spec: `.kiro/specs/m1-simulator-fixtures`. Branch: `feature/m1-codex-fixes` (post-Codex-review state, HEAD `a5eef67`, which includes the fix commit `f72f02f`; the original M1 work is on `feature/m1-simulator-fixtures`, merged in PR #4). Built from repository evidence in `results/m1/`, `docs/JOURNAL.md`, `docs/DECISION_RECORD.md`, `docs/PREREG.md` and `git log`. Nothing in this report is estimated unless it says so.
 
 ## 1. Status and recommendation
 
-- **Implementation status:** complete and verified after the Codex fixes, regenerated from `f72f02f`. Fixtures generated (135 files, 29,535,631 bytes), `verify` exit 0, full suite 691 passed (exit code 0), regeneration identical (18/18 reproducible keys, digest match, all 134 file hashes match).
+- **Implementation status:** complete and verified after the Codex fixes, regenerated at `a5eef67` (hash refresh after the PREREG section 15 edit). Fixtures generated (135 files, 29,535,631 bytes), `verify` exit 0, full suite 691 passed (exit code 0), regeneration identical at `f72f02f` (18/18 reproducible keys, digest match, all 134 file hashes match); at `a5eef67` all 134 file hashes are identical to the `f72f02f` run.
 - **Independent review:** performed by Codex (2026-12-06, commit `b32b41d`). Two findings, both fixed (section 7.1). **Owner acceptance of the review is still pending, and Codex has not re-checked the fixes.**
 - **M1 is not accepted.** Acceptance, the review acceptance, the PREREG freeze, the merge to `main` and the M2 decision belong to the Owner.
 - **Recommendation: CONDITIONAL GO for M2** (details in section 12). Conditions: (a) Owner accepts the Codex review, optionally after Codex re-checks the fixes, (b) Owner-approved PREREG freeze followed by a manifest refresh and hash re-verification, (c) Owner review of the naming-leak limitations in section 9.
@@ -13,14 +13,14 @@ Spec: `.kiro/specs/m1-simulator-fixtures`. Branch: `feature/m1-codex-fixes` (pos
 
 ## 1.1 Superseded pre-Codex-fix values
 
-The tables below use the regenerated values from `f72f02f`. The earlier values, from the generation at `c35cbcd` (committed in `4972dbc`), are kept only as history. Their raw files are in `results/m1/superseded_pre_codex_fixes/`.
+The tables below use the regenerated values from `a5eef67` (hash refresh; fixture file hashes identical to `f72f02f`). The earlier values, from the generation at `c35cbcd` (committed in `4972dbc`), are kept only as history. Their raw files are in `results/m1/superseded_pre_codex_fixes/`.
 
-| Item | Superseded (pre-Codex-fix) | Current (`f72f02f`) |
+| Item | Superseded (pre-Codex-fix) | Current (`a5eef67`) |
 |---|---|---|
-| Generate | 135 files, 29,443,920 bytes, 404.969 s (406.0 s wall), exit 0 | 135 files, 29,535,631 bytes, 99.078 s (99.433 s wall), exit 0 |
+| Generate | 135 files, 29,443,920 bytes, 404.969 s (406.0 s wall), exit 0 | 135 files, 29,535,631 bytes, 98.875 s (99.216 s wall), exit 0 |
 | Full suite | 690 passed, 765.05 s, exit inferred | 691 passed, 325.63 s, `EXIT_CODE=0` (`pytest_codex_fixes.txt`) |
-| `input_commit` | `c35cbcd` | `f72f02f` |
-| `prereg_hash` | `9dd99ae3...` | `a2c8a299...` (see section 10) |
+| `input_commit` | `c35cbcd` | `a5eef67` |
+| `prereg_hash` | `9dd99ae3...` | `6e3a2396...` (see section 10) |
 | Regeneration | one key differed (`input_commit`) | identical, 0 differing keys |
 
 Among the 134 hashed fixture files, only the two `mixed_regime` counterexample fixture files changed. Primary topology, history and evaluation hashes are unchanged.
@@ -56,7 +56,7 @@ Sessions, from git commit times and the journal:
 | 12-05 | `2648de3` 16:27, `d8da9cc` 16:41, `c35cbcd` 19:41 | Manifest, CLI, leakage and integration tests, topology view rename, draft PREREG; blocked 11.1 attempt; PR #4 review fixes. Work paused for a machine restart and for owner actions (native-terminal suite run, deleting an empty directory). |
 | 12-06 | `f771131` 10:16, `b32b41d` 10:22 | Final generation and full suite (11.1), manifest export, demo, regeneration check (11.2). Tasks 12.1 and 12.2 (task 12 deliverables committed in `4972dbc`). After PR #4 merged (`256a80d`), `f778cd4` added the Codex review and `f72f02f` fixed its findings. |
 
-Run durations that are recorded for the current state: generate 99.433 s (`generate_output.txt`), full pytest 325.63 s (`pytest_codex_fixes.txt`), demo generation 5.773 s (`demo_output.txt`), regeneration 98.29 s (`regeneration_check.txt`). Superseded: 406.0 s, 765.05 s, 20.6 s and 183.6 s.
+Run durations that are recorded for the current state: generate 99.216 s (`generate_output.txt`), full pytest 325.63 s (`pytest_codex_fixes.txt`), demo generation 9.083 s (`demo_output.txt`), regeneration 98.29 s (`regeneration_check.txt`). Superseded: 406.0 s, 765.05 s, 20.6 s and 183.6 s.
 
 ## 4. Commands and exit codes
 
@@ -68,11 +68,11 @@ Run durations that are recorded for the current state: generate 99.433 s (`gener
 | `pytest tests/` (task 11.0, in agent sandbox) | 1 | 646 passed, 44 errors, 83.78 s | `pytest_task11_0.txt` |
 | `python -m opsmem.fixtures generate --out fixtures/m1` (HEAD `2648de3`) | **2** | REFUSED: target held an empty ignored `private/` directory; sandbox denied cleanup | `generate_output_blocked_attempt.txt` |
 | `python -m opsmem.fixtures generate --out fixtures/m1` (HEAD `c35cbcd`, superseded) | 0 | 135 files, 29,443,920 bytes, 404.969 s reported, 406.0 s wall | `superseded_pre_codex_fixes/generate_output.txt` |
-| `python -m opsmem.fixtures generate --out fixtures/m1` (HEAD `f72f02f`) | 0 | 135 files, 29,535,631 bytes, 99.078 s reported, 99.433 s wall | `generate_output.txt`, `generate_head.txt` |
+| `python -m opsmem.fixtures generate --out fixtures/m1` (HEAD `a5eef67`) | 0 | 135 files, 29,535,631 bytes, 98.875 s reported, 99.216 s wall | `generate_output.txt`, `generate_head.txt` |
 | `python -m opsmem.fixtures verify --out fixtures/m1` | 0 | `verify OK (full manifest)` | `verify_output.txt` |
 | `pytest` (post-Codex fixes) | **0** (`EXIT_CODE=0` in file) | **691 passed** in 325.63 s (0:05:25) | `pytest_codex_fixes.txt` |
 | `python -m pytest tests/ -q` (HEAD `c35cbcd`, superseded) | 0, inferred | 690 passed in 765.05 s (0:12:45) | `pytest_output.txt`, `pytest_exit_code.txt` |
-| `python -m opsmem.fixtures generate --demo --out fixtures/m1_demo` | 0 | 8 files, 2,141,940 bytes, 5.407 s; no demo fixture file hash changed | `demo_output.txt` |
+| `python -m opsmem.fixtures generate --demo --out fixtures/m1_demo` | 0 | 8 files, 2,141,940 bytes, 8.704 s; no file under `fixtures/m1_demo` differs from HEAD | `demo_output.txt` |
 | `python -m opsmem.fixtures verify --out fixtures/m1_demo` | 0 | `verify OK (demo manifest)` | `demo_output.txt` |
 | Regeneration into a temp directory, compared with `fixtures/m1` | 0 (generation) | 135 files, 29,535,631 bytes, 98.047 s; IDENTICAL, 18/18 reproducible keys, digest match; see section 6 | `regeneration_check.txt` |
 | PREREG hash check | verify exit 0 | all hashes match, PREREG DRAFT | `prereg_hash_check.txt` |
@@ -105,7 +105,7 @@ Documents and evidence:
 
 ## 6. Generation results
 
-Manifest: `results/m1/manifest_reproducible.json` (`input_commit` `f72f02f7...`; `input_tree_dirty` false at the regeneration check). 12 topologies (4101 to 4112), each with 200 evaluation states (2,400 total), and 30 successful Executions per procedure per topology (360 per procedure). All `shortfall_flags` are false. Seeds were not resampled.
+Manifest: `results/m1/manifest_reproducible.json` (`input_commit` `a5eef674...`; `input_tree_dirty` false). 12 topologies (4101 to 4112), each with 200 evaluation states (2,400 total), and 30 successful Executions per procedure per topology (360 per procedure). All `shortfall_flags` are false. Seeds were not resampled.
 
 ### Attempts, successes and failures per topology and procedure
 
@@ -262,7 +262,7 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 - **Selection bias not quantified.** Only counts are recorded (section 6).
 - **Observed mask rate not recorded.**
 - **`design.md` is stale** in several places listed in section 8.2 (items 1, 3, 5, 6, 8).
-- **Manifest dependence on commit.** `input_commit` is `f72f02f`. Any later edit to a hashed input, including `docs/PREREG.md`, requires regeneration and a hash re-check.
+- **Manifest dependence on commit.** `input_commit` is `f72f02f`. `input_commit` was refreshed from `f72f02f` to `a5eef67` after the PREREG section 15 edit was committed. Any later edit to a hashed input, including `docs/PREREG.md`, requires regeneration and a hash re-check.
 - **Generator strictness.** `generate` refuses a target directory that is non-empty and has no manifest, including one holding only an empty directory. The journal raised, and did not act on, whether to relax this.
 - **Platform.** Windows only; Linux reproducibility is deferred (ADR-002).
 
@@ -272,12 +272,12 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 |---|---|
 | Independent Codex review of the oracle and generator | **Performed** (Codex, 2026-12-06, commit `b32b41d`); findings in `docs/M1_CODEX_REVIEW.md`; both fixed in `f72f02f`. **Owner acceptance pending.** Optional Codex re-check of the fixes: not done. |
 | `docs/PREREG.md` freeze | **DRAFT, not frozen.** Freeze checklist 0 of 7 checked. Needs Owner approval. |
-| Manifest refresh after review and freeze | After the independent review and an Owner-approved freeze (outside M1), the manifest must be refreshed and all hashes re-verified. The recorded `prereg_hash` (`a2c8a299...`) and `protocol_hash` (`d35a3a05...`) matched the draft files at the post-Codex-fix check. The later PREREG section 15 edit changes the PREREG hash, so the manifest must be regenerated and the hash check rerun once that edit is committed. |
+| Manifest refresh after review and freeze | After the independent review and an Owner-approved freeze (outside M1), the manifest must be refreshed and all hashes re-verified. Done once at `a5eef67`, after the PREREG section 15 edit was committed: `prereg_hash` is now `6e3a2396...` (was `a2c8a299...`), `protocol_hash` is unchanged (`d35a3a05...`), and all hashes match the current files (`prereg_hash_check.txt`). The same refresh is needed after any freeze. |
 | Naming-leak limitations (section 9) | Open; Owner decision. |
 | Merge to `main` | Not delegated; open. |
 | M1 acceptance and M2 go/no-go | Open. No M2 work has started. |
 | Approval record for the label-schema regime move and for deviations marked "orchestrator approved" | Open. |
-| Commit state | Codex review in `f778cd4`, fixes in `f72f02f` on `feature/m1-codex-fixes`. The regenerated `results/m1/` files and this pass's doc edits are uncommitted. |
+| Commit state | Codex review in `f778cd4`, fixes in `f72f02f` on `feature/m1-codex-fixes`; the PREREG section 15 edit is committed in `a5eef67`. The hash-refreshed `results/m1/` files and this report update are uncommitted. |
 
 ## 11. Cost, hardware and secrets
 
@@ -288,7 +288,7 @@ No network cost, paid service, hardware or real infrastructure was used. No secr
 Evidence for GO:
 
 - 12 topologies generated with 30 successes per procedure each and no shortfall; 2,400 evaluation states.
-- `verify` exit 0; regeneration at `f72f02f` is identical (18/18 reproducible keys, digest match, all 134 file hashes).
+- `verify` exit 0 at `a5eef67`; regeneration at `f72f02f` was identical (18/18 reproducible keys, digest match, all 134 file hashes), and the `a5eef67` file hashes equal those of `f72f02f`.
 - Full suite 691 passed, `EXIT_CODE=0` (the earlier 44 errors were sandbox permission errors).
 - Independent Codex review performed; both findings fixed.
 - Oracle and detector are separate; leakage, isolation and import-isolation tests pass.
