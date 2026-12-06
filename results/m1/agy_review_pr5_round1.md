@@ -35,7 +35,7 @@ Read-only review of PR #5 (`feature/m1-codex-fixes` -> `dev`, commits `f778cd4`,
 - **[minor]** [tests/unit/test_counterexamples.py:23-25](file:///D:/Workspace/relate-ops-mem/tests/unit/test_counterexamples.py#L23-L25): `CAPACITIES_W`, `LOAD_RANGE`, and `TEMPERATURE_RANGE_C` are now unused imports after replacing `test_mixed_regime_in_range_but_harmful`.
   - **Fix:** Remove the unused imports `CAPACITIES_W`, `LOAD_RANGE`, and `TEMPERATURE_RANGE_C`.
 
-- **[minor]** [results/m1/regeneration_check.txt:15](file:///D:/Workspace/relate-ops-mem/results/m1/regeneration_check.txt#L15): Dumps the raw excluded runtime metadata JSON including local machine hostname (`"host_name": "PraLeelaYanna"`), whereas the prior version only listed excluded field names.
+- **[minor]** [results/m1/regeneration_check.txt:15](file:///D:/Workspace/relate-ops-mem/results/m1/regeneration_check.txt#L15): Dumps the raw excluded runtime metadata JSON including local machine hostname (`"host_name": "<redacted>"`), whereas the prior version only listed excluded field names.
   - **Fix:** Redact `host_name` (or list only the excluded field names) in `results/m1/regeneration_check.txt:15`.
 
 VERDICT: CHANGES-NEEDED
