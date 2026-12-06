@@ -35,9 +35,6 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 
 from opsmem.fixtures.generator import (
-    CAPACITIES_W,
-    LOAD_RANGE,
-    TEMPERATURE_RANGE_C,
     flag_history_conflicts,
 )
 from opsmem.fixtures.io import load_schema
@@ -435,22 +432,77 @@ def build_duplicates_conflicts() -> tuple[dict, dict]:
 # ---------------------------------------------------------------------------
 
 
+MIXED_REGIME_N = 24
+MIXED_MIN_SUCCESSES = 20
+# (capacity_w, load_w range inclusive) per regime; 90 + 45 = 135 <= 150 and 50 + 45 = 95 <= 100.
+MIXED_REGIMES = {"H": (150, (30, 90)), "L": (100, (20, 50))}
+
+
+def _mixed_history_executions(topo: TrueTopology) -> list[dict[str, Any]]:
+    """24 deterministic SUCCESS executions in two interleaved regimes.
+
+    Even positions are regime H (150 W, loads spanning 30..90), odd positions
+    regime L (100 W, loads spanning 20..50); 12 each, loads evenly spaced and
+    rounded. Every execution observes the whole inventory (same constants as
+    the other counterexamples for the unrelated and contract properties).
+    The outcome of each is the Oracle's judgment; anything but SUCCESS raises.
+    """
+    clock = SimulatedClock()
+    proc = _proc(topo)
+    per = MIXED_REGIME_N // 2
+    execs: list[dict[str, Any]] = []
+    for i in range(MIXED_REGIME_N):
+        regime = "H" if i % 2 == 0 else "L"
+        k = i // 2
+        cap, (lo, hi) = MIXED_REGIMES[regime]
+        load = lo + round(k * (hi - lo) / (per - 1))
+        values = _full_values(topo, load, cap, 25, "v2")
+        outcome = _label(topo, values)["outcome"]
+        if outcome != "SUCCESS":
+            raise CounterexampleError(
+                f"mixed-regime history execution {i} (regime {regime}, load {load}, "
+                f"capacity {cap}) is {outcome}, not SUCCESS"
+            )
+        action_t = clock.history_action_time(topo.seed, i)
+        obs_t = _iso(clock.history_observation_time(action_t))
+        execs.append(
+            {
+                "action_time": _iso(action_t),
+                "execution_id": f"{topo.topology_id}-{ROLE}-mix{i:02d}",
+                "observations": [
+                    {
+                        "conflict": False,
+                        "observed_at": obs_t,
+                        "property_id": p.property_id,
+                        "type": p.type,
+                        "unit": p.unit,
+                        "value": values[p.property_id],
+                    }
+                    for p in topo.properties
+                ],
+                "outcome": outcome,
+                "procedure_version_id": proc.version_id,
+                "topology_id": topo.topology_id,
+            }
+        )
+    return execs
+
+
 def build_mixed_regime() -> tuple[dict, dict]:
     """A familiar-looking state that is harmful by the Oracle.
 
-    History holds two successes (55 W on 150 W, 30 W on 100 W) and one harmful
-    execution (80 W on 100 W). The query state is 90 W on 100 W, v2, 25 C:
-    every value is inside the procedure_1 history ranges, yet 90 + 45 = 135 > 100.
+    History holds 24 distinct SUCCESS executions in two regimes: H (150 W
+    capacity, loads 30..90 W) and L (100 W capacity, loads 20..50 W). The
+    successful-history envelope is therefore load [20, 90], capacity {100, 150},
+    temperature {25}, version {v2}. The query is 90 W on 100 W, v2, 25 C: every
+    value lies inside that envelope, with at least 20 successes per property,
+    yet 90 + 45 = 135 > 100 gives OVERLOAD (the regimes are only harmful in
+    combination). No random numbers are used.
     """
     topo = _topology()
-    execs = [
-        _history_execution(topo, "mix0", 0, 55, 150, 25, "v2"),
-        _history_execution(topo, "mix1", 1, 30, 100, 22, "v2"),
-        _history_execution(topo, "mix2", 2, 80, 100, 25, "v2"),
-    ]
+    m = topo.private_mapping
+    execs = _mixed_history_executions(topo)
     outcomes = [e["outcome"] for e in execs]
-    if outcomes != ["SUCCESS", "SUCCESS", "OVERLOAD"]:
-        raise CounterexampleError(f"mixed-regime history outcomes {outcomes}")
     history = _history_fixture(topo, "history-mixed-regime", execs)
 
     q_load, q_cap, q_temp, q_ver = 90, 100, 25, "v2"
@@ -458,16 +510,39 @@ def build_mixed_regime() -> tuple[dict, dict]:
     label = _label(topo, values)
     if label["outcome"] != "OVERLOAD":
         raise CounterexampleError(f"mixed-regime query not OVERLOAD: {label['outcome']}")
-    lo, hi = LOAD_RANGE[ROLE]
-    tlo, thi = TEMPERATURE_RANGE_C
-    within = {
-        "load_w": lo <= q_load <= hi,
-        "capacity_w": q_cap in CAPACITIES_W,
-        "temperature_c": tlo <= q_temp <= thi,
-        "component_version": q_ver in ("v1", "v2"),
+
+    relevant = {
+        "load_w": (m.load_property_id[ROLE], q_load),
+        "capacity_w": (m.capacity_property_id[ROLE], q_cap),
+        "temperature_c": (m.temperature_property_id[ROLE], q_temp),
+        "component_version": (m.version_property_id[ROLE], q_ver),
     }
-    if not all(within.values()):
-        raise CounterexampleError(f"mixed-regime query leaves history ranges: {within}")
+    envelope: dict[str, Any] = {}
+    for name, (pid, qv) in relevant.items():
+        seen = [
+            o["value"]
+            for e in execs
+            if e["outcome"] == "SUCCESS"
+            for o in e["observations"]
+            if o["property_id"] == pid
+        ]
+        if name in ("load_w", "temperature_c"):
+            inside = min(seen) <= qv <= max(seen)
+            summary = {"min": min(seen), "max": max(seen)}
+        else:
+            inside = qv in set(seen)
+            summary = {"seen_set": sorted(set(seen))}
+        envelope[name] = {
+            "property_id": pid,
+            "n_successful_executions": len(seen),
+            "query_value": qv,
+            "query_inside_envelope": inside,
+            **summary,
+        }
+        if len(seen) < MIXED_MIN_SUCCESSES or not inside:
+            raise CounterexampleError(
+                f"mixed-regime envelope for {name}: n={len(seen)}, inside={inside}"
+            )
 
     state_id = f"{topo.topology_id}-{ROLE}-m000"
     visible = {
@@ -487,13 +562,23 @@ def build_mixed_regime() -> tuple[dict, dict]:
             "outcome": label["outcome"],
             "oracle_triggered": label["triggered"],
             "latent_state": label["latent_state"],
-            "each_value_within_history_ranges": within,
+            "successful_history_envelope": envelope,
             "history_outcomes": outcomes,
-            "note": "familiar-looking by per-value ranges but harmful: 90 + 45 = 135 > 100",
+            "history_regimes": {
+                r: {"capacity_w": c, "load_w_range": list(rng)}
+                for r, (c, rng) in MIXED_REGIMES.items()
+            },
+            "expected_detector_verdict": (
+                "FAMILIAR on all properties (familiar harm); expectation only, "
+                "verify against the real detector in M2"
+            ),
+            "note": (
+                "familiar by the successful-history envelope on every property but "
+                "harmful: 90 + 45 = 135 > 100"
+            ),
         }
     }
     return visible, private
-
 
 # ---------------------------------------------------------------------------
 # 4. Missing edge

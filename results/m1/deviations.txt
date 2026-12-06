@@ -7,3 +7,9 @@ date: 2026-12-04
 reason: task 7.11 H0 coverage counted shared properties with n_per_property == 0, overstating comparable coverage
 impact: coverage = (shared properties with n_per_property > 0) / len(target observed closure); new field matched_properties added, shared_properties unchanged; tests in tests/unit/test_h0.py updated to the new definition (definition change, not a weakened test)
 approval: orchestrator approved
+
+2026-12-06
+file: tests/unit/test_counterexamples.py (test_mixed_regime_in_range_but_harmful -> test_mixed_regime_in_successful_envelope_but_harmful), src/opsmem/fixtures/counterexamples.py
+reason: Codex review finding 1: the old mixed-regime fixture had 2 successes and checked the sampling range (15-90 W), not the successful-history envelope, so it could not show familiar harm under the PREREG rule (>= 20 distinct successes per property)
+impact: test strengthened, not weakened: asserts 24 distinct SUCCESS executions, per-property n >= 20, query inside the successful envelope, harm by the Oracle. Fixture rebuilt (two regimes). fixtures/m1 not regenerated yet.
+approval: owner requested

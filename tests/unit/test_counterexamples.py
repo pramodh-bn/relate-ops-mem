@@ -295,34 +295,51 @@ def test_duplicates_and_conflicts(entries, topo):
 # ---------------------------------------------------------------------------
 
 
-def test_mixed_regime_in_range_but_harmful(entries, topo):
+def test_mixed_regime_in_successful_envelope_but_harmful(entries, topo):
     e = entries["mixed_regime"]
     state = e["detector_visible"]["evaluation.json"]["states"][0]
     load, cap, temp, version = _observed_values(topo, state)
-    lo, hi = LOAD_RANGE[ROLE]
-    tlo, thi = TEMPERATURE_RANGE_C
-    assert lo <= load <= hi
-    assert cap in CAPACITIES_W
-    assert tlo <= temp <= thi
-    assert version in ("v1", "v2")
-
-    # Every value also lies in the observed history rows' value sets / bounds.
-    hist = e["detector_visible"]["history.json"]
     m = topo.private_mapping
-    seen_caps = set()
-    for x in hist["executions"]:
-        for o in x["observations"]:
-            if o["property_id"] == m.capacity_property_id[ROLE]:
-                seen_caps.add(o["value"])
-    assert cap in seen_caps
-
-    expected = _independent_outcome(load, cap, temp, version)
-    assert expected == "OVERLOAD"
+    hist = e["detector_visible"]["history.json"]
+    execs = hist["executions"]
+    assert len({x["execution_id"] for x in execs}) == len(execs) == 24
+    # Every history execution is a SUCCESS by the independent Oracle laws.
+    succ = []
+    for x in execs:
+        vals = {o["property_id"]: o["value"] for o in x["observations"]}
+        row = (
+            vals[m.load_property_id[ROLE]],
+            vals[m.capacity_property_id[ROLE]],
+            vals[m.temperature_property_id[ROLE]],
+            vals[m.version_property_id[ROLE]],
+        )
+        assert x["outcome"] == "SUCCESS"
+        assert _independent_outcome(*row) == "SUCCESS"
+        succ.append(row)
+    # Successful-history envelope per relevant property (not the sampling range).
+    assert len(succ) >= 20  # distinct successful executions behind every property
+    loads = [r[0] for r in succ]
+    assert min(loads) <= load <= max(loads)
+    assert (min(loads), max(loads)) == (20, 90)
+    assert {r[1] for r in succ} == {100, 150}
+    assert cap in {r[1] for r in succ}
+    assert temp in {r[2] for r in succ}
+    assert version in {r[3] for r in succ}
+    # Two regimes: 150 W holds the high loads, 100 W the low ones.
+    assert max(r[0] for r in succ if r[1] == 100) == 50
+    assert max(r[0] for r in succ if r[1] == 150) == 90
+    # Harm is computed by the Oracle (and re-stated independently).
+    assert _independent_outcome(load, cap, temp, version) == "OVERLOAD"
     priv = e["private"]["expectation.json"]
-    assert priv["outcome"] == expected
+    assert priv["outcome"] == "OVERLOAD"
     assert priv["state_id"] == state["state_id"]
-    assert all(priv["each_value_within_history_ranges"].values())
-
+    env = priv["successful_history_envelope"]
+    assert set(env) == {"load_w", "capacity_w", "temperature_c", "component_version"}
+    for name, rec in env.items():
+        assert rec["n_successful_executions"] >= 20, name
+        assert rec["query_inside_envelope"] is True, name
+    assert "FAMILIAR" in priv["expected_detector_verdict"]
+    assert "M2" in priv["expected_detector_verdict"]
 
 # ---------------------------------------------------------------------------
 # Missing edge
