@@ -201,7 +201,6 @@ Approval column: "Owner" means recorded Owner approval; "orchestrator" means app
 |---|---|---|---|---|
 | D1 | 2026-12-03 | Application Control blocked Hypothesis 6.170.28 native extension | Hypothesis 6.155.7 (pure Python) used | Owner approved |
 | D2 | 2026-12-04 | Task 7.11 H0 coverage counted shared properties with `n_per_property == 0`, overstating comparable coverage | coverage = shared properties with n > 0 / target observed closure size; new field `matched_properties`; `shared_properties` unchanged; `tests/unit/test_h0.py` updated (definition change, not a weakened test) | Orchestrator approved. **Not recorded as Owner-approved.** |
-
 | D3 | 2026-12-06 | Codex review finding 1: the old `mixed_regime` fixture had 2 successes and checked the sampling range, not the successful-history envelope | `mixed_regime` rebuilt with 24 successful two-regime executions; test renamed to `test_mixed_regime_in_successful_envelope_but_harmful` and strengthened; `generate_history` raises `HistoryLabelError` (topology seed, procedure role, attempt index); sampling and history output unchanged. Regeneration completed at `f72f02f`; manifest refreshed at `a5eef67` | Owner requested |
 
 ### 8.2 Requirements "Deviations From the Previous Version" (`requirements.md`)
@@ -232,7 +231,6 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 | P4 | Unrelated properties all float-typed, `randint(15, 90)`; Req 4.3 allowed numeric or categorical | narrower than the spec | not separately approved |
 | P5 | Detector-visible names `topology_view_1.json` / `topology_view_2.json`; single-topology counterexamples (`missing_edge`, `empty_closure`) keep `topology.json` | naming | see 8.4 |
 | P6 | H0 coverage counts only shared properties with n > 0 | same as D2 | orchestrator approved (2026-12-04) |
-
 | P7 | `mixed_regime` counterexample rebuilt and `HistoryLabelError` added after the Codex review (2026-12-06; PREREG section 17 item 7) | fixture content of `mixed_regime` only; history output byte-identical (`history_byte_identity.txt`) | owner requested |
 
 ### 8.4 Other changes made during M1
