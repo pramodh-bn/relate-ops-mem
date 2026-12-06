@@ -1,6 +1,6 @@
 # M1 independent review checklist (Oracle and generator)
 
-**Review status: NOT PERFORMED. Codex's written findings must be added to the repository before the PREREG freeze.**
+**Review status: PERFORMED by Codex (2026-12-06, commit `b32b41d`); findings are in `docs/M1_CODEX_REVIEW.md` (two findings, fixed in `f72f02f`; Codex has not re-checked the fixes). Owner acceptance of the review is pending, so no box below is ticked and the sign-off block stays blank.**
 
 Reviewer rules:
 
@@ -35,7 +35,7 @@ Slot: `yes` / `no` / `finding: <text>`. Paths are relative to the repository roo
 | B6 | Draw order within each stream matches PREREG section 1.1 (property order ascending by `property_id`; topology draws in the listed order). | `generator.py` `generate_history`, `generate_evaluation`; `simulator/topology.py` `TopologyGenerator.generate` | |
 | B7 | No distribution, threshold or constant was tuned to detector behavior. No detector output or familiarity envelope selects, accepts or rejects any state. | `generator.py` (whole); `docs/JOURNAL.md` | |
 | B8 | Labels derive only from `Oracle.evaluate` on the unmasked latent state. No label depends on a historical envelope, masking, or the observed/corrupted graph. | `generator.py` `generate_evaluation`, `generate_history`; `simulator/binding.py` `resolve_latent_state` | |
-| B9 | Generation fails (names seed and state index) if a label cannot be computed; seeds are not resampled when history has fewer than 30 successes. | `generator.py` `OracleLabelError`, `generate_history` | |
+| B9 | Generation fails if a label cannot be computed: evaluation names seed and state index (`OracleLabelError`), history names seed, procedure role and attempt index (`HistoryLabelError`); seeds are not resampled when history has fewer than 30 successes. | `generator.py` `OracleLabelError`, `HistoryLabelError`, `generate_history` | |
 
 ## C. Binding and Private_Mapping
 

@@ -28,6 +28,7 @@ __all__ = [
     "generate_history",
     "generate_evaluation",
     "OracleLabelError",
+    "HistoryLabelError",
     "flag_conflicts",
     "flag_history_conflicts",
     "MAX_ATTEMPTS",
@@ -84,6 +85,22 @@ then ``Oracle.evaluate``. No detector output, envelope or learned bound is used
 to accept or reject a sampled state. Every failure is retained. A shortfall
 (< 30 successes in 1000 attempts) is recorded and never resampled.
 """
+
+class HistoryLabelError(Exception):
+    """A history attempt could not be labeled by binding or the Oracle."""
+
+    def __init__(
+        self, topology_seed: int, procedure_role: str, attempt_index: int, cause: str = ""
+    ) -> None:
+        self.topology_seed = topology_seed
+        self.procedure_role = procedure_role
+        self.attempt_index = attempt_index
+        super().__init__(
+            f"cannot compute Oracle label for history of topology seed {topology_seed}, "
+            f"procedure role {procedure_role}, attempt index {attempt_index}"
+            + (f": {cause}" if cause else "")
+        )
+
 
 MAX_ATTEMPTS = 1000
 TARGET_SUCCESSES = 30
@@ -155,10 +172,13 @@ def generate_history(
             attempt = attempts
             attempts += 1
             values = _sample_state(topo, role, history_rng)
-            state = resolve_latent_state(
-                topo, proc.procedure_id, values, procedure_version=proc.version_id
-            )
-            outcome = oracle.evaluate(state).outcome.value
+            try:
+                state = resolve_latent_state(
+                    topo, proc.procedure_id, values, procedure_version=proc.version_id
+                )
+                outcome = oracle.evaluate(state).outcome.value
+            except Exception as exc:  # noqa: BLE001 - re-raised with seed, role, attempt
+                raise HistoryLabelError(topo.seed, role, attempt, repr(exc)) from exc
             action_t = clock.history_action_time(
                 topo.seed, PROCEDURE_INDEX_OFFSET[role] + attempt
             )

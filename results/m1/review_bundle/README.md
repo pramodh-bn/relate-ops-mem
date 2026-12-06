@@ -1,6 +1,6 @@
 # M1 review bundle for Codex
 
-**Review status: NOT PERFORMED.** This bundle is the input to the independent read-only review. No findings exist yet.
+**Review status: PERFORMED by Codex (2026-12-06) on this bundle, source commit `b32b41d`.** Findings are in `docs/M1_CODEX_REVIEW.md`; two findings were fixed in `f72f02f`. Codex has not re-checked the fixes and Owner acceptance is pending. This bundle is the input snapshot to that review and was not updated for the fixes.
 
 - Source commit (`git rev-parse HEAD` when the bundle was built): `b32b41d8e445741c4db2e6e91bfa9baa28fa1b9d`
 - Review-fix addition: `docs/JOURNAL.md` and `tests/unit/test_import_isolation.py` were copied in after PR #4 review round 1 (finding 7), because checklist items B7 and G1 name them. The journal copy is a snapshot of the repository file at that time.

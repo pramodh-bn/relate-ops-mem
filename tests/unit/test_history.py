@@ -381,3 +381,31 @@ def test_history_validates_against_schema(seed):
     for variant in ("full", "sparse"):
         for role in ROLES:
             v.validate(history[variant][role])
+
+
+# --------------------------------------------------------------------------
+# History label diagnostics (Codex finding 2; checklist B9)
+# --------------------------------------------------------------------------
+
+
+def test_history_label_failure_names_seed_role_and_attempt(monkeypatch):
+    seed = 4103
+    calls = {"n": 0}
+    real = gen.resolve_latent_state
+
+    def flaky(*args, **kwargs):
+        # procedure_1 attempts 0..2 succeed, the fourth call (attempt 3) fails
+        if calls["n"] == 3:
+            raise RuntimeError("forced binding failure")
+        calls["n"] += 1
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(gen, "resolve_latent_state", flaky)
+    with pytest.raises(gen.HistoryLabelError) as ei:
+        generate_history(_topology(seed), random.Random(seed + 4000))
+    err = ei.value
+    assert err.topology_seed == seed
+    assert err.procedure_role == "procedure_1"
+    assert err.attempt_index == 3
+    assert isinstance(err.__cause__, RuntimeError)
+    assert "4103" in str(err) and "procedure_1" in str(err) and "3" in str(err)
