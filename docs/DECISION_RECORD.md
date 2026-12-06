@@ -28,3 +28,11 @@ Protocol refinement approved by owner: Arm C reported as C_full (primary) and C_
 The owner delegated routine approvals so M1 can finish without per-step owner action.
 Delegated: Kiro runs the remaining M1 tasks (11.1, 11.2, 12.x) and commits and pushes to feature/m1-simulator-fixtures. Kiro command approvals are handled by Kiro's approve-for-me permission preset, set by the owner in ~/.kiro/settings/permissions.yaml. Antigravity (agy -p, read-only plan mode, no merge rights while reviewing) reviews each PR from local git; Kiro fixes its findings. After a clean agy review and a passing test suite, agy may merge feature/m1-simulator-fixtures into dev.
 Not delegated (remain with the owner): merges into main; the PREREG.md freeze; acceptance of the independent Codex review of the oracle and generator; the M1 -> M2 go/no-go decision. No agent may mark PREREG.md FROZEN, claim the Codex review occurred, or start M2.
+
+# ADR-004 - M1 closing decisions (2026-12-06, owner approved)
+1. PR #5 (Codex-finding fixes) merged into dev by the owner.
+2. Owner accepted the independent Codex review (docs/M1_CODEX_REVIEW.md) and its two fixes.
+3. Owner approved the PREREG.md freeze.
+4. Owner required the naming leaks to be fixed before the freeze: detector-visible property ids must not reveal relevance roles, and counterexample identifiers and paths must not reveal categories.
+5. Owner authorized M1 -> M2 (GO) and a PR merging dev into main.
+Order of execution: fix naming leaks and regenerate first, then freeze PREREG and refresh the manifest, then record the freezing commit separately, then open the dev -> main PR. The naming-leak change is made after Codex's review; whether Codex re-checks it is the owner's decision and is recorded in docs/M1_REPORT.md.
