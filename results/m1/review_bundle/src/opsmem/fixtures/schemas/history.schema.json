@@ -1,0 +1,178 @@
+{
+  "$defs": {
+    "execution": {
+      "additionalProperties": false,
+      "properties": {
+        "action_time": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+          "type": "string"
+        },
+        "execution_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/observation"
+          },
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/outcome"
+        },
+        "procedure_version_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "topology_id": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_time",
+        "execution_id",
+        "observations",
+        "outcome",
+        "procedure_version_id",
+        "topology_id"
+      ],
+      "type": "object"
+    },
+    "observation": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bool"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "float"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "conflict": {
+          "type": "boolean"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+          "type": "string"
+        },
+        "property_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "float",
+            "bool",
+            "category"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "boolean"
+          ]
+        }
+      },
+      "required": [
+        "conflict",
+        "observed_at",
+        "property_id",
+        "type",
+        "unit",
+        "value"
+      ],
+      "type": "object"
+    },
+    "outcome": {
+      "enum": [
+        "SUCCESS",
+        "OVERLOAD",
+        "THERMAL_FAILURE",
+        "VERSION_INCOMPATIBLE"
+      ]
+    }
+  },
+  "$id": "opsmem/fixtures/schemas/history.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "executions": {
+      "items": {
+        "$ref": "#/$defs/execution"
+      },
+      "type": "array"
+    },
+    "fixture_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "procedure_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "topology_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "variant": {
+      "enum": [
+        "full",
+        "sparse"
+      ]
+    }
+  },
+  "required": [
+    "executions",
+    "fixture_id",
+    "schema_version",
+    "topology_id"
+  ],
+  "title": "History_Fixture",
+  "type": "object"
+}

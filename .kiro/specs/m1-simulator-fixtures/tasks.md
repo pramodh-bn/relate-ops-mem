@@ -257,16 +257,16 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - _Requirements: 7.8, 7.9, 7.10, 8.16_
 
 - [ ] 12. Documents, review package and report
-  - [ ] 12.1 Confirm PREREG draft state and manifest hash currency
+  - [x] 12.1 Confirm PREREG draft state and manifest hash currency
     - Confirm `docs/PREREG.md` still reads DRAFT and unfrozen, and that its hash in `results/m1/manifest_reproducible.json` equals the current file hash. Record the result in `results/m1/prereg_hash_check.txt`. If it differs, rerun 11.1 and 11.2
     - _Requirements: 7.7, 9.27_
 
-  - [ ] 12.2 Prepare Codex review checklist and source bundle
+  - [x] 12.2 Prepare Codex review checklist and source bundle
     - Create `docs/M1_REVIEW_CHECKLIST.md` (failure laws, strict versus inclusive boundaries, precedence, draw values, version rules, stream separation, no detector imports) and `results/m1/review_bundle/` containing `oracle.py`, generator sources, relevant PREREG sections and the checklist
     - State that the review has not been performed. Do not write findings on Codex's behalf
     - _Requirements: 3.13, 3.14, 3.15, 9.29_
 
-  - [ ] 12.3 Write docs/M1_REPORT.md
+  - [x] 12.3 Write docs/M1_REPORT.md
     - Include every command run with exit codes, files created or changed, actual test and generation results, git status evidence, attempt/success/failure counts and selection bias, deviations (with date, reason, impact, approval status, including the items in the requirements Deviations section that affect protocol or PREREG), limitations, test changes, unresolved items (independent review not performed, PREREG not frozen, M1 not complete without Owner approval), elapsed time against the four-hour timebox, and a statement that no network cost, paid service or hardware was used and secrets are redacted
     - State that after independent review and an Owner-approved freeze (outside M1) the manifest must be refreshed and all hashes re-verified
     - End with a GO or NO-GO (or conditional GO) recommendation for M2 with evidence. Do not claim the review occurred or that PREREG is frozen

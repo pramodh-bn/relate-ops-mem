@@ -58,3 +58,7 @@ The Owner approved a pre-step: neutralise detector-visible names that reveal cor
 
 ## 2026-12-06 M1 task 11.2: manifest export, demo fixture, regeneration check
 Exported reproducible manifest to results/m1/manifest_reproducible.json. Generated and verified fixtures/m1_demo (8 files, 1 topology, no private/; exit 0 both). Full regeneration into a temp directory matched fixtures/m1 on all reproducible fields and all 134 file hashes except input_commit (c35cbcd vs f771131, identical src tree). fixtures/m1 is git-ignored; fixtures/m1_demo and results/m1 are not. Nothing committed.
+
+- M1 task 12.1: PREREG confirmed DRAFT (checklist 0/7 checked); prereg_hash, protocol_hash and 25 source hashes match current files in both manifests; evidence in results/m1/prereg_hash_check.txt.
+## 2026-12-06 M1 task 12.2: Created docs/M1_REVIEW_CHECKLIST.md and results/m1/review_bundle/ (25 files with SHA-256, Codex prompt) for the independent read-only review; review status NOT PERFORMED, no findings written, nothing committed.
+## 2026-12-06 M1 task 12.3: Wrote docs/M1_REPORT.md from results/m1 evidence (CONDITIONAL GO for M2; Codex review NOT PERFORMED, PREREG still DRAFT, wall-clock span about 60 h vs four-hour timebox, focused time not measured); nothing committed.
