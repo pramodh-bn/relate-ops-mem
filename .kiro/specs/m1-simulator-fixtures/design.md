@@ -334,7 +334,7 @@ Record sort order for canonical JSON (Requirement 7.5) is: fixture arrays are so
 
 ### Detector-visible files (per Topology, per procedure where noted)
 
-**Detector_Visible_Topology** (`fixtures/m1/{topology_id}/topology.json`) — schema `topology.schema.json`:
+**Detector_Visible_Topology** (two files per Topology, `fixtures/m1/{topology_id}/topology_view_1.json` and `topology_view_2.json`, one carrying the true edges and one the Corrupted_Observed_Graph; both use identical neutral naming, with fixture_id suffixes `-topology-view-1` / `-topology-view-2`; which slot holds the clean variant is fixed per Topology by seed parity (even: view 1; odd: view 2) and recorded only in the private corruption spec) — schema `topology.schema.json`:
 fields: `schema_version`, `fixture_id`, `topology_id`, `components[]` (`{component_id, kind}` — no relevance flag), `property_ownership[]` (`{property_id, component_id, type, unit}` — no `relevant` field, no Relevant_Property identification), `procedure_targets[]` (`{procedure_id, version, target_component_id}` — no dependency closure), `observed_graph[]` (`{from, to}` — the true edges in the uncorrupted condition, or the Corrupted_Observed_Graph edges in the graph-corruption condition; never both, never a reference to which). This resolves Deviation 5: there is no `relevant` flag and no precomputed dependency closure anywhere in this file (Requirement 6.12).
 
 **History_Fixture** (`fixtures/m1/{topology_id}/history_{procedure_id}.json`, plus a `_sparse` variant) — schema `history.schema.json`:

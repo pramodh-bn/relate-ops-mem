@@ -1,0 +1,11 @@
+top-level: schema_version equal=True fixture_id equal=True
+reproducible keys compared: 18
+reproducible keys differing: ['input_commit']
+  input_commit: fixtures/m1='c35cbcd0db90b4c4d14a4596ecbde5c03e6ff8af' regen='f771131bd038a15b707f3124125ea9dbcf186d72'
+file_hashes entries (fixtures/m1 manifest): 134; regen files on disk: 135
+regen files vs fixtures/m1 manifest hashes: mismatches=0 []
+regen extra files not in manifest: []
+runtime metadata excluded from comparison (generated_at, host_name, elapsed_seconds)
+RESULT: DIFFERENCES FOUND
+NOTE: the only differing reproducible field is input_commit (c35cbcd vs HEAD f771131). git rev-parse confirms both commits have the same src tree (61dd0138a194e3db46f04463c22842255e444f89). All 18 other reproducible fields, including 134 file hashes, source hashes, prereg/protocol hashes and stream seeds, are identical. Regeneration: exit 0, 135 files (134 hashed + manifest), 29443920 bytes, 183.563 s. Temp directory deleted afterwards.
+CORRECTION 2026-12-06 (PR #4 review round 1, finding 6): the NOTE line above says '18 other reproducible fields'. The correct count is 17: 18 keys were compared and 1 (input_commit) differed. Raw lines above are unchanged.
