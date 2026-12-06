@@ -48,3 +48,10 @@ The Owner approved a pre-step: neutralise detector-visible names that reveal cor
 - HEAD 2648de3. `python -m opsmem.fixtures generate --out fixtures/m1` exited 2: "REFUSED: target fixtures/m1 is not empty and holds no fixture manifest". The target holds only an empty, git-ignored `fixtures/m1/private/` directory.
 - The sandbox denied `Remove-Item` on that directory (Access is denied). I did not work around it. Verify, pytest and the manifest checks were not run. Raw output: `results/m1/generate_output_blocked_attempt.txt` (renamed so the real 11.1 run cannot overwrite it).
 - Owner action: delete the empty `fixtures/m1` directory in a native terminal, then rerun 11.1. Consider whether `generate` should accept a target that contains only empty directories (a code change, not made here).
+## Session entry: task 11.1 results (sandbox off)
+- Branch feature/m1-simulator-fixtures, input commit c35cbcd0db90b4c4d14a4596ecbde5c03e6ff8af, `input_tree_dirty` false. Generate (135 files, 29,443,920 bytes, 405 s wall; manifest runtime 223.2 s) and verify exit 0: `results/m1/generate_output.txt`, `generate_head.txt`, `verify_output.txt`.
+- Manifest: 12 topologies (4101 to 4112), 30 successes per procedure per topology, no shortfall flags. Evaluation states 200 per topology, 2400 total. Attempts per topology: procedure_1 34 to 44, procedure_2 272 to 458. The manifest records failure counts per procedure but not by outcome.
+- Corruption achieved: removal rate 0.25 to 0.40, addition rate 0.0 to 0.20 (topologies 4107, 4108, 4112 had zero additions).
+- Full suite `python -m pytest tests/ -q`: 690 passed, 0 failed, 0 errors, 765.05 s (0:12:45). Raw output: `results/m1/pytest_output.txt`. The exit code file records 0 as inferred, because the process handle was not kept; the output shows no failures or errors.
+- `fixtures/m1/` is git-ignored (.gitignore line 5). The manifest hashes only src simulator/fixtures dirs, schemas, docs/PREREG.md and docs/EXPERIMENT_PROTOCOL.md, so the uncommitted DECISION_RECORD.md and tasks edits do not affect it.
+- Nothing committed or pushed.
