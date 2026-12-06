@@ -46,5 +46,5 @@ The Owner approved a pre-step: neutralise detector-visible names that reveal cor
 ## Session entry: task 11.1 blocked (generation refused)
 
 - HEAD 2648de3. `python -m opsmem.fixtures generate --out fixtures/m1` exited 2: "REFUSED: target fixtures/m1 is not empty and holds no fixture manifest". The target holds only an empty, git-ignored `fixtures/m1/private/` directory.
-- The sandbox denied `Remove-Item` on that directory (Access is denied). I did not work around it. Verify, pytest and the manifest checks were not run. Raw output: `results/m1/generate_output.txt`.
+- The sandbox denied `Remove-Item` on that directory (Access is denied). I did not work around it. Verify, pytest and the manifest checks were not run. Raw output: `results/m1/generate_output_blocked_attempt.txt` (renamed so the real 11.1 run cannot overwrite it).
 - Owner action: delete the empty `fixtures/m1` directory in a native terminal, then rerun 11.1. Consider whether `generate` should accept a target that contains only empty directories (a code change, not made here).

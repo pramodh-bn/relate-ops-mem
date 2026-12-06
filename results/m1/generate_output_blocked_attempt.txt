@@ -12,3 +12,4 @@ At line:4 char:4
     + FullyQualifiedErrorId : NativeCommandError
  
 
+CORRECTION (2026-12-05): the NOTE line above is wrong. fixtures/m1/private was NOT removed before this run; the sandbox denied Remove-Item, and the empty directory is why generate refused. It was removed later, with the sandbox off, before the real 11.1 run. Raw lines above are left unchanged.
