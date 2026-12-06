@@ -845,6 +845,16 @@
         "executionId": "4a7a3926-b155-40e0-bc4c-d11aa0a77e44",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796430706373
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570196847
+      },
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570530201
       }
     ],
     "12.1 Confirm PREREG draft state and manifest hash currency": [
@@ -921,6 +931,13 @@
         "executionId": "7f32c8ed-eeb1-410e-954a-42162117c8a4",
         "chatSessionId": "sess_e6dc10b0-7668-4454-8f19-7e82aca71232",
         "timestamp": 1796483745355
+      }
+    ],
+    "11. Evidence capture": [
+      {
+        "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796570530314
       }
     ]
   }

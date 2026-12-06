@@ -55,3 +55,6 @@ The Owner approved a pre-step: neutralise detector-visible names that reveal cor
 - Full suite `python -m pytest tests/ -q`: 690 passed, 0 failed, 0 errors, 765.05 s (0:12:45). Raw output: `results/m1/pytest_output.txt`. The exit code file records 0 as inferred, because the process handle was not kept; the output shows no failures or errors.
 - `fixtures/m1/` is git-ignored (.gitignore line 5). The manifest hashes only src simulator/fixtures dirs, schemas, docs/PREREG.md and docs/EXPERIMENT_PROTOCOL.md, so the uncommitted DECISION_RECORD.md and tasks edits do not affect it.
 - Nothing committed or pushed.
+
+## 2026-12-06 M1 task 11.2: manifest export, demo fixture, regeneration check
+Exported reproducible manifest to results/m1/manifest_reproducible.json. Generated and verified fixtures/m1_demo (8 files, 1 topology, no private/; exit 0 both). Full regeneration into a temp directory matched fixtures/m1 on all reproducible fields and all 134 file hashes except input_commit (c35cbcd vs f771131, identical src tree). fixtures/m1 is git-ignored; fixtures/m1_demo and results/m1 are not. Nothing committed.

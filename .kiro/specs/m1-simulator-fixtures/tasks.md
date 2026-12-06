@@ -236,7 +236,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
 - [x] 10. Checkpoint - Pipeline complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 11. Evidence capture
+- [x] 11. Evidence capture
   - [x] 11.0 Draft docs/PREREG.md (status DRAFT) before final generation
     - Moved here from the former position of task 12.1 so that the manifest's PREREG hash is current when fixtures are generated and verified. Complete this task before 11.1
     - Update `docs/PREREG.md` with items from Requirement 9: 12 seeds, five Stream_Seed formulas and values, draw order per stream, sample sizes, distributions, clock origin and spacing, `random.Random` on Python 3.12.10, Arms A, B, C_full, C_matched, C-prime, H0, H0 matching and confounding, metric definitions, Contract_Verdict_Rule, gate precedence, C-prime rule, corruption rule, counterexamples and holdouts, 2,400-state primary set, duplicate handling, private/detector-visible separation, Codex as reviewer with review stated as not performed, existing thresholds unchanged
@@ -250,7 +250,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - If any source, schema or PREREG file changes after this run, rerun this task so the manifest hashes are current
     - _Requirements: 6.8, 8.1, 8.17, 8.18_
 
-  - [ ] 11.2 Export committed manifest copy and demo fixture
+  - [x] 11.2 Export committed manifest copy and demo fixture
     - Write the reproducible manifest content (no runtime metadata, no private labels) to `results/m1/manifest_reproducible.json`
     - Run `generate --demo --out fixtures/m1_demo` for one Topology, detector-visible files only, and verify it. Confirm `git status` shows `fixtures/m1/` ignored and `fixtures/m1_demo/` and `results/m1/` trackable. Do not commit unless the Owner asks
     - Regenerate into a second temporary directory and confirm the reproducible manifest content matches, as evidence that the full dataset is regenerable from the generator and seeds. Save the output to `results/m1/regeneration_check.txt`
