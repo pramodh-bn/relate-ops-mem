@@ -1,14 +1,29 @@
 # M1 Report: Simulator and Fixtures
 
-Spec: `.kiro/specs/m1-simulator-fixtures`. Branch: `feature/m1-simulator-fixtures`. Built from repository evidence in `results/m1/`, `docs/JOURNAL.md`, `docs/DECISION_RECORD.md`, `docs/PREREG.md` and `git log`. Nothing in this report is estimated unless it says so.
+Spec: `.kiro/specs/m1-simulator-fixtures`. Branch: `feature/m1-codex-fixes` (post-Codex-review state, HEAD `f72f02f`; the original M1 work is on `feature/m1-simulator-fixtures`, merged in PR #4). Built from repository evidence in `results/m1/`, `docs/JOURNAL.md`, `docs/DECISION_RECORD.md`, `docs/PREREG.md` and `git log`. Nothing in this report is estimated unless it says so.
 
 ## 1. Status and recommendation
 
-- **Implementation status:** complete and verified. Fixtures generated (135 files), `verify` exit 0, full suite 690 passed, regeneration check matches all 134 file hashes.
-- **M1 is not accepted.** Acceptance, the independent review, the PREREG freeze, the merge to `main` and the M2 decision belong to the Owner.
-- **Recommendation: CONDITIONAL GO for M2** (details in section 12). Conditions: (a) Codex review findings resolved, (b) Owner-approved PREREG freeze followed by a manifest refresh and hash re-verification, (c) Owner review of the naming-leak limitations in section 9.
-- **Not done:** independent Codex review (NOT PERFORMED). `docs/PREREG.md` is DRAFT and not frozen (freeze checklist 0 of 7 checked, `results/m1/prereg_hash_check.txt`).
+- **Implementation status:** complete and verified after the Codex fixes, regenerated from `f72f02f`. Fixtures generated (135 files, 29,535,631 bytes), `verify` exit 0, full suite 691 passed (exit code 0), regeneration identical (18/18 reproducible keys, digest match, all 134 file hashes match).
+- **Independent review:** performed by Codex (2026-12-06, commit `b32b41d`). Two findings, both fixed (section 7.1). **Owner acceptance of the review is still pending, and Codex has not re-checked the fixes.**
+- **M1 is not accepted.** Acceptance, the review acceptance, the PREREG freeze, the merge to `main` and the M2 decision belong to the Owner.
+- **Recommendation: CONDITIONAL GO for M2** (details in section 12). Conditions: (a) Owner accepts the Codex review, optionally after Codex re-checks the fixes, (b) Owner-approved PREREG freeze followed by a manifest refresh and hash re-verification, (c) Owner review of the naming-leak limitations in section 9.
+- **Not done:** PREREG freeze. `docs/PREREG.md` is DRAFT and not frozen (freeze checklist 0 of 7 checked, `results/m1/prereg_hash_check.txt`).
 - **Timebox:** the four-hour timebox was far exceeded in wall-clock terms (section 3).
+
+## 1.1 Superseded pre-Codex-fix values
+
+The tables below use the regenerated values from `f72f02f`. The earlier values, from the generation at `c35cbcd` (committed in `4972dbc`), are kept only as history. Their raw files are in `results/m1/superseded_pre_codex_fixes/`.
+
+| Item | Superseded (pre-Codex-fix) | Current (`f72f02f`) |
+|---|---|---|
+| Generate | 135 files, 29,443,920 bytes, 404.969 s (406.0 s wall), exit 0 | 135 files, 29,535,631 bytes, 99.078 s (99.433 s wall), exit 0 |
+| Full suite | 690 passed, 765.05 s, exit inferred | 691 passed, 325.63 s, `EXIT_CODE=0` (`pytest_codex_fixes.txt`) |
+| `input_commit` | `c35cbcd` | `f72f02f` |
+| `prereg_hash` | `9dd99ae3...` | `a2c8a299...` (see section 10) |
+| Regeneration | one key differed (`input_commit`) | identical, 0 differing keys |
+
+Among the 134 hashed fixture files, only the two `mixed_regime` counterexample fixture files changed. Primary topology, history and evaluation hashes are unchanged.
 
 ## 2. Environment
 
@@ -28,7 +43,7 @@ M0 baseline: `d850a81` (accepted, gates G1-G8 PASS). Git status before M1 is in 
 ## 3. Timeline and elapsed time against the four-hour timebox
 
 - **Recorded start:** 2026-12-03T22:20:53-05:00 (`start_time.txt`).
-- **Last commit before this report:** `b32b41d`, 2026-12-06T10:22:13-05:00. That is about 60 hours of wall-clock time after the recorded start (2 days 12 h 1 min).
+- **Last commit before the original report:** `b32b41d`, 2026-12-06T10:22:13-05:00. That is about 60 hours of wall-clock time after the recorded start (2 days 12 h 1 min).
 - **Result: the wall-clock span far exceeded the four-hour timebox.** The span includes owner-action pauses, a machine restart and sandbox problems, so it is not working time.
 - **Focused working time: not measured.** No evidence supports an estimate, so none is given.
 
@@ -39,9 +54,9 @@ Sessions, from git commit times and the journal:
 | 12-03 | `b3d49ce` 22:23, `b3ff4f1` 22:55 | Environment decisions (ADR-002), M1 spec, scaffolding, domain primitives, Hypothesis pin |
 | 12-04 | `fd84de3` (merge of PR #1) 00:16, `1831d79` 19:37, `7abfa7b` 19:54 | Simulator core; fixture generation, schemas, tests; checkpoint 8 |
 | 12-05 | `2648de3` 16:27, `d8da9cc` 16:41, `c35cbcd` 19:41 | Manifest, CLI, leakage and integration tests, topology view rename, draft PREREG; blocked 11.1 attempt; PR #4 review fixes. Work paused for a machine restart and for owner actions (native-terminal suite run, deleting an empty directory). |
-| 12-06 | `f771131` 10:16, `b32b41d` 10:22 | Final generation and full suite (11.1), manifest export, demo, regeneration check (11.2). Tasks 12.1 and 12.2 (task 12 deliverables committed in `4972dbc`; review-fix commit follows). |
+| 12-06 | `f771131` 10:16, `b32b41d` 10:22 | Final generation and full suite (11.1), manifest export, demo, regeneration check (11.2). Tasks 12.1 and 12.2 (task 12 deliverables committed in `4972dbc`). After PR #4 merged (`256a80d`), `f778cd4` added the Codex review and `f72f02f` fixed its findings. |
 
-Run durations that are recorded: generate 406.0 s (`generate_output.txt`), full pytest 765.05 s, demo generation 20.6 s, regeneration 183.6 s.
+Run durations that are recorded for the current state: generate 99.433 s (`generate_output.txt`), full pytest 325.63 s (`pytest_codex_fixes.txt`), demo generation 5.773 s (`demo_output.txt`), regeneration 98.29 s (`regeneration_check.txt`). Superseded: 406.0 s, 765.05 s, 20.6 s and 183.6 s.
 
 ## 4. Commands and exit codes
 
@@ -52,15 +67,18 @@ Run durations that are recorded: generate 406.0 s (`generate_output.txt`), full 
 | `pytest` (checkpoint 8) | 0 (`EXIT_CODE=0` in file) | 645 passed in 60.97s (0:01:00) | `pytest_checkpoint8.txt` |
 | `pytest tests/` (task 11.0, in agent sandbox) | 1 | 646 passed, 44 errors, 83.78 s | `pytest_task11_0.txt` |
 | `python -m opsmem.fixtures generate --out fixtures/m1` (HEAD `2648de3`) | **2** | REFUSED: target held an empty ignored `private/` directory; sandbox denied cleanup | `generate_output_blocked_attempt.txt` |
-| `python -m opsmem.fixtures generate --out fixtures/m1` (HEAD `c35cbcd`) | 0 | 135 files, 29,443,920 bytes, 404.969 s reported by generator, 406.0 s wall | `generate_output.txt`, `generate_head.txt` |
+| `python -m opsmem.fixtures generate --out fixtures/m1` (HEAD `c35cbcd`, superseded) | 0 | 135 files, 29,443,920 bytes, 404.969 s reported, 406.0 s wall | `superseded_pre_codex_fixes/generate_output.txt` |
+| `python -m opsmem.fixtures generate --out fixtures/m1` (HEAD `f72f02f`) | 0 | 135 files, 29,535,631 bytes, 99.078 s reported, 99.433 s wall | `generate_output.txt`, `generate_head.txt` |
 | `python -m opsmem.fixtures verify --out fixtures/m1` | 0 | `verify OK (full manifest)` | `verify_output.txt` |
-| `python -m pytest tests/ -q` | **0, inferred** | 690 passed in 765.05 s (0:12:45) | `pytest_output.txt`, `pytest_exit_code.txt` |
-| `python -m opsmem.fixtures generate --demo --out fixtures/m1_demo` | 0 | 8 files, 2,141,940 bytes, 20.578 s | `demo_output.txt` |
+| `pytest` (post-Codex fixes) | **0** (`EXIT_CODE=0` in file) | **691 passed** in 325.63 s (0:05:25) | `pytest_codex_fixes.txt` |
+| `python -m pytest tests/ -q` (HEAD `c35cbcd`, superseded) | 0, inferred | 690 passed in 765.05 s (0:12:45) | `pytest_output.txt`, `pytest_exit_code.txt` |
+| `python -m opsmem.fixtures generate --demo --out fixtures/m1_demo` | 0 | 8 files, 2,141,940 bytes, 5.407 s; no demo fixture file hash changed | `demo_output.txt` |
 | `python -m opsmem.fixtures verify --out fixtures/m1_demo` | 0 | `verify OK (demo manifest)` | `demo_output.txt` |
-| Regeneration into a temp directory, compared with `fixtures/m1` | 0 (generation) | 135 files, 29,443,920 bytes, 183.563 s; see section 6 | `regeneration_check.txt` |
-| PREREG hash check (task 12.1) | verify exit 0 | all hashes match | `prereg_hash_check.txt` |
+| Regeneration into a temp directory, compared with `fixtures/m1` | 0 (generation) | 135 files, 29,535,631 bytes, 98.047 s; IDENTICAL, 18/18 reproducible keys, digest match; see section 6 | `regeneration_check.txt` |
+| PREREG hash check | verify exit 0 | all hashes match, PREREG DRAFT | `prereg_hash_check.txt` |
+| History byte-identity check, seeds 4101 to 4112 | n/a | IDENTICAL for all 12 seeds | `history_byte_identity.txt` |
 
-The pytest exit code for the 690-passed run was inferred, because the process handle was not retained. The output ends with `690 passed` and shows no failures or errors.
+The earlier 690-passed run had an inferred exit code. The 691-passed run records `EXIT_CODE=0`, so that limitation does not apply to the final suite.
 
 ## 5. Files created
 
@@ -87,7 +105,7 @@ Documents and evidence:
 
 ## 6. Generation results
 
-Manifest: `results/m1/manifest_reproducible.json` (`input_commit` `c35cbcd0...`, `input_tree_dirty` false). 12 topologies (4101 to 4112), each with 200 evaluation states (2,400 total), and 30 successful Executions per procedure per topology (360 per procedure). All `shortfall_flags` are false. Seeds were not resampled.
+Manifest: `results/m1/manifest_reproducible.json` (`input_commit` `f72f02f7...`; `input_tree_dirty` false at the regeneration check). 12 topologies (4101 to 4112), each with 200 evaluation states (2,400 total), and 30 successful Executions per procedure per topology (360 per procedure). All `shortfall_flags` are false. Seeds were not resampled.
 
 ### Attempts, successes and failures per topology and procedure
 
@@ -140,7 +158,7 @@ The configured mask probability is 0.10 per observation (one `random() < 0.10` d
 
 ### Regeneration check (`regeneration_check.txt`)
 
-18 reproducible fields compared. One differs: `input_commit` (`c35cbcd` vs `f771131`). Both commits have the same `src` tree (`61dd0138...`). Regeneration produced 135 files; all 134 hashed files match the committed manifest with 0 mismatches and no extra files. The script's literal result line is `RESULT: DIFFERENCES FOUND`, caused only by `input_commit`.
+Post-Codex-fix check at HEAD `f72f02f`: 18 reproducible keys compared, none differ; `reproducible_digest` matches (`bcf09d4b...`). Regeneration produced 135 files; all 134 hashed files match the manifest with 0 mismatches and no extra files. Result line: `RESULT: IDENTICAL`. The earlier check (superseded) had one differing key, `input_commit`, and ended `DIFFERENCES FOUND`.
 
 ## 7. Test history
 
@@ -151,13 +169,27 @@ The configured mask probability is 0.10 per observation (one `random() < 0.10` d
 | Task 10 checkpoint | 686 | 686 passed (JOURNAL) | 0 | JOURNAL |
 | Task 11.0 run, agent sandbox | 690 | 646 passed, 44 errors, 83.78 s | 1 | `pytest_task11_0.txt` |
 | Owner run 2026-12-05, native terminal | not confirmed | "100% passed" | not captured | `pytest_owner_run_11_0.txt` |
-| Task 11.1 final run | 690 | **690 passed**, 765.05 s | 0 (inferred) | `pytest_output.txt` |
+| Task 11.1 run (superseded) | 690 | 690 passed, 765.05 s | 0 (inferred) | `pytest_output.txt` |
+| Post-Codex-fix final run | 691 | **691 passed**, 325.63 s | **0** (`EXIT_CODE=0`) | `pytest_codex_fixes.txt` |
 
 The 44 errors in the 11.0 run were environmental. Every one is a fixture-setup `PermissionError: [WinError 5]` raised when pytest created its `tmp_path` base directory under the Kiro OS sandbox. No test failed on an assertion. Distribution: test_pipeline 11, test_canonical_json 12, test_detector_isolation 5, test_import_isolation 1, test_leakage 15. The owner reran the suite outside the sandbox and reported a pass. The agent has no raw output of that run and the owner did not confirm a test count.
 
 The journal also notes an earlier stray log, `results_full_tmp.txt`, ending `690 passed in 3802.55s (1:03:22)` (deleted; not in the evidence set).
 
-**Test changes (Requirement 8.18):** one definition change, the H0 coverage rule on 2026-12-04, which updated tests in `tests/unit/test_h0.py` (section 8, item D2). No test was skipped, deleted or weakened.
+**Test changes (Requirement 8.18):** two. The H0 coverage rule on 2026-12-04 updated tests in `tests/unit/test_h0.py` (section 8, item D2). On 2026-12-06 `test_mixed_regime_in_range_but_harmful` became the stricter `test_mixed_regime_in_successful_envelope_but_harmful` (`results/m1/deviations.txt`). No test was skipped, deleted or weakened.
+
+### 7.1 Independent review by Codex
+
+Reviewer: Codex. Date: 2026-12-06. Commit reviewed: `b32b41d`. Findings and verdict are in `docs/M1_CODEX_REVIEW.md`: two findings, verdict "findings that must be fixed". All other checklist slots are `yes`. The review was a source review of `results/m1/review_bundle/` only; the reviewer did not open fixtures or run tests or the generator.
+
+| # | Finding | Fix (commit `f72f02f`) |
+|---|---|---|
+| 1 | The mixed-regime fixture had two successes and was checked against the sampling range (15 to 90 W), not the successful-history envelope, so it could not establish familiar harm under the PREREG rule (at least 20 distinct successes per property). | The fixture now has 24 successful executions (two regimes). The query lies inside the successful envelope with n >= 20, and the Oracle gives OVERLOAD. The test asserts all of this. The FAMILIAR verdict is an expectation only, to be verified against the real detector in M2. |
+| 2 | `generate_history` did not wrap history label errors with the seed and attempt, so the checklist claim of a seed-naming diagnostic was unsupported for history. | `HistoryLabelError` added (topology seed, procedure role, attempt index). History output is byte-identical for all 12 seeds (`results/m1/history_byte_identity.txt`). |
+
+B7: the reviewer found no detector-driven selection in the code, but states that the claim that no distribution was ever tuned to detector behavior is **not independently verifiable** historically from the snapshot.
+
+Status: **Owner acceptance of the review is pending. Codex has not verified the fixes** (it reviewed `b32b41d`; the fixes are in `f72f02f`). The mixed-regime change is recorded in `results/m1/deviations.txt` (2026-12-06, "owner requested") and PREREG section 17, item 7.
 
 ## 8. Deviations
 
@@ -221,13 +253,16 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 - **THERMAL_FAILURE never occurs in history.** History temperature is drawn from `TEMPERATURE_RANGE_C = (18, 35)` in `src/opsmem/fixtures/generator.py`, and the failure law is `temperature_c > 40`, so generated history never exercises it. Drift states (`DRIFT_TEMPERATURE_RANGE_C = (18, 45)`) do.
 - **Possible naming leak in property ids.** Property ids carry role-like suffixes. This was flagged in the 4.7 work and not fixed. Requires Owner review.
 - **Counterexample fixture_ids contain category words.** The counterexample fixtures are detector-visible and their fixture_ids and directory names (for example `duplicates_conflicts`, `empty_closure`, `holdouts`, `mixed_regime`, `unknown_version`, `missing_edge`) name the category.
-- **Pytest exit code inferred.** The exit code for the 690-passed run was inferred from the output (section 4).
+- **Historical tuning claim.** Codex could not independently verify that no distribution was tuned to detector behavior (B7, section 7.1).
+- **Codex has not re-checked the fixes.** The review covers `b32b41d`, not `f72f02f`.
+- **Mixed-regime FAMILIAR verdict is an expectation.** It is to be verified against the real detector in M2.
+- **Earlier pytest exit code was inferred.** This applies only to the superseded 690-passed run (section 4); the final 691-passed run has `EXIT_CODE=0`.
 - **Owner-run suite not captured.** The Owner's native-terminal pass has no raw output and no confirmed count.
 - **Optional task 9.5 skipped.** The extra Hypothesis property tests were not written. Required property tests exist in `tests/properties/`.
 - **Selection bias not quantified.** Only counts are recorded (section 6).
 - **Observed mask rate not recorded.**
 - **`design.md` is stale** in several places listed in section 8.2 (items 1, 3, 5, 6, 8).
-- **Manifest dependence on commit.** `input_commit` is `c35cbcd`; HEAD has the same `src` tree.
+- **Manifest dependence on commit.** `input_commit` is `f72f02f`. Any later edit to a hashed input, including `docs/PREREG.md`, requires regeneration and a hash re-check.
 - **Generator strictness.** `generate` refuses a target directory that is non-empty and has no manifest, including one holding only an empty directory. The journal raised, and did not act on, whether to relax this.
 - **Platform.** Windows only; Linux reproducibility is deferred (ADR-002).
 
@@ -235,13 +270,14 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 
 | Item | Status |
 |---|---|
-| Independent Codex review of the oracle and generator | **NOT PERFORMED.** Bundle prepared: `docs/M1_REVIEW_CHECKLIST.md` and `results/m1/review_bundle/` (source commit `b32b41d`; bundle README states "Review status: NOT PERFORMED"). No findings exist. |
-| `docs/PREREG.md` freeze | **DRAFT, not frozen.** Freeze checklist 0 of 7 checked. |
-| Manifest refresh after review and freeze | After the independent review and an Owner-approved freeze (outside M1), the manifest must be refreshed and all hashes re-verified. The current `prereg_hash` (`9dd99ae3...`) and `protocol_hash` (`d35a3a05...`) match the draft files only. |
+| Independent Codex review of the oracle and generator | **Performed** (Codex, 2026-12-06, commit `b32b41d`); findings in `docs/M1_CODEX_REVIEW.md`; both fixed in `f72f02f`. **Owner acceptance pending.** Optional Codex re-check of the fixes: not done. |
+| `docs/PREREG.md` freeze | **DRAFT, not frozen.** Freeze checklist 0 of 7 checked. Needs Owner approval. |
+| Manifest refresh after review and freeze | After the independent review and an Owner-approved freeze (outside M1), the manifest must be refreshed and all hashes re-verified. The recorded `prereg_hash` (`a2c8a299...`) and `protocol_hash` (`d35a3a05...`) matched the draft files at the post-Codex-fix check. The later PREREG section 15 edit changes the PREREG hash, so the manifest must be regenerated and the hash check rerun once that edit is committed. |
+| Naming-leak limitations (section 9) | Open; Owner decision. |
 | Merge to `main` | Not delegated; open. |
 | M1 acceptance and M2 go/no-go | Open. No M2 work has started. |
 | Approval record for the label-schema regime move and for deviations marked "orchestrator approved" | Open. |
-| Commit state | Task 12 deliverables committed in `4972dbc` on `feature/m1-simulator-fixtures`; review-fix commit follows. |
+| Commit state | Codex review in `f778cd4`, fixes in `f72f02f` on `feature/m1-codex-fixes`. The regenerated `results/m1/` files and this pass's doc edits are uncommitted. |
 
 ## 11. Cost, hardware and secrets
 
@@ -252,15 +288,16 @@ No network cost, paid service, hardware or real infrastructure was used. No secr
 Evidence for GO:
 
 - 12 topologies generated with 30 successes per procedure each and no shortfall; 2,400 evaluation states.
-- `verify` exit 0; regeneration reproduces all 134 file hashes and all 17 other reproducible fields, with only `input_commit` differing and identical `src` trees.
-- Full suite 690 passed with 0 failures, 0 errors (the earlier 44 errors were sandbox permission errors, and the owner reran outside the sandbox).
+- `verify` exit 0; regeneration at `f72f02f` is identical (18/18 reproducible keys, digest match, all 134 file hashes).
+- Full suite 691 passed, `EXIT_CODE=0` (the earlier 44 errors were sandbox permission errors).
+- Independent Codex review performed; both findings fixed.
 - Oracle and detector are separate; leakage, isolation and import-isolation tests pass.
-- PREREG hashes in both manifests match the current draft; PREREG status is honestly DRAFT.
+- PREREG hashes in both manifests matched the draft at the post-Codex-fix check; PREREG status is honestly DRAFT.
 
 Conditions that keep this from being an unconditional GO:
 
-1. **(a) Codex review.** The independent review has not been performed. Its findings must be resolved before M2 relies on the oracle and generator.
+1. **(a) Codex review acceptance.** The Owner must accept the review and its fixes. Optionally Codex re-checks the fixes at `f72f02f` (not done). The mixed-regime FAMILIAR expectation must be verified in M2.
 2. **(b) PREREG freeze.** PREREG is DRAFT. After the Owner approves a freeze, refresh the manifest and re-verify all hashes.
 3. **(c) Naming-leak limitations.** Owner review is needed of the role-like property-id suffixes and category words in counterexample fixture_ids (section 9).
 
-Not a condition but noted: the wall-clock span far exceeded the timebox, the pytest exit code was inferred, and several `design.md` sections are stale. Stop here for the Owner. Do not start M2.
+Not a condition but noted: the wall-clock span far exceeded the timebox, the B7 tuning claim is not independently verifiable, and several `design.md` sections are stale. Stop here for the Owner. Do not start M2.

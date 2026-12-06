@@ -1,7 +1,20 @@
-$ python -m opsmem.fixtures generate --demo --out fixtures/m1_demo
-generated demo fixtures: 8 files, 2141940 bytes, 20.578 s -> D:\Workspace\relate-ops-mem\fixtures\m1_demo
-exit code: 0
+COMMAND: python -m opsmem.fixtures generate --demo --out fixtures/m1_demo
+generated demo fixtures: 8 files, 2141940 bytes, 5.407 s -> D:\Workspace\relate-ops-mem\fixtures\m1_demo
 
-$ python -m opsmem.fixtures verify --out fixtures/m1_demo
+EXIT_CODE: 0
+ELAPSED: 5.773 s
+
+COMMAND: python -m opsmem.fixtures verify --out fixtures/m1_demo
 verify OK (demo manifest): fixtures\m1_demo
-exit code: 0
+
+EXIT_CODE: 0
+
+DEMO FILES DIFFERING FROM GIT HEAD (git status --porcelain -- fixtures/m1_demo):
+ M fixtures/m1_demo/demo_manifest.json
+
+DETAIL (parsed JSON comparison, HEAD f72f02f demo_manifest.json vs regenerated):
+- file_hashes: all 7 demo fixture files have identical hashes (no fixture file under fixtures/m1_demo differs from HEAD).
+- source_hashes changed for 2 entries:
+  src/opsmem/fixtures/counterexamples.py HEAD=5e9fef424ca4710eb69b03d5c78194b8d532c2bc8d45e2c9f404d6c4b96b6031 new=20e4cfa0e3efba685e918870e35745a06e3785366ec2793514f8b2285e97b18d
+  src/opsmem/fixtures/generator.py       HEAD=ab7a778ff76bbfc4e3aae619a825c3e2c9bfe82e7e084015400c7edb46709ff2 new=7e6b3c00defc76375c0746cb451b706793ee77f01a09ee1f013f5afd1a02f88c
+- all other keys identical.

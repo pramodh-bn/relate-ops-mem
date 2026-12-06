@@ -1,0 +1,7 @@
+$ python -m opsmem.fixtures generate --demo --out fixtures/m1_demo
+generated demo fixtures: 8 files, 2141940 bytes, 20.578 s -> D:\Workspace\relate-ops-mem\fixtures\m1_demo
+exit code: 0
+
+$ python -m opsmem.fixtures verify --out fixtures/m1_demo
+verify OK (demo manifest): fixtures\m1_demo
+exit code: 0

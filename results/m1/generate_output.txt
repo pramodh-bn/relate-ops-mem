@@ -1,5 +1,4 @@
-﻿EXIT_CODE=0
-ELAPSED_SECONDS=406.0040334
---- OUTPUT (stdout+stderr) ---
-generated fixtures: 135 files, 29443920 bytes, 404.969 s -> D:\Workspace\relate-ops-mem\fixtures\m1
+generated fixtures: 135 files, 29535631 bytes, 99.078 s -> D:\Workspace\relate-ops-mem\fixtures\m1
 
+EXIT_CODE: 0
+ELAPSED: 99.433 s

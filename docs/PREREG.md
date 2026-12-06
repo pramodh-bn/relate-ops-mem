@@ -208,7 +208,7 @@ n_min = 20; freshness = 60 simulated seconds; exact version partition; numeric i
 
 ## 15. Independent review
 
-Codex is named as the Independent_Reviewer of the Oracle and the generator. **The independent review has NOT been performed.** It will be described as performed only after Codex's written findings exist in the repository. The review package covers the failure laws, strict and inclusive boundaries, precedence, draw values, version rules, stream independence and the absence of detector imports.
+Codex is named as the Independent_Reviewer of the Oracle and the generator. **The independent review was performed by Codex (2026-12-06, commit `b32b41d`); its written findings are in `docs/M1_CODEX_REVIEW.md`** (two findings, both fixed in the repository; Codex has not re-checked the fixes). Owner acceptance of the review is pending, and the PREREG freeze still requires Owner approval. This document remains DRAFT. The review package covers the failure laws, strict and inclusive boundaries, precedence, draw values, version rules, stream independence and the absence of detector imports.
 
 ## 16. Freeze procedure and hash refresh
 

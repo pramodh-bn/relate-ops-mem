@@ -1,0 +1,5 @@
+﻿EXIT_CODE=0
+ELAPSED_SECONDS=0.4877807
+--- OUTPUT (stdout+stderr) ---
+verify OK (full manifest): fixtures\m1
+

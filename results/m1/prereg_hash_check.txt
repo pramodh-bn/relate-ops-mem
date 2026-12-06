@@ -1,19 +1,15 @@
-﻿Task 12.1 PREREG draft state and manifest hash currency
-Branch: feature/m1-simulator-fixtures
+PREREG hash check (post-Codex-fix), HEAD f72f02f7a8d11d1febbf73c88b526e1a30f2441d, branch feature/m1-codex-fixes
 Hash rule: opsmem.fixtures.manifest.hash_source_file (sha256, CRLF normalized to LF)
-
 DRAFT confirmation (docs/PREREG.md):
-- Line 1 heading: "Preregistration - DRAFT, NOT YET FROZEN"; line 3: "Status: DRAFT."
-- No FROZEN status claim (FROZEN appears only in negations / the refresh-after-freeze note)
-- Freeze checklist (lines 228-234): 7 items, 0 checked, 7 unchecked
-
-results/m1/manifest_reproducible.json prereg_hash: manifest=9dd99ae39887b5e4d2b974530b6076dc56ba8c0206d427ec1f51a727c572ab78 current=9dd99ae39887b5e4d2b974530b6076dc56ba8c0206d427ec1f51a727c572ab78 MATCH
+- Line 1: '# Preregistration — DRAFT, NOT YET FROZEN'
+- Line 3 starts: '**Status: DRAFT.** Not'
+- Freeze checklist: 7 items, 0 checked, 7 unchecked (lines [229, 230, 231, 232, 233, 234, 235])
+- 'Status: FROZEN' claims: []
+results/m1/manifest_reproducible.json prereg_hash: manifest=a2c8a29946a5e150262262371507f1d4675ac0567c32b7c1149c0c40ffdc75d2 current=a2c8a29946a5e150262262371507f1d4675ac0567c32b7c1149c0c40ffdc75d2 MATCH
 results/m1/manifest_reproducible.json protocol_hash: manifest=d35a3a05cbc0415d6c52e213a9306a28550b3450a59ea05d71bead1c9a3e1a12 current=d35a3a05cbc0415d6c52e213a9306a28550b3450a59ea05d71bead1c9a3e1a12 MATCH
-results/m1/manifest_reproducible.json: 25 source hashes checked, all match
-fixtures/m1/private/manifest.json prereg_hash: manifest=9dd99ae39887b5e4d2b974530b6076dc56ba8c0206d427ec1f51a727c572ab78 current=9dd99ae39887b5e4d2b974530b6076dc56ba8c0206d427ec1f51a727c572ab78 MATCH
+results/m1/manifest_reproducible.json: 25 source hashes checked, mismatches=[], current files not in manifest=[], manifest entries not current=[]
+fixtures/m1/private/manifest.json prereg_hash: manifest=a2c8a29946a5e150262262371507f1d4675ac0567c32b7c1149c0c40ffdc75d2 current=a2c8a29946a5e150262262371507f1d4675ac0567c32b7c1149c0c40ffdc75d2 MATCH
 fixtures/m1/private/manifest.json protocol_hash: manifest=d35a3a05cbc0415d6c52e213a9306a28550b3450a59ea05d71bead1c9a3e1a12 current=d35a3a05cbc0415d6c52e213a9306a28550b3450a59ea05d71bead1c9a3e1a12 MATCH
-fixtures/m1/private/manifest.json: 25 source hashes checked, all match
+fixtures/m1/private/manifest.json: 25 source hashes checked, mismatches=[], current files not in manifest=[], manifest entries not current=[]
 OVERALL ALL MATCH
-
-Also: python -m opsmem.fixtures verify --out fixtures/m1 -> "verify OK (full manifest)", exit 0
-RESULT: PREREG is DRAFT; all hashes current; no regeneration needed.
+RESULT: PREREG is DRAFT with all 7 checklist items unchecked; prereg, protocol and all source hashes match current files.

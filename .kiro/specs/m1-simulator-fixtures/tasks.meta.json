@@ -843,6 +843,16 @@
         "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796570187559
+      },
+      {
+        "executionId": "36d899d8-f248-4095-bd34-4b9f3dc6f6e5",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796592390921
+      },
+      {
+        "executionId": "36d899d8-f248-4095-bd34-4b9f3dc6f6e5",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796592793359
       }
     ],
     "11.2 Export committed manifest copy and demo fixture": [
@@ -931,6 +941,11 @@
         "executionId": "4bf36fea-7524-46a8-be42-d44a093e351a",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796570757983
+      },
+      {
+        "executionId": "36d899d8-f248-4095-bd34-4b9f3dc6f6e5",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796592793507
       }
     ],
     "12.4 Final checkpoint - Stop for Owner": [

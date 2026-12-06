@@ -1,11 +1,23 @@
+Regeneration check (post-Codex-fix), HEAD f72f02f7a8d11d1febbf73c88b526e1a30f2441d
+fixtures/m1 vs fresh regen at C:\Users\User\AppData\Local\Temp\m1_regen
 top-level: schema_version equal=True fixture_id equal=True
 reproducible keys compared: 18
-reproducible keys differing: ['input_commit']
-  input_commit: fixtures/m1='c35cbcd0db90b4c4d14a4596ecbde5c03e6ff8af' regen='f771131bd038a15b707f3124125ea9dbcf186d72'
-file_hashes entries (fixtures/m1 manifest): 134; regen files on disk: 135
-regen files vs fixtures/m1 manifest hashes: mismatches=0 []
-regen extra files not in manifest: []
-runtime metadata excluded from comparison (generated_at, host_name, elapsed_seconds)
-RESULT: DIFFERENCES FOUND
-NOTE: the only differing reproducible field is input_commit (c35cbcd vs HEAD f771131). git rev-parse confirms both commits have the same src tree (61dd0138a194e3db46f04463c22842255e444f89). All 18 other reproducible fields, including 134 file hashes, source hashes, prereg/protocol hashes and stream seeds, are identical. Regeneration: exit 0, 135 files (134 hashed + manifest), 29443920 bytes, 183.563 s. Temp directory deleted afterwards.
-CORRECTION 2026-12-06 (PR #4 review round 1, finding 6): the NOTE line above says '18 other reproducible fields'. The correct count is 17: 18 keys were compared and 1 (input_commit) differed. Raw lines above are unchanged.
+reproducible keys differing: []
+reproducible_digest fixtures/m1=bcf09d4b526b4ced9555ce3d142ed23ee88fcfc6446325e2961d79ad67eefbc6
+reproducible_digest regen      =bcf09d4b526b4ced9555ce3d142ed23ee88fcfc6446325e2961d79ad67eefbc6
+input_commit fixtures/m1=f72f02f7a8d11d1febbf73c88b526e1a30f2441d regen=f72f02f7a8d11d1febbf73c88b526e1a30f2441d; input_tree_dirty fixtures/m1=False regen=False
+files on disk: fixtures/m1=135 regen=135
+only in fixtures/m1: []
+only in regen: []
+on-disk sha256 mismatches (excluding private/manifest.json, which holds runtime): 0 []
+regen files vs fixtures/m1 manifest file_hashes (134 entries): mismatches=0 []
+manifest entries without regen file: []
+runtime metadata excluded from comparison: {"fixtures/m1": {"elapsed_seconds": 51.734, "generated_at": "2026-12-06T21:28:51Z", "host_name": "PraLeelaYanna"}, "regen": {"elapsed_seconds": 50.219, "generated_at": "2026-12-06T21:31:18Z", "host_name": "PraLeelaYanna"}}
+RESULT: IDENTICAL (reproducible content and all file hashes match)
+Regeneration command: python -m opsmem.fixtures generate --out %TEMP%\m1_regen
+generated fixtures: 135 files, 29535631 bytes, 98.047 s -> C:\Users\User\AppData\Local\Temp\m1_regen
+
+EXIT_CODE: 0
+ELAPSED: 98.29 s
+
+Temp directory %TEMP%\m1_regen deleted after comparison (Remove-Item succeeded; Test-Path afterwards = False).
