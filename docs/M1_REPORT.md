@@ -1,6 +1,6 @@
-﻿# M1 Report: Simulator and Fixtures
+# M1 Report: Simulator and Fixtures
 
-Spec: `.kiro/specs/m1-simulator-fixtures`. Branch: `feature/m1-codex-fixes` (post-Codex-review state, HEAD `a5eef67`, which includes the fix commit `f72f02f`; the original M1 work is on `feature/m1-simulator-fixtures`, merged in PR #4). Built from repository evidence in `results/m1/`, `docs/JOURNAL.md`, `docs/DECISION_RECORD.md`, `docs/PREREG.md` and `git log`. Nothing in this report is estimated unless it says so.
+Spec: `.kiro/specs/m1-simulator-fixtures`. Branch: `feature/m1-codex-fixes` (post-Codex-review state, input_commit `a5eef67`, which includes the fix commit `f72f02f`; the original M1 work is on `feature/m1-simulator-fixtures`, merged in PR #4). Built from repository evidence in `results/m1/`, `docs/JOURNAL.md`, `docs/DECISION_RECORD.md`, `docs/PREREG.md` and `git log`. Nothing in this report is estimated unless it says so.
 
 ## 1. Status and recommendation
 
@@ -21,7 +21,7 @@ The tables below use the regenerated values from `a5eef67` (hash refresh; fixtur
 | Full suite | 690 passed, 765.05 s, exit inferred | 691 passed, 325.63 s, `EXIT_CODE=0` (`pytest_codex_fixes.txt`) |
 | `input_commit` | `c35cbcd` | `a5eef67` |
 | `prereg_hash` | `9dd99ae3...` | `6e3a2396...` (see section 10) |
-| Regeneration | one key differed (`input_commit`) | identical, 0 differing keys |
+| Regeneration | one key differed (`input_commit`) | identical at `f72f02f` (0 differing keys); `a5eef67` matches all 134 fixture hashes |
 
 Among the 134 hashed fixture files, only the two `mixed_regime` counterexample fixture files changed. Primary topology, history and evaluation hashes are unchanged.
 
@@ -202,6 +202,8 @@ Approval column: "Owner" means recorded Owner approval; "orchestrator" means app
 | D1 | 2026-12-03 | Application Control blocked Hypothesis 6.170.28 native extension | Hypothesis 6.155.7 (pure Python) used | Owner approved |
 | D2 | 2026-12-04 | Task 7.11 H0 coverage counted shared properties with `n_per_property == 0`, overstating comparable coverage | coverage = shared properties with n > 0 / target observed closure size; new field `matched_properties`; `shared_properties` unchanged; `tests/unit/test_h0.py` updated (definition change, not a weakened test) | Orchestrator approved. **Not recorded as Owner-approved.** |
 
+| D3 | 2026-12-06 | Codex review finding 1: the old `mixed_regime` fixture had 2 successes and checked the sampling range, not the successful-history envelope | `mixed_regime` rebuilt with 24 successful two-regime executions; test renamed to `test_mixed_regime_in_successful_envelope_but_harmful` and strengthened; `generate_history` raises `HistoryLabelError` (topology seed, procedure role, attempt index); sampling and history output unchanged. Regeneration completed at `f72f02f`; manifest refreshed at `a5eef67` | Owner requested |
+
 ### 8.2 Requirements "Deviations From the Previous Version" (`requirements.md`)
 
 Requirement 10.8 requires listing items that affect the protocol, PREREG or approved design. All 11 are listed. None is applied to `docs/PREREG.md` or `docs/EXPERIMENT_PROTOCOL.md` by the requirements revision itself (PREREG was drafted later in task 11.0). Dates for these are not recorded in the requirements text; they predate the 2026-12-03 spec commit `b3d49ce` or are part of that revision, so the date column shows the evidence available.
@@ -230,6 +232,8 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 | P4 | Unrelated properties all float-typed, `randint(15, 90)`; Req 4.3 allowed numeric or categorical | narrower than the spec | not separately approved |
 | P5 | Detector-visible names `topology_view_1.json` / `topology_view_2.json`; single-topology counterexamples (`missing_edge`, `empty_closure`) keep `topology.json` | naming | see 8.4 |
 | P6 | H0 coverage counts only shared properties with n > 0 | same as D2 | orchestrator approved (2026-12-04) |
+
+| P7 | `mixed_regime` counterexample rebuilt and `HistoryLabelError` added after the Codex review (2026-12-06; PREREG section 17 item 7) | fixture content of `mixed_regime` only; history output byte-identical (`history_byte_identity.txt`) | owner requested |
 
 ### 8.4 Other changes made during M1
 
@@ -262,7 +266,7 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 - **Selection bias not quantified.** Only counts are recorded (section 6).
 - **Observed mask rate not recorded.**
 - **`design.md` is stale** in several places listed in section 8.2 (items 1, 3, 5, 6, 8).
-- **Manifest dependence on commit.** `input_commit` is `f72f02f`. `input_commit` was refreshed from `f72f02f` to `a5eef67` after the PREREG section 15 edit was committed. Any later edit to a hashed input, including `docs/PREREG.md`, requires regeneration and a hash re-check.
+- **Manifest dependence on commit.** `input_commit` is `a5eef67`; it was refreshed from `f72f02f` to `a5eef67` after the PREREG section 15 edit was committed. Any later edit to a hashed input, including `docs/PREREG.md`, requires regeneration and a hash re-check.
 - **Generator strictness.** `generate` refuses a target directory that is non-empty and has no manifest, including one holding only an empty directory. The journal raised, and did not act on, whether to relax this.
 - **Platform.** Windows only; Linux reproducibility is deferred (ADR-002).
 
@@ -277,7 +281,7 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 | Merge to `main` | Not delegated; open. |
 | M1 acceptance and M2 go/no-go | Open. No M2 work has started. |
 | Approval record for the label-schema regime move and for deviations marked "orchestrator approved" | Open. |
-| Commit state | Codex review in `f778cd4`, fixes in `f72f02f` on `feature/m1-codex-fixes`; the PREREG section 15 edit is committed in `a5eef67`. The hash-refreshed `results/m1/` files and this report update are uncommitted. |
+| Commit state | Codex review in `f778cd4`, fixes in `f72f02f` on `feature/m1-codex-fixes`; the PREREG section 15 edit is committed in `a5eef67`. The hash-refreshed `results/m1/` files and this report update are committed in `930409e`, following `a5eef67`. |
 
 ## 11. Cost, hardware and secrets
 

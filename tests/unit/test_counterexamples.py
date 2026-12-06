@@ -20,9 +20,6 @@ from opsmem.fixtures.counterexamples import (
     validate_detector_visible,
 )
 from opsmem.fixtures.generator import (
-    CAPACITIES_W,
-    LOAD_RANGE,
-    TEMPERATURE_RANGE_C,
     flag_history_conflicts,
     generate_evaluation,
     generate_history,

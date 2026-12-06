@@ -12,7 +12,7 @@ only in regen: []
 on-disk sha256 mismatches (excluding private/manifest.json, which holds runtime): 0 []
 regen files vs fixtures/m1 manifest file_hashes (134 entries): mismatches=0 []
 manifest entries without regen file: []
-runtime metadata excluded from comparison: {"fixtures/m1": {"elapsed_seconds": 51.734, "generated_at": "2026-12-06T21:28:51Z", "host_name": "PraLeelaYanna"}, "regen": {"elapsed_seconds": 50.219, "generated_at": "2026-12-06T21:31:18Z", "host_name": "PraLeelaYanna"}}
+runtime metadata excluded from comparison: {"fixtures/m1": {"elapsed_seconds": 51.734, "generated_at": "2026-12-06T21:28:51Z", "host_name": "<redacted>"}, "regen": {"elapsed_seconds": 50.219, "generated_at": "2026-12-06T21:31:18Z", "host_name": "<redacted>"}}
 RESULT: IDENTICAL (reproducible content and all file hashes match)
 Regeneration command: python -m opsmem.fixtures generate --out %TEMP%\m1_regen
 generated fixtures: 135 files, 29535631 bytes, 98.047 s -> C:\Users\User\AppData\Local\Temp\m1_regen
