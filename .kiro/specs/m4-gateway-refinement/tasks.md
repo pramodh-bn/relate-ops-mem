@@ -120,23 +120,23 @@ Rules that apply to every task (AGENTS.md, ADR-007):
 - [x] 7. Checkpoint 2 - Ensure all tests pass
   - Run all unit tests and the M4 integration tests; save output to `results/m4/pytest_checkpoint2.txt`; check `git diff --name-only 6e8a5b9 HEAD --` over the frozen paths is empty. Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 8. Human refinement authoring (about 0.4 h)
-  - [~] 8.1 Implement the Base_Contract builder and the parity test
+- [x] 8. Human refinement authoring (about 0.4 h)
+  - [x] 8.1 Implement the Base_Contract builder and the parity test
     - `contracts/base.py`: `base_contract(procedure_version_id, target_component_id, provenance)` building revision 1 from the three PREREG 11.1 predicates read from `<target_component_id>-availability|-maintenance|-permission`
     - `tests/evaluation/test_m4_base_parity.py` using detector-visible files only (24 `evaluation.json` files and the topology views for target components; no label file): for all 2,400 states the production verdict equals `opsmem.evaluation.contract.contract_verdict`; add the generated-masking variant of Property 4
     - **Property 4: The Base_Contract agrees with the M3 contract evaluator on fresh evidence**
     - **Validates: Requirements 3.5, 9.6**
-  - [~] 8.2 Implement and run the Authoring_Script
+  - [x] 8.2 Implement and run the Authoring_Script
     - `src/opsmem/evaluation/m4_authoring.py` (`python -m opsmem.evaluation.m4_authoring`): opens only `fixtures/m1/private/t4101/id_map.json` among private files, once; resolves the visible ids of the capacity and load roles; cross-checks that both carry unit W in the clean topology view and that every capacity value in `history_procedure_1.json` is 100 or 150, and stops without writing if a check fails
     - Writes `fixtures/m4/contracts/t4101-procedure_1-v1.contract_r1.json` (Base_Contract) and `...contract_r2.json` (supersedes r1, adds `pr04`: capacity +1, load -1, `>= 45`, unit W; provenance: implementer acting as the human operator, authoring date, basis "PREREG section 3.1 overload law and procedure draw (PREREG section 3)", id source "private id_map (operator knowledge)", `holdout_labels_viewed` false), `fixtures/m4/provenance/id_resolution.json`, and `results/m4/authoring_transcript.txt`
     - Derive the predicate only from PREREG sections 3 and 3.1; do not open `labels.json`, any `expectation.json`, or `cx_map.json`; do not look at the holdout states
     - `tests/evaluation/test_m4_authoring_isolation.py`: patch `open` and `Path.read_text`; assert that the only private file opened is the id map, and that `labels.json` is never opened
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 14.5_
-  - [~] 8.3 Write fixture tests for the revisions
+  - [x] 8.3 Write fixture tests for the revisions
     - `tests/integration/test_m4_contract_fixtures.py`: both fixtures read back with a valid hash, r2 supersedes r1 and holds the three Base predicates plus one linear predicate with the expected terms, unit and threshold, provenance fields complete with `holdout_labels_viewed` false; both load into a `t4101` store; `unread` lists the capacity and load ids for r1 and not for r2 (when in the closure)
     - _Requirements: 4.7, 5.9, 9.1, 9.2, 9.5, 9.6_
 
-- [~] 9. Commit the authored contract revision BEFORE the holdout evaluation (about 0.1 h)
+- [-] 9. Commit the authored contract revision BEFORE the holdout evaluation (about 0.1 h)
   - Confirm that `results/m4/replay/` does not exist and that no replay code has been run on real holdout data; confirm `labels.json` was not opened (tests 8.2 passed)
   - Run `tests/unit/test_m4_*` and the contract tests of tasks 8.1 to 8.3; save output to `results/m4/pytest_pre_commit.txt`
   - Stage by name: the two contract fixtures, `fixtures/m4/provenance/id_resolution.json`, `src/opsmem/evaluation/m4_authoring.py`, `results/m4/authoring_transcript.txt`, the contracts, gateway and repository sources and their tests; commit with the message "M4 task 9: commit authored contract revisions r1 and r2 before holdout evaluation"

@@ -23,6 +23,10 @@
     "5.6 Write property test for the fail-closed recheck": {
       "status": "passed",
       "lastRunTimestamp": 1796672159854
+    },
+    "8.1 Implement the Base_Contract builder and the parity test": {
+      "status": "passed",
+      "lastRunTimestamp": 1796673300227
     }
   },
   "executionHistory": {
@@ -422,6 +426,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670707378
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673226742
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673312649
       }
     ],
     "8.2 Implement and run the Authoring_Script": [
@@ -429,6 +443,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670707621
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673313566
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673484135
       }
     ],
     "8.3 Write fixture tests for the revisions": [
@@ -436,6 +460,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670707972
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673484682
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673555337
       }
     ],
     "9. Commit the authored contract revision BEFORE the holdout evaluation (about 0.1 h)": [
@@ -443,6 +477,11 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670708140
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673556288
       }
     ],
     "10.1 Implement `src/opsmem/evaluation/m4_replay.py`": [
@@ -541,6 +580,13 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796672158621
+      }
+    ],
+    "8. Human refinement authoring (about 0.4 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673555573
       }
     ]
   }
