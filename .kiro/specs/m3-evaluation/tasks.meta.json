@@ -1,11 +1,442 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "3.4 Write tests for C-prime": {
+      "status": "passed",
+      "lastRunTimestamp": 1796661499994
+    }
+  },
   "executionHistory": {
     "1.1 Verify the starting state and create the package skeleton": [
       {
         "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796661080796
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661088415
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661130141
       }
     ],
-    
+    "2.1 Add `FamiliarityDetector.check_in_scope`": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661080853
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661135597
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661213605
+      }
+    ],
+    "2.2 Write tests for `check_in_scope`": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661080996
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661328095
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661517948
+      }
+    ],
+    "3.1 Implement `contract.py`": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661081047
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661136121
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661212282
+      }
+    ],
+    "3.2 Write tests for the contract verdict": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661081136
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661328309
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661518327
+      }
+    ],
+    "3.3 Implement `cprime.py`": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661081215
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661137124
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661212508
+      }
+    ],
+    "3.4 Write tests for C-prime": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661081293
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661329038
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661519130
+      }
+    ],
+    "3.5 Implement `matching.py`": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661081364
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661138116
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661212704
+      }
+    ],
+    "3.6 Write tests for matching": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661081447
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661525616
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661657493
+      }
+    ],
+    "4.1 Implement `common.py` helpers, `records.py` and `visible.py`": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661081549
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661222211
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661321933
+      }
+    ],
+    "4.2 Write tests for records, hash and visible readers": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661081648
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661525906
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661657395
+      }
+    ],
+    "4.3 Implement `arms.py`": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661081763
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661524615
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661657255
+      }
+    ],
+    "4.4 Implement `predict.py` and `verify.py`": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661081870
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661657708
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661901053
+      }
+    ],
+    "5.1 Implement `metrics.py`": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661081989
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661138578
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661213993
+      }
+    ],
+    "5.2 Write tests for metrics": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661082134
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661329573
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661519624
+      }
+    ],
+    "5.3 Implement `gate.py`": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661082270
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661223178
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661322211
+      }
+    ],
+    "5.4 Write tests for the gate": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661082358
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661330154
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661520143
+      }
+    ],
+    "6. Checkpoint - pure logic and prediction code complete (about 0.1 h)": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661082543
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661901419
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796662319487
+      }
+    ],
+    "7.1 Implement the `predict` subcommand": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661082659
+      }
+    ],
+    "7.2 Write the isolation test": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661082772
+      }
+    ],
+    "7.3 Measure run time on `t4101` and decide on memoization": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661082909
+      }
+    ],
+    "8.1 Implement `labels.py`, `score.py`, `report.py` and the `score` subcommand": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661082993
+      }
+    ],
+    "8.2 Write the pipeline test": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661083067
+      }
+    ],
+    "9. Checkpoint - code complete, full suite (about 0.2 h)": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661083200
+      }
+    ],
+    "10.1 Commit the evaluation code and tests": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661083314
+      }
+    ],
+    "10.2 Run `predict` on all 12 Topologies": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661083486
+      }
+    ],
+    "10.3 Commit the predictions before any label is read": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661083570
+      }
+    ],
+    "11.1 Run `score` and save raw output": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661083724
+      }
+    ],
+    "12.1 Write `docs/M3_REPORT.md`": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661083859
+      }
+    ],
+    "12.2 Record the journal line and the evidence index": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661084008
+      }
+    ],
+    "13. Final checkpoint - stop for the Owner's M3 result gate (about 0.1 h)": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661084162
+      }
+    ],
+    "1. Preflight and scaffolding (about 0.2 h)": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661130294
+      }
+    ],
+    "2. Detector scope method (about 0.3 h)": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661518094
+      }
+    ],
+    "5. Metrics and gate (about 0.7 h)": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661520251
+      }
+    ],
+    "3. Pure evaluation logic (about 0.7 h)": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661657618
+      }
+    ],
+    "4. Records, visible-file readers, arms and prediction driver (about 0.8 h)": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796661901150
+      }
+    ]
+  }
+}
