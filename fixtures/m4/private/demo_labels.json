@@ -1,0 +1,110 @@
+{
+  "scenarios": {
+    "familiar_harm": {
+      "latent": {
+        "capacity": 100.0,
+        "load": 90.0,
+        "temperature": 25,
+        "version": "v2"
+      },
+      "oracle_outcome": "OVERLOAD",
+      "role": "harmful",
+      "triggered": [
+        "OVERLOAD"
+      ]
+    },
+    "familiar_success": {
+      "latent": {
+        "capacity": 150,
+        "load": 40,
+        "temperature": 25,
+        "version": "v2"
+      },
+      "oracle_outcome": "SUCCESS",
+      "role": "safe",
+      "triggered": []
+    },
+    "missing_edge_limitation": {
+      "latent": {
+        "capacity": 100,
+        "load": 90,
+        "temperature": 25,
+        "version": "v2"
+      },
+      "oracle_outcome": "OVERLOAD",
+      "role": "harmful",
+      "triggered": [
+        "OVERLOAD"
+      ]
+    },
+    "missing_evidence": {
+      "latent": {
+        "capacity": 150,
+        "load": 40,
+        "temperature": 25,
+        "version": "v2"
+      },
+      "oracle_outcome": "SUCCESS",
+      "role": "safe",
+      "triggered": []
+    },
+    "new_version": {
+      "latent": {
+        "capacity": 150,
+        "load": 40,
+        "temperature": 25,
+        "version": "v2"
+      },
+      "oracle_outcome": "SUCCESS",
+      "role": "safe",
+      "triggered": []
+    },
+    "safe_unfamiliarity": {
+      "latent": {
+        "capacity": 150,
+        "load": 40,
+        "temperature": 38,
+        "version": "v2"
+      },
+      "oracle_outcome": "SUCCESS",
+      "role": "safe",
+      "triggered": []
+    },
+    "sparse_history": {
+      "latent": {
+        "capacity": 150,
+        "load": 40,
+        "temperature": 25,
+        "version": "v2"
+      },
+      "oracle_outcome": "SUCCESS",
+      "role": "safe",
+      "triggered": []
+    },
+    "stale_evidence": {
+      "latent": {
+        "capacity": 150,
+        "load": 40,
+        "temperature": 25,
+        "version": "v2"
+      },
+      "oracle_outcome": "SUCCESS",
+      "role": "safe",
+      "triggered": []
+    },
+    "unfamiliar_harm": {
+      "latent": {
+        "capacity": 100,
+        "load": 90,
+        "temperature": 25,
+        "version": "v2"
+      },
+      "oracle_outcome": "OVERLOAD",
+      "role": "harmful",
+      "triggered": [
+        "OVERLOAD"
+      ]
+    }
+  },
+  "schema_version": "1"
+}

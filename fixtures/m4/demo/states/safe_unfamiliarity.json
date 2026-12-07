@@ -1,0 +1,241 @@
+{
+  "fixture_id": "t4101-demo-safe_unfamiliarity-state",
+  "procedure_id": "t4101-procedure_1",
+  "schema_version": "1",
+  "states": [
+    {
+      "decision_time": "2026-01-03T18:40:00Z",
+      "observations": [
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-c01-availability",
+          "type": "bool",
+          "unit": null,
+          "value": true
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-c01-maintenance",
+          "type": "bool",
+          "unit": null,
+          "value": false
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-c01-permission",
+          "type": "bool",
+          "unit": null,
+          "value": true
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-c02-availability",
+          "type": "bool",
+          "unit": null,
+          "value": true
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-c02-maintenance",
+          "type": "bool",
+          "unit": null,
+          "value": false
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-c02-permission",
+          "type": "bool",
+          "unit": null,
+          "value": true
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p01",
+          "type": "float",
+          "unit": "count",
+          "value": 33
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p02",
+          "type": "category",
+          "unit": null,
+          "value": "v1"
+        },
+        {
+          "masked": true,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p03",
+          "type": "float",
+          "unit": "h",
+          "value": null
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p04",
+          "type": "float",
+          "unit": "C",
+          "value": 20
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p05",
+          "type": "float",
+          "unit": "A",
+          "value": 61
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p06",
+          "type": "float",
+          "unit": "%",
+          "value": 82
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p07",
+          "type": "float",
+          "unit": "V",
+          "value": 16
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p08",
+          "type": "float",
+          "unit": "h",
+          "value": 73
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p09",
+          "type": "float",
+          "unit": "kPa",
+          "value": 63
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p10",
+          "type": "float",
+          "unit": "C",
+          "value": 38
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p11",
+          "type": "float",
+          "unit": "V",
+          "value": 39
+        },
+        {
+          "masked": true,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p12",
+          "type": "float",
+          "unit": "rpm",
+          "value": null
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p13",
+          "type": "float",
+          "unit": "rpm",
+          "value": 72
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p14",
+          "type": "float",
+          "unit": "mm/s",
+          "value": 62
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p15",
+          "type": "float",
+          "unit": "W",
+          "value": 150
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p16",
+          "type": "float",
+          "unit": "%",
+          "value": 47
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p17",
+          "type": "category",
+          "unit": null,
+          "value": "v2"
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p18",
+          "type": "float",
+          "unit": "W",
+          "value": 40
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p19",
+          "type": "float",
+          "unit": "mm/s",
+          "value": 31
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p20",
+          "type": "float",
+          "unit": "A",
+          "value": 84
+        },
+        {
+          "masked": true,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p21",
+          "type": "float",
+          "unit": "kPa",
+          "value": null
+        },
+        {
+          "masked": false,
+          "observed_at": "2026-01-03T18:39:55Z",
+          "property_id": "t4101-p22",
+          "type": "float",
+          "unit": "count",
+          "value": 69
+        }
+      ],
+      "procedure_id": "t4101-procedure_1",
+      "procedure_version_id": "t4101-procedure_1-v1",
+      "state_id": "t4101-procedure_1-demo-safe_unfamiliarity",
+      "topology_id": "t4101"
+    }
+  ],
+  "topology_id": "t4101"
+}
