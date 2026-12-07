@@ -2,14 +2,14 @@
 
 ## Overview
 
-M5 adds a thin command line layer, `src/opsmem/cli`, over code that already exists and is tested: `opsmem.gateway.demo` (scenario runner), `opsmem.gateway.assess` and `render`, `opsmem.repository.OpsMemRepository`, and `opsmem.contracts.io`. It adds no detector logic, no new data and no new claim. It also fixes four fail-closed defects found in the M4 review (ADR-008). The design follows requirements 1 to 12 of `requirements.md`.
+M5 adds a thin command line layer, `src/opsmem/cli`, over code that already exists and is tested: `opsmem.gateway.demo` (scenario runner), `opsmem.gateway.assess` and `render`, `opsmem.repository.OpsMemRepository`, and `opsmem.contracts.io`. It adds no detector logic, no new data and no new claim. It also fixes four fail-closed defects found in the M4 review (ADR-008) and makes the demo run on a clean clone through a committed, hash-verified bundle of detector-visible files (Owner decision 1 of 2026-12-07, ADR-009). The design follows requirements 1 to 13 of `requirements.md`.
 
 Facts established from the repository before designing (not assumed):
 
 - `docs/ARCHITECTURE.md` names the module `src/opsmem/cli` and the commands seed, inspect, check, evaluate, demo. `docs/MASTER_SPEC.md` has no CLI section.
 - `pyproject.toml` contains only `[tool.pytest.ini_options]` (`pythonpath = ["src"]`). No `[project]` table, so no console script exists. The existing CLIs run as `python -m opsmem.fixtures`, `python -m opsmem.evaluation` and `python -m opsmem.evaluation.m4_replay`. They use exit codes 0, 2, 3, 4.
 - `gateway/demo.py` exposes `run_scenario(catalog_dir, scenario_id, contract_revision=None)`, `run_all(catalog_dir)` and `load_catalog`. Each run builds a temporary store from files named relative to the repository root, assesses once, closes the store and returns a dictionary with `assessment` (`render.to_dict`), `text` (`render.render_text`), expected and actual Disposition.
-- `fixtures/m4/demo/scenarios.json` names files under `fixtures/m1/`, which is git-ignored. A clean clone lacks them (assumption A3).
+- `fixtures/m4/demo/scenarios.json` names exactly six files under `fixtures/m1/` (283,668 bytes: `t4101/topology_view_2.json`, `t4101/history_procedure_1.json`, `t4101/history_procedure_1_sparse.json`, `counterexamples/cx03/evaluation.json`, `counterexamples/cx03/history.json`, `counterexamples/cx07/topology.json`). `fixtures/m1/` is git-ignored and frozen, so a clean clone lacks them (assumption A3). The committed `fixtures/m1_demo` (made by `generate --demo`, seed 4101) has byte-identical copies of the first three but not `cx03` or `cx07`, so it is not enough. `gateway/demo.py` resolves every path as `<root>/<relative path>` with no mapping; `fixtures/m1/` has no other consumer in the CLI. The six files hold no label, id map or holdout state (`cx03` evaluation state and `cx07` topology are detector-visible, `cx02` is not named by the catalog).
 - `results/m3/scores/gate.json` has `conditions.{main,corrupt,sparse}` with `outcome`, `official`, `kind`, `inputs`, `reasons` and top-level `experiment_valid`, `invalid_reasons`, `official_condition`. `results/m4/replay/scores.json` has `valid`, `state_count`, `safe_states`, `harmful_states`, `revisions.{r1,r2}.<measure>.{numerator,denominator,na,value}`, `invalid_reasons`, `note`.
 - `OpsMemRepository(path, read_only=True)` exists. `Gateway.assess` catches every exception and returns REVIEW with `error` set. `render_text` and `render.to_dict` call `request_hash`, which uses `canonical_json` with `allow_nan=False` and therefore raises on NaN or infinity.
 - `simulate_execution` compares `active.content_hash` with the snapshot hash and never recomputes it. `from_record` (verify READS edges, rebuild predicates, `ContractRevision.verify`) does recompute and raises `ContractIntegrityError` on a mismatch.
@@ -26,6 +26,8 @@ Facts established from the repository before designing (not assumed):
 | D6 | Recheck recomputes the hash with `from_record` and treats any exception as FAILED_CLOSED. | Compare stored hash only (M4 behavior); recompute inside the repository. | The repository must not import `opsmem.contracts` (M4 Requirement 1.3). The gateway already imports `from_record`. |
 | D7 | Property 9 fakes build records with `ContractRevision.build` and `to_record`. | Keep arbitrary hashes and add a bypass flag in the gateway. | A bypass flag weakens the production path. Real records test the real check. |
 | D8 | Output is assembled as one string and written once as UTF-8 bytes with LF. | Print line by line with the platform default encoding. | Windows consoles default to a legacy code page and CRLF, which breaks byte-identical output. |
+| D9 | Commit a detector-visible-only bundle `fixtures/m5/demo_bundle/` (six byte-identical copies of the `fixtures/m1` files plus `bundle_manifest.json`) and map the prefix `fixtures/m1/` to it inside the demo runner through an optional `path_map` argument (default none). | (a) Remove the `fixtures/m1/` entry from `.gitignore` and commit `fixtures/m1` (148 files, includes private labels: rejected, frozen and unsafe). (b) Edit `scenarios.json` paths (changes the M4 catalog and its tests). (c) Extend `fixtures/m1_demo` through `generate --demo` (needs a change in the frozen `src/opsmem/fixtures`). (d) Generate at first run (needs the generator and `fixtures/m1` private data in the CLI path). | (a) to (d) each touch a frozen path or the private tree. The bundle is the smallest change: 277 KiB, no frozen file touched, M4 tests keep running on `fixtures/m1`. |
+| D10 | The CLI verifies the bundle SHA-256 values against the manifest before any run and exits 3 on a mismatch; a build script in `opsmem.evaluation` (never imported by the CLI) writes the bundle and manifest; a test compares the copies to their sources where `fixtures/m1` exists. | Trust the files without a check; check only in tests. | The bundle is a copy of frozen data. A silent edit would change demo results. The check is a few lines over six files and gives a clean-clone user the same integrity guarantee as the generator manifest. |
 
 ## Architecture
 
@@ -48,8 +50,10 @@ flowchart LR
   DET --> R
   GD --> R
   E -->|json.load only| RES[results/m3/scores/gate.json\nresults/m4/replay/scores.json]
-  D -->|read only| FIX[fixtures/m4/demo + fixtures/m1 detector-visible files]
-  S -->|read only| FIX
+  D -->|read only, verified| FIX[fixtures/m4/demo + fixtures/m5/demo_bundle]
+  S -->|read only, verified| FIX
+  B[evaluation.demo_bundle build script] -.->|copies 6 files, one time| FIX
+  M1[fixtures/m1 git-ignored, frozen] -.-> B
 ```
 
 Layering rules (enforced by the static scan, Requirement 1): `cli` may import `opsmem.{contracts,detector,gateway,repository}` and the standard library. It must not import `opsmem.{evaluation,simulator,fixtures,domain}`. (`domain` is not needed; keeping it out keeps the rule simple.) No string constant, name or attribute in `cli` may contain a private marker.
@@ -61,6 +65,7 @@ src/opsmem/__main__.py            # raises SystemExit(cli.main())
 src/opsmem/cli/__init__.py        # exports main
 src/opsmem/cli/main.py            # parser, dispatch, exit-code mapping
 src/opsmem/cli/common.py          # exit codes, errors, root discovery, prerequisite check, text/JSON emit
+src/opsmem/cli/bundle.py          # Demo_Bundle constants, PATH_MAP, manifest load, SHA-256 verification
 src/opsmem/cli/cmd_demo.py
 src/opsmem/cli/cmd_evaluate.py    # reads Committed_Results through FIELD_TABLE
 src/opsmem/cli/cmd_check.py
@@ -68,7 +73,9 @@ src/opsmem/cli/cmd_inspect.py
 src/opsmem/cli/cmd_seed.py
 src/opsmem/gateway/assess.py      # recheck fix (Requirement 9)
 src/opsmem/gateway/render.py      # request hash tolerant of non-finite values (Requirement 10.1)
-src/opsmem/gateway/demo.py        # request_from_state public, _request alias (A9)
+src/opsmem/gateway/demo.py        # request_from_state public, _request alias (A9); optional path_map (D9)
+src/opsmem/evaluation/demo_bundle.py  # build script (not imported by the CLI)
+fixtures/m5/demo_bundle/              # 6 copied files + bundle_manifest.json (committed)
 src/opsmem/contracts/evaluate.py  # non-finite sum, combine guard (Requirement 10.2, 10.3)
 tests/unit/test_m5_*.py, tests/integration/test_m5_*.py
 ```
@@ -96,7 +103,7 @@ def catalog_paths(root: Path) -> list[str]
 
 def missing_paths(root: Path, rels: Sequence[str]) -> list[str]   # sorted
 def require_files(root: Path, rels: Sequence[str]) -> None
-    # InputError listing the missing paths and 'python -m opsmem.fixtures generate'.
+    # InputError listing the missing paths (after PATH_MAP is applied); no remedy text for fixtures/m1.
 
 def dump_json(doc: dict) -> str          # json.dumps(sort_keys=True, indent=2, ensure_ascii=True) + "\n"
 def emit(text: str, stream) -> None      # bytes to stream.buffer if present (UTF-8, LF), else str
@@ -119,12 +126,33 @@ except Exception as e: write "error: <Type>: <msg>\n" to stderr; return 5
 
 `argparse` is subclassed so that `error()` raises `UsageError` (no usage dump to stdout, no `SystemExit` from inside commands). All help strings are module constants checked with `find_forbidden` at import time.
 
+### `cli.bundle` and the Demo_Bundle
+
+```python
+BUNDLE_DIR = "fixtures/m5/demo_bundle"
+MANIFEST_NAME = "bundle_manifest.json"
+PATH_MAP = {"fixtures/m1": BUNDLE_DIR}        # prefix mapping handed to gateway.demo
+
+def load_manifest(root: Path) -> dict          # InputError if missing or malformed (exit 4)
+def verify_bundle(root: Path) -> None
+    # for every manifest entry: file must exist (InputError, exit 4) and sha256(raw bytes) must
+    # equal the manifest value (IntegrityFailure, exit 3); any file under BUNDLE_DIR that is not
+    # the manifest and not listed -> IntegrityFailure (exit 3). Pure helper
+    # check_entries(manifest, read_bytes, listing) -> list[str] of problems, used by Property 13.
+```
+
+Manifest (`bundle_manifest.json`, sorted keys, LF): `{"schema_version": "1", "kind": "demo_bundle", "files": [{"name": "t4101/topology_view_2.json", "sha256": "...", "size": 3292, "source": "fixtures/m1/t4101/topology_view_2.json"}, ...]}` with six entries sorted by name. Hashes are over raw bytes (the JSON files are LF on every platform through `.gitattributes`). The manifest holds no timestamp, no host name and no absolute path.
+
+The build script `opsmem.evaluation.demo_bundle` (`python -m opsmem.evaluation.demo_bundle build [--root DIR] [--allow-overwrite]`, `check`) lives in the evaluation package because only it may read `fixtures/m1`. It takes the six names from `fixtures/m4/demo/scenarios.json` (every path starting with `fixtures/m1/`), refuses a path with a `private` component or one that is not under `fixtures/m1/t4101` or `fixtures/m1/counterexamples/cx03|cx07`, copies the bytes, and writes the manifest. It writes only inside `BUNDLE_DIR`, refuses an existing bundle without `--allow-overwrite`, and `check` recomputes the manifest from `fixtures/m1` and compares. The CLI never imports it (static scan).
+
+`gateway/demo.py` change (D9): `run_scenario(..., *, path_map=None)` and `run_all(..., *, path_map=None)` pass `path_map` to `_resolve`, which replaces a leading `fixtures/m1` path component sequence by the mapped directory before the existing checks (relative, no `..`, no `private`). With `path_map=None` behavior is byte-for-byte the M4 behavior, so `tests/integration/test_m4_demo_scenarios.py` stays unchanged. The CLI always passes `PATH_MAP`.
+
 ### `cli.cmd_demo`
 
 1. `root = find_root(args.root)`; `catalog_dir = root / "fixtures/m4/demo"`; `catalog = load_catalog(catalog_dir)`.
-2. `require_files(root, catalog_paths(root))` (before any run).
+2. `verify_bundle(root)` (exit 3 on a mismatch, exit 4 when a bundle file is missing), then `require_files(root, catalog_paths(root, PATH_MAP))` (before any run; paths are checked after mapping).
 3. Select scenarios (`--scenario`, unknown id gives `UsageError`; `--revision` filters runs, no run left gives `UsageError`).
-4. Call `run_scenario(catalog_dir, id, revision)` per selected Scenario (catalog order). `run_all` is used when nothing is selected.
+4. Call `run_scenario(catalog_dir, id, revision, path_map=PATH_MAP)` per selected Scenario (catalog order). `run_all(catalog_dir, path_map=PATH_MAP)` is used when nothing is selected.
 5. Text: notice, a header line, then per Scenario the id and statement, per run a block `revision N: expected X, actual Y, match yes|no` followed by `text` of the run minus its leading notice (the notice appears once at the top; each run's JSON keeps its own). Then the summary table and `matching runs: a/b`.
 6. Return code 3 when `matches_expected` is false for any run, else 0.
 
@@ -171,12 +199,12 @@ Opens read-only. For the procedure version: `closure(pv)` (sorted by property id
 ### `cli.cmd_seed`
 
 ```python
-FILES = ("fixtures/m1/t4101/topology_view_2.json", "fixtures/m1/t4101/history_procedure_1.json",
+FILES = ("fixtures/m5/demo_bundle/t4101/topology_view_2.json", "fixtures/m5/demo_bundle/t4101/history_procedure_1.json",
          "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r1.json",
          "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r2.json")
 ```
 
-Steps: `require_files` (nothing created if missing); refuse when `out` exists; `OpsMemRepository(out)` as writer; `load_topology_view`, `load_history`, then `add_contract_version(to_record(read_contract_fixture(p)))` for each contract; read `counts()`; close. Output: counts, procedure version id, number of contract versions. If any load fails after the store was created, the partly written store is left in place and the message says so (`seed` never deletes; Requirement 7.3).
+Steps: `verify_bundle` (exit 3 on a mismatch, nothing created), `require_files` (nothing created if missing); refuse when `out` exists; `OpsMemRepository(out)` as writer; `load_topology_view`, `load_history`, then `add_contract_version(to_record(read_contract_fixture(p)))` for each contract; read `counts()`; close. Output: counts, procedure version id, number of contract versions. If any load fails after the store was created, the partly written store is left in place and the message says so (`seed` never deletes; Requirement 7.3).
 
 ### Gateway fix: recheck with hash recompute (Requirement 9)
 
@@ -232,8 +260,8 @@ Any non-empty `changed` gives FAILED_CLOSED; an exception raised by a repository
 |---|---|---|
 | 0 | Completed | any Disposition; `evaluate` with valid results; `--help` |
 | 2 | Usage | missing option, unknown scenario, state procedure version differs from `--procedure-version` |
-| 3 | Integrity | demo run differs from expected; assessment error; `experiment_valid` false |
-| 4 | Input or prerequisite | missing `fixtures/m1` file, store missing, unknown procedure version, results file missing or malformed, `seed --out` exists |
+| 3 | Integrity | demo run differs from expected; assessment error; `experiment_valid` false; Demo_Bundle file hash differs from the manifest or an unlisted file is present (empty standard output) |
+| 4 | Input or prerequisite | missing Demo_Bundle or catalog file, store missing, unknown procedure version, results file missing or malformed, `seed --out` exists |
 | 5 | Internal | unexpected exception |
 
 ### Recheck test model (rewritten M4 Property 9)
@@ -332,12 +360,19 @@ For any non-empty collection of values, `combine` raises ValueError if any value
 
 **Validates: Requirements 10.3**
 
+### Property 13: Bundle verification detects every change
+
+For any manifest over a set of file contents, `check_entries` returns no problem when the contents equal the manifest hashes, and returns a problem naming the file when any single byte of any listed file is changed, inserted or removed, when a listed file is missing, or when an unlisted file is present.
+
+**Validates: Requirements 13.3, 2.13**
+
 ## Error Handling
 
 | Situation | Where detected | Behavior |
 |---|---|---|
 | Unknown option, missing option, unknown scenario, state and `--procedure-version` differ | argparse subclass, command code | `UsageError`, one line on standard error, exit 2, empty standard output |
-| `fixtures/m1` file named by the catalog missing | `require_files` before any run | `InputError` listing sorted missing paths and `python -m opsmem.fixtures generate`, exit 4, nothing created |
+| Bundle file, manifest or catalog file missing | `verify_bundle`, `require_files` before any run | `InputError` listing sorted missing paths (no generate remedy), exit 4, nothing created |
+| Bundle file hash differs from the manifest, or an unlisted file is in the bundle directory | `verify_bundle` | `IntegrityFailure`, one line on standard error naming the file, standard output empty, exit 3, nothing created |
 | Store path missing or not a store, state file missing or malformed, unknown procedure version, no contract with the revision | command code | `InputError`, exit 4 |
 | `seed --out` path exists | `cmd_seed` | `InputError`, exit 4, path untouched |
 | `seed` fails after the store was created | `cmd_seed` | `InputError`, exit 4, partial store left in place and named as such (the CLI never deletes) |
@@ -361,6 +396,7 @@ Property-based tests use Hypothesis (already pinned in `requirements-dev.txt`), 
 | File | Properties |
 |---|---|
 | `tests/unit/test_m5_cli_common_props.py` | 1, 3, 4 |
+| `tests/unit/test_m5_demo_bundle_props.py` | 13 (pure `check_entries` over generated contents; plus static example tests: bundle holds exactly the six manifest files, no `private` or `cx02` component, no private marker in names or content, tracked by git when run inside a git work tree) |
 | `tests/unit/test_m5_cli_exit_codes.py` | 2 (plus example tests for exit codes 0, 2, 3, 4, 5 through `cli.main` with injected streams) |
 | `tests/unit/test_m5_cli_evaluate_props.py` | 5, 6, 7 (synthetic results documents in `tmp_path`, never the real results) |
 | `tests/unit/test_m5_cli_inspect_props.py` | 8 (reducer function over fake repository return values) |
@@ -379,13 +415,14 @@ Property 9 uses `FakeRepo` over real records. A negative check runs the rewritte
 
 | File | Cases |
 |---|---|
-| `tests/integration/test_m5_cli_demo.py` | `demo` exit 0, 13 runs over 9 Scenarios all matching, notice first, statements verbatim; `demo --json` run twice in two processes is byte-identical; `--scenario unfamiliar_harm --revision 2` shows REJECT; unknown scenario exit 2; copy of the catalog with a missing referenced file exits 4 and creates no file; no repository file changed |
+| `tests/integration/test_m5_cli_demo.py` | `demo` exit 0, 13 runs over 9 Scenarios all matching, notice first, statements verbatim; `demo --json` run twice in two processes is byte-identical; `--scenario unfamiliar_harm --revision 2` shows REJECT; unknown scenario exit 2; copy of the layout with a missing catalog file exits 4 and creates no file; no repository file changed |
+| `tests/integration/test_m5_demo_bundle.py` | bundle files byte-identical to `fixtures/m1` sources and `demo_bundle check` reproduces the manifest (skipped with reason `fixtures/m1 not present (clean clone)` when `fixtures/m1` is absent); `demo --json` from the bundle equals `run_all` on `fixtures/m1` and the M4 expectations (9 Scenarios, 13 runs, recorded dispositions; the equality part skips when `fixtures/m1` is absent, the expectation part always runs); a copy of the repository layout in `tmp_path` without `fixtures/m1` still runs `demo` exit 0; one changed byte in a bundle copy makes `demo` and `seed` exit 3 with empty standard output and nothing created; missing bundle file exits 4 |
 | `tests/integration/test_m5_cli_store.py` | `seed` into two new paths gives identical output; second `seed` to an existing path exits 4 and leaves it untouched; `check` on the seeded store for the six demo runs equals the `demo` assessment dictionaries (Requirement 5.7); store counts unchanged by `check`; `inspect` content, `hash_verified` true for both contracts, unread list per revision; a tampered stored contract gives `hash_verified` false and `check` exit 3; unknown procedure version exits 4; a second process opens the store after `seed` closed it |
 | `tests/integration/test_m5_cli_evaluate.py` | `evaluate` on the real committed results prints the M3 official outcome NARROW with `809/931` and `128/204`, C-prime `0/2400`, M4 r1 and r2 counts; text and JSON; hashes of every file under `results/` equal before and after; `sys.modules` of the subprocess contains no `opsmem.evaluation` module (the command runs `python -c` wrapper that imports `opsmem.cli` and calls `main` then prints the module list to a side file); malformed copy of the results exits 4 |
 | `tests/integration/test_m5_cli_claims.py` | text and JSON of every command pass `find_forbidden` and the owner's word regex; `ELIGIBLE` outputs contain the separate-authorization sentence |
 | `tests/integration/test_m5_recheck_store.py` | seed a store, assess an ELIGIBLE state (`familiar_success`, revision 2), tamper with a stored predicate in a copy of the store through a second writer after closing the reader, then `simulate_execution` gives FAILED_CLOSED with `contract_integrity`; unchanged store gives SIMULATED_RAN |
 
-Tests that need `fixtures/m1` use a module-level `pytest.mark.skipif` with an explicit reason only when the directory is missing (assumption A13).
+Only the bundle-equals-source test and the M4 tests need `fixtures/m1`; they use a `pytest.mark.skipif` with the reason `fixtures/m1 not present (clean clone)` only when the directory is missing (assumption A13). Every other M5 test runs on the committed bundle.
 
 ### Regression and checkpoints
 
@@ -393,6 +430,10 @@ Tests that need `fixtures/m1` use a module-level `pytest.mark.skipif` with an ex
 - `tests/evaluation/test_m4_base_parity.py` (2,400 states, 0 mismatches) and `tests/integration/test_m4_demo_scenarios.py` are named in the checkpoint after the non-finite fixes (Requirement 10.4).
 - Frozen-path check: `git diff --name-only <M5 start commit> HEAD -- <Frozen_Paths>` must print nothing.
 
+### Clean-clone acceptance check
+
+A task (not a pytest test) runs `git clone --branch feature/m5-cli <repo path> <temp dir outside the repository>` (local, no network), then from the clone directory with the existing `.venv312` interpreter and `PYTHONPATH=<clone>\src`: `demo`, `demo --json`, `seed --out <temp>\store`, `check` for the six runs, `inspect`. The clone must not contain `fixtures/m1` (checked and recorded). Commands, exit codes, outputs and the committed bundle size (`git ls-files -z fixtures/m5/demo_bundle` summed with `git cat-file -s`) go to `results/m5/clean_clone/`. The clone uses the already installed requirements of `.venv312` (no network install). The run is repeated after the final commit before the pull request. Paths and the host name are redacted as `<redacted>` where they appear.
+
 ### Not covered by property tests (and why)
 
-Argument parsing, help text, file layout and process exit codes of subprocesses vary little with input and use external processes and a Relate store, so they use 1 to 3 examples. Rendering of the Gateway output is covered by the M4 tests and is not repeated.
+Bundle file contents, the clean-clone clone and the build script run (a one-time copy of six files) vary little with input and use the file system and git, so they use examples and the clean-clone task. Argument parsing, help text, file layout and process exit codes of subprocesses vary little with input and use external processes and a Relate store, so they use 1 to 3 examples. Rendering of the Gateway output is covered by the M4 tests and is not repeated.
