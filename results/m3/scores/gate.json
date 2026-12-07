@@ -1,0 +1,90 @@
+{
+  "conditions": {
+    "corrupt": {
+      "inputs": {
+        "cm_harm_flags": 763,
+        "cprime_checks": 2400,
+        "cprime_mismatches": 0,
+        "experiment_valid": true,
+        "h0_coverage_comparable": true,
+        "h0_harm_flags": 537,
+        "harmful_valid_den": 931,
+        "recall_den": 931,
+        "recall_num": 763,
+        "safe_valid_drift_den": 204,
+        "warn_den": 204,
+        "warn_num": 118
+      },
+      "kind": "descriptive",
+      "labels": [
+        "advisory",
+        "exploratory, no significance claim"
+      ],
+      "official": false,
+      "outcome": "NARROW",
+      "reasons": [
+        "safe drift warning rate above 50%"
+      ]
+    },
+    "main": {
+      "inputs": {
+        "cm_harm_flags": 809,
+        "cprime_checks": 2400,
+        "cprime_mismatches": 0,
+        "experiment_valid": true,
+        "h0_coverage_comparable": true,
+        "h0_harm_flags": 604,
+        "harmful_valid_den": 931,
+        "recall_den": 931,
+        "recall_num": 809,
+        "safe_valid_drift_den": 204,
+        "warn_den": 204,
+        "warn_num": 128
+      },
+      "kind": "official",
+      "labels": [
+        "advisory",
+        "exploratory, no significance claim"
+      ],
+      "official": true,
+      "outcome": "NARROW",
+      "reasons": [
+        "safe drift warning rate above 50%"
+      ]
+    },
+    "sparse": {
+      "inputs": {
+        "cm_harm_flags": 0,
+        "cprime_checks": 2400,
+        "cprime_mismatches": 0,
+        "experiment_valid": true,
+        "h0_coverage_comparable": true,
+        "h0_harm_flags": 0,
+        "harmful_valid_den": 931,
+        "recall_den": 931,
+        "recall_num": 0,
+        "safe_valid_drift_den": 204,
+        "warn_den": 204,
+        "warn_num": 0
+      },
+      "kind": "descriptive",
+      "labels": [
+        "advisory",
+        "exploratory, no significance claim"
+      ],
+      "official": false,
+      "outcome": "STOP",
+      "reasons": [
+        "incremental harm recall below 50%",
+        "C_matched does not exceed H0 in harm flags"
+      ]
+    }
+  },
+  "experiment_valid": true,
+  "invalid_reasons": [],
+  "labels": [
+    "advisory",
+    "exploratory, no significance claim"
+  ],
+  "official_condition": "main"
+}

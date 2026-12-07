@@ -1,0 +1,25 @@
+{
+  "elapsed_seconds": 6.659,
+  "experiment_valid": true,
+  "git_check": true,
+  "labeled_states": 2400,
+  "prediction_files_read": 468,
+  "predictions_commit": "5e6344984ed70fd0507685db0beb16686253dcbf",
+  "predictions_hash": "74a031731815cf46cc5dbbbf815c4859f2cae4ba82d84b08eddfb253122b71b3",
+  "schema": "m3-score-run-1",
+  "timestamp_utc": "2026-12-07T17:54:55+00:00",
+  "topologies": [
+    "t4101",
+    "t4102",
+    "t4103",
+    "t4104",
+    "t4105",
+    "t4106",
+    "t4107",
+    "t4108",
+    "t4109",
+    "t4110",
+    "t4111",
+    "t4112"
+  ]
+}
