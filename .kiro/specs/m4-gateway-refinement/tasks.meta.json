@@ -482,6 +482,11 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796673556288
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673695978
       }
     ],
     "10.1 Implement `src/opsmem/evaluation/m4_replay.py`": [
@@ -489,6 +494,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670708335
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673702822
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673938467
       }
     ],
     "10.2 Write tests for the replay runner on synthetic data": [
@@ -496,6 +511,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670708517
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673943547
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674119444
       }
     ],
     "11.1 Implement the demo builder and build the catalog": [
@@ -503,6 +528,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670708675
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673704296
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673938796
       }
     ],
     "11.2 Implement `gateway/demo.py`": [
@@ -510,6 +545,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670708812
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673944551
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674120406
       }
     ],
     "11.3 Write integration tests for the demo catalog": [
@@ -517,6 +562,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670708957
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674121456
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674285466
       }
     ],
     "12. Checkpoint 3 - Ensure all tests pass and commit the code": [
@@ -524,6 +579,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670709100
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674288210
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674872081
       }
     ],
     "13.1 Run the predict phase on the real Holdout_States": [
@@ -531,6 +596,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670709227
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674872550
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674910349
       }
     ],
     "13.2 Commit the predictions before any label is read": [
@@ -538,6 +613,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670709354
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674910930
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674991323
       }
     ],
     "13.3 Run the score phase once": [
@@ -545,6 +630,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670709477
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674991717
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796675033227
       }
     ],
     "14. Write the M4 report (about 0.35 h)": [
@@ -552,6 +647,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670709595
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796675035907
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796675185415
       }
     ],
     "15. Final checkpoint - Ensure all tests pass, then stop": [
@@ -559,6 +664,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670709908
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796675185871
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796678319307
       }
     ],
     "2. Contract persistence in Relate (about 0.5 h)": [
@@ -587,6 +702,27 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796673555573
+      }
+    ],
+    "10. Replay runner (about 0.35 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674119627
+      }
+    ],
+    "11. Demo catalog (about 0.5 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796674285572
+      }
+    ],
+    "13. Single holdout replay in test mode (about 0.3 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796675033367
       }
     ]
   }
