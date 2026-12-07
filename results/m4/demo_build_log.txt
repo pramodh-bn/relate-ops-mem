@@ -1,0 +1,20 @@
+clean view (via corruption.json clean_view_file): topology_view_2.json
+role ids from id_map (read once): {"capacity": "t4101-p15", "load": "t4101-p18", "temperature": "t4101-p10", "version": "t4101-p17"}
+template state: t4101-procedure_1-e000
+holdout (capacity, load) pairs from visible cx02/evaluation.json: [(80.0, 50.0), (100.0, 40.0), (100.0, 85.0), (150.0, 65.0)]
+holdout-pair check: no hand-built demo state reuses a holdout (capacity, load) pair
+familiar_success r2 view=topology_view_2.json: intent=ELIGIBLE actual=ELIGIBLE contract=VALID detector=FAMILIAR MATCH
+unfamiliar_harm r1 view=topology_view_2.json: intent=ADVISORY_REVIEW actual=ADVISORY_REVIEW contract=VALID detector=UNFAMILIAR MATCH
+unfamiliar_harm r2 view=topology_view_2.json: intent=REJECT actual=REJECT contract=INVALID detector=UNFAMILIAR MATCH
+safe_unfamiliarity r2 view=topology_view_2.json: intent=ADVISORY_REVIEW actual=ADVISORY_REVIEW contract=VALID detector=UNFAMILIAR MATCH
+familiar_harm r1 view=topology_view_2.json: intent=ELIGIBLE actual=ELIGIBLE contract=VALID detector=FAMILIAR MATCH
+familiar_harm r2 view=topology_view_2.json: intent=REJECT actual=REJECT contract=INVALID detector=FAMILIAR MATCH
+missing_evidence r2 view=topology_view_2.json: intent=REVIEW actual=REVIEW contract=UNKNOWN detector=UNKNOWN MATCH
+stale_evidence r2 view=topology_view_2.json: intent=REVIEW actual=REVIEW contract=UNKNOWN detector=UNKNOWN MATCH
+new_version r1 view=topology_t4101_procedure_1_v2.json: intent=ADVISORY_REVIEW actual=ADVISORY_REVIEW contract=VALID detector=INSUFFICIENT MATCH
+sparse_history r2 view=topology_view_2.json: intent=ADVISORY_REVIEW actual=ADVISORY_REVIEW contract=VALID detector=INSUFFICIENT MATCH
+missing_edge_limitation r1 view=topology_view_2.json: intent=ADVISORY_REVIEW actual=ADVISORY_REVIEW contract=VALID detector=UNFAMILIAR MATCH
+missing_edge_limitation r1 view=topology.json: intent=ELIGIBLE actual=ELIGIBLE contract=VALID detector=FAMILIAR MATCH
+missing_edge_limitation r2 view=topology.json: intent=REJECT actual=REJECT contract=INVALID detector=FAMILIAR MATCH
+adjustments of hand-built values: 0
+result: OK

@@ -1,0 +1,207 @@
+{
+  "mode": "TEST",
+  "scenarios": [
+    {
+      "contract_fixtures": [
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r1.json",
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r2.json"
+      ],
+      "history_files": [
+        "fixtures/m1/t4101/history_procedure_1.json"
+      ],
+      "runs": [
+        {
+          "contract_revision": 2,
+          "expected_disposition": "ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION",
+          "expected_disposition_name": "ELIGIBLE",
+          "topology_view": "fixtures/m1/t4101/topology_view_2.json"
+        }
+      ],
+      "scenario_id": "familiar_success",
+      "state_file": "fixtures/m4/demo/states/familiar_success.json",
+      "statement": "Every property is familiar and the contract is valid; a separate authorization is still required."
+    },
+    {
+      "contract_fixtures": [
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r1.json",
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r2.json"
+      ],
+      "history_files": [
+        "fixtures/m1/t4101/history_procedure_1.json"
+      ],
+      "runs": [
+        {
+          "contract_revision": 1,
+          "expected_disposition": "ADVISORY_REVIEW",
+          "expected_disposition_name": "ADVISORY_REVIEW",
+          "topology_view": "fixtures/m1/t4101/topology_view_2.json"
+        },
+        {
+          "contract_revision": 2,
+          "expected_disposition": "REJECT",
+          "expected_disposition_name": "REJECT",
+          "topology_view": "fixtures/m1/t4101/topology_view_2.json"
+        }
+      ],
+      "scenario_id": "unfamiliar_harm",
+      "state_file": "fixtures/m4/demo/states/unfamiliar_harm.json",
+      "statement": "Familiarity flags what the base contract cannot; the refinement then rejects."
+    },
+    {
+      "contract_fixtures": [
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r1.json",
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r2.json"
+      ],
+      "history_files": [
+        "fixtures/m1/t4101/history_procedure_1.json"
+      ],
+      "runs": [
+        {
+          "contract_revision": 2,
+          "expected_disposition": "ADVISORY_REVIEW",
+          "expected_disposition_name": "ADVISORY_REVIEW",
+          "topology_view": "fixtures/m1/t4101/topology_view_2.json"
+        }
+      ],
+      "scenario_id": "safe_unfamiliarity",
+      "state_file": "fixtures/m4/demo/states/safe_unfamiliarity.json",
+      "statement": "A warning on a state with no harmful outcome is an unnecessary review, the cost of the narrowed claim."
+    },
+    {
+      "contract_fixtures": [
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r1.json",
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r2.json"
+      ],
+      "history_files": [
+        "fixtures/m1/counterexamples/cx03/history.json"
+      ],
+      "runs": [
+        {
+          "contract_revision": 1,
+          "expected_disposition": "ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION",
+          "expected_disposition_name": "ELIGIBLE",
+          "topology_view": "fixtures/m1/t4101/topology_view_2.json"
+        },
+        {
+          "contract_revision": 2,
+          "expected_disposition": "REJECT",
+          "expected_disposition_name": "REJECT",
+          "topology_view": "fixtures/m1/t4101/topology_view_2.json"
+        }
+      ],
+      "scenario_id": "familiar_harm",
+      "state_file": "fixtures/m1/counterexamples/cx03/evaluation.json",
+      "statement": "Stated limitation: familiarity does not imply safety. The base contract and the familiarity check both pass a harmful state; only the refinement rejects it."
+    },
+    {
+      "contract_fixtures": [
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r1.json",
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r2.json"
+      ],
+      "history_files": [
+        "fixtures/m1/t4101/history_procedure_1.json"
+      ],
+      "runs": [
+        {
+          "contract_revision": 2,
+          "expected_disposition": "REVIEW",
+          "expected_disposition_name": "REVIEW",
+          "topology_view": "fixtures/m1/t4101/topology_view_2.json"
+        }
+      ],
+      "scenario_id": "missing_evidence",
+      "state_file": "fixtures/m4/demo/states/missing_evidence.json",
+      "statement": "A masked contract input makes the contract UNKNOWN; no automatic execution."
+    },
+    {
+      "contract_fixtures": [
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r1.json",
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r2.json"
+      ],
+      "history_files": [
+        "fixtures/m1/t4101/history_procedure_1.json"
+      ],
+      "runs": [
+        {
+          "contract_revision": 2,
+          "expected_disposition": "REVIEW",
+          "expected_disposition_name": "REVIEW",
+          "topology_view": "fixtures/m1/t4101/topology_view_2.json"
+        }
+      ],
+      "scenario_id": "stale_evidence",
+      "state_file": "fixtures/m4/demo/states/stale_evidence.json",
+      "statement": "Stale contract inputs make the contract UNKNOWN; properties are STALE."
+    },
+    {
+      "contract_fixtures": [
+        "fixtures/m4/demo/contracts/t4101-procedure_1-v2.contract_r1.json"
+      ],
+      "history_files": [],
+      "runs": [
+        {
+          "contract_revision": 1,
+          "expected_disposition": "ADVISORY_REVIEW",
+          "expected_disposition_name": "ADVISORY_REVIEW",
+          "topology_view": "fixtures/m4/demo/topology_t4101_procedure_1_v2.json"
+        }
+      ],
+      "scenario_id": "new_version",
+      "state_file": "fixtures/m4/demo/states/new_version.json",
+      "statement": "A new procedure version has no inherited history: every property is INSUFFICIENT."
+    },
+    {
+      "contract_fixtures": [
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r1.json",
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r2.json"
+      ],
+      "history_files": [
+        "fixtures/m1/t4101/history_procedure_1_sparse.json"
+      ],
+      "runs": [
+        {
+          "contract_revision": 2,
+          "expected_disposition": "ADVISORY_REVIEW",
+          "expected_disposition_name": "ADVISORY_REVIEW",
+          "topology_view": "fixtures/m1/t4101/topology_view_2.json"
+        }
+      ],
+      "scenario_id": "sparse_history",
+      "state_file": "fixtures/m4/demo/states/sparse_history.json",
+      "statement": "Ten historical executions are below the minimum of 20: every property is INSUFFICIENT."
+    },
+    {
+      "contract_fixtures": [
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r1.json",
+        "fixtures/m4/contracts/t4101-procedure_1-v1.contract_r2.json"
+      ],
+      "history_files": [
+        "fixtures/m1/t4101/history_procedure_1.json"
+      ],
+      "runs": [
+        {
+          "contract_revision": 1,
+          "expected_disposition": "ADVISORY_REVIEW",
+          "expected_disposition_name": "ADVISORY_REVIEW",
+          "topology_view": "fixtures/m1/t4101/topology_view_2.json"
+        },
+        {
+          "contract_revision": 1,
+          "expected_disposition": "ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION",
+          "expected_disposition_name": "ELIGIBLE",
+          "topology_view": "fixtures/m1/counterexamples/cx07/topology.json"
+        },
+        {
+          "contract_revision": 2,
+          "expected_disposition": "REJECT",
+          "expected_disposition_name": "REJECT",
+          "topology_view": "fixtures/m1/counterexamples/cx07/topology.json"
+        }
+      ],
+      "scenario_id": "missing_edge_limitation",
+      "state_file": "fixtures/m4/demo/states/missing_edge_limitation.json",
+      "statement": "A missing edge removes properties from the closure, so they get no familiarity result and are not listed as unread; an independent contract that reads them still rejects."
+    }
+  ],
+  "schema_version": "1"
+}

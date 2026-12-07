@@ -1,0 +1,593 @@
+{
+  "pbtResults": {
+    "3.4 Write property test for predicate decisions": {
+      "status": "passed",
+      "lastRunTimestamp": 1796671168969
+    },
+    "3.5 Write property test for unknown propagation in a predicate": {
+      "status": "passed",
+      "lastRunTimestamp": 1796671190622
+    },
+    "3.8 Write property test for hash round trip and tamper detection": {
+      "status": "passed",
+      "lastRunTimestamp": 1796671258641
+    },
+    "3.6 Write property test for the verdict rule": {
+      "status": "passed",
+      "lastRunTimestamp": 1796671276718
+    },
+    "5.5 Write property test for assessment determinism and completeness": {
+      "status": "passed",
+      "lastRunTimestamp": 1796672030490
+    },
+    "5.6 Write property test for the fail-closed recheck": {
+      "status": "passed",
+      "lastRunTimestamp": 1796672159854
+    },
+    "8.1 Implement the Base_Contract builder and the parity test": {
+      "status": "passed",
+      "lastRunTimestamp": 1796673300227
+    }
+  },
+  "executionHistory": {
+    "1. Preflight and scaffolding (about 0.15 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670703393
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670714745
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670751168
+      }
+    ],
+    "2.1 Probe the Cypher constructs before writing repository code": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670703496
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670755623
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670835694
+      }
+    ],
+    "2.2 Implement the repository extension": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670703593
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670840118
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670924232
+      }
+    ],
+    "2.3 Write integration tests for persistence": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670703747
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670928786
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671044431
+      }
+    ],
+    "3.1 Implement `contracts/types.py`": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670703948
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670929800
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671044779
+      }
+    ],
+    "3.2 Write unit tests for types": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670704202
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671049229
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671123575
+      }
+    ],
+    "3.3 Implement `contracts/evaluate.py` with unit tests": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670704377
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671050243
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671124558
+      }
+    ],
+    "3.4 Write property test for predicate decisions": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670704546
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671130650
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671191689
+      }
+    ],
+    "3.5 Write property test for unknown propagation in a predicate": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670704707
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671131050
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671192663
+      }
+    ],
+    "3.6 Write property test for the verdict rule": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670704856
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671132042
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671193671
+      }
+    ],
+    "3.7 Implement `contracts/io.py`": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670705010
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671132542
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671193932
+      }
+    ],
+    "3.8 Write property test for hash round trip and tamper detection": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670705167
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671198330
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671269900
+      }
+    ],
+    "3.9 Write integration tests for contracts in Relate": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670705350
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671199351
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671270882
+      }
+    ],
+    "4. Checkpoint 1 - Ensure all tests pass": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670705527
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671271908
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671781508
+      }
+    ],
+    "5.1 Implement `gateway/types.py` and `gateway/disposition.py`": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670705713
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671792322
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671854378
+      }
+    ],
+    "5.2 Implement `gateway/snapshot.py`": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670705926
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671793324
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671855340
+      }
+    ],
+    "5.3 Implement `gateway/render.py`": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670706267
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671861714
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671960012
+      }
+    ],
+    "5.4 Implement `gateway/assess.py`": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670706460
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671860746
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671961012
+      }
+    ],
+    "5.5 Write property test for assessment determinism and completeness": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670706652
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671965469
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796672156588
+      }
+    ],
+    "5.6 Write property test for the fail-closed recheck": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670706783
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671966460
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796672157580
+      }
+    ],
+    "5.7 Write integration tests for the gateway on Relate": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670706921
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671967453
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796672158554
+      }
+    ],
+    "6. Static isolation guards (about 0.1 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670707074
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671968010
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796672159602
+      }
+    ],
+    "7. Checkpoint 2 - Ensure all tests pass": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670707225
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796672164078
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673218217
+      }
+    ],
+    "8.1 Implement the Base_Contract builder and the parity test": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670707378
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673226742
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673312649
+      }
+    ],
+    "8.2 Implement and run the Authoring_Script": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670707621
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673313566
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673484135
+      }
+    ],
+    "8.3 Write fixture tests for the revisions": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670707972
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673484682
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673555337
+      }
+    ],
+    "9. Commit the authored contract revision BEFORE the holdout evaluation (about 0.1 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670708140
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673556288
+      }
+    ],
+    "10.1 Implement `src/opsmem/evaluation/m4_replay.py`": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670708335
+      }
+    ],
+    "10.2 Write tests for the replay runner on synthetic data": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670708517
+      }
+    ],
+    "11.1 Implement the demo builder and build the catalog": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670708675
+      }
+    ],
+    "11.2 Implement `gateway/demo.py`": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670708812
+      }
+    ],
+    "11.3 Write integration tests for the demo catalog": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670708957
+      }
+    ],
+    "12. Checkpoint 3 - Ensure all tests pass and commit the code": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670709100
+      }
+    ],
+    "13.1 Run the predict phase on the real Holdout_States": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670709227
+      }
+    ],
+    "13.2 Commit the predictions before any label is read": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670709354
+      }
+    ],
+    "13.3 Run the score phase once": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670709477
+      }
+    ],
+    "14. Write the M4 report (about 0.35 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670709595
+      }
+    ],
+    "15. Final checkpoint - Ensure all tests pass, then stop": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796670709908
+      }
+    ],
+    "2. Contract persistence in Relate (about 0.5 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671044571
+      }
+    ],
+    "3. Contracts module (about 0.6 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671270946
+      }
+    ],
+    "5. Gateway (about 0.7 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796672158621
+      }
+    ],
+    "8. Human refinement authoring (about 0.4 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673555573
+      }
+    ]
+  }
+}

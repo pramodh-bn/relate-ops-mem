@@ -1,0 +1,6 @@
+HEAD: bc141cab8477bac9f647b1a02ab445c3c8612ba8
+branch: feature/m4-gateway
+status:
+ M .kiro/specs/m4-gateway-refinement/tasks.md
+ M .kiro/specs/m4-gateway-refinement/tasks.meta.json
+?? results/m4/

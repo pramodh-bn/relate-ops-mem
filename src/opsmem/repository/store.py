@@ -19,6 +19,7 @@ from relate.exceptions import OperationalError
 
 from opsmem.repository import loader, queries
 from opsmem.repository.errors import (
+    ContractChainError,
     DuplicateIdError,
     FixtureLoadError,
     RepositoryError,
@@ -28,9 +29,11 @@ from opsmem.repository.errors import (
 )
 from opsmem.repository.records import (
     ClosureEntry,
+    ContractRecord,
     ExecutionRecord,
     HistoryStats,
     LoadSummary,
+    PredicateRecord,
     StatsGroup,
     TopologyData,
 )
@@ -368,15 +371,161 @@ class OpsMemRepository:
         out.sort(key=lambda e: e.property_id)
         return out
 
-    def unread(self, proc_version: str) -> list[str]:
+    def unread(self, proc_version: str, *, contract_version_id: str | None = None) -> list[str]:
         """Closure property ids not read by any contract predicate, sorted.
 
-        Two scoped Relate queries and a Python set difference.
+        Two scoped Relate queries and a Python set difference. By default the
+        reads of every contract of the version count (M2 behavior). With
+        ``contract_version_id`` only the reads of that one revision count.
         """
         closure_ids = {e.property_id for e in self.closure(proc_version)}
-        rows = self._run("CONTRACT_READS", queries.CONTRACT_READS, {"pv": proc_version})
+        if contract_version_id is None:
+            rows = self._run("CONTRACT_READS", queries.CONTRACT_READS, {"pv": proc_version})
+        else:
+            rows = self._run(
+                "CONTRACT_READS_ONE", queries.CONTRACT_READS_ONE, {"cv": contract_version_id}
+            )
         read_ids = {r["pid"] for r in rows}
         return sorted(closure_ids - read_ids)
+
+    def contract_versions(self, proc_version: str) -> list[ContractRecord]:
+        """Contract revisions of a version, ordered by revision, each with its predicates.
+
+        Nodes without a revision (written by the M2 test helper) are skipped.
+        Unknown version or no contract gives an empty list.
+        """
+        out: list[ContractRecord] = []
+        for r in self._run("CONTRACT_VERSIONS", queries.CONTRACT_VERSIONS, {"pv": proc_version}):
+            if r["revision"] is None:
+                continue
+            out.append(self._contract_record(proc_version, r))
+        return out
+
+    def get_contract_version(self, contract_version_id: str) -> ContractRecord | None:
+        """One contract revision by id, or None."""
+        rows = self._run(
+            "contract_by_id",
+            "MATCH (pv:ProcedureVersion)-[:HAS_CONTRACT]->(c:ContractVersion {id: $cv}) "
+            "RETURN pv.id AS pvid, c.id AS id, c.revision AS revision, c.supersedes AS supersedes, "
+            "c.content_hash AS hash, c.provenance_json AS prov",
+            {"cv": contract_version_id},
+        )
+        for r in rows:
+            if r["revision"] is None:
+                return None
+            return self._contract_record(r["pvid"], r)
+        return None
+
+    def _contract_record(self, proc_version: str, r) -> ContractRecord:
+        cv = r["id"]
+        reads: dict[str, list[str]] = {}
+        for x in self._run(
+            "CONTRACT_PREDICATE_READS", queries.CONTRACT_PREDICATE_READS, {"cv": cv}
+        ):
+            reads.setdefault(x["pid"], []).append(x["prop"])
+        preds = tuple(
+            PredicateRecord(
+                predicate_id=p["id"],
+                kind=p["kind"],
+                spec_json=p["spec"],
+                ordinal=p["ordinal"],
+                reads=tuple(sorted(reads.get(p["id"], ()))),
+            )
+            for p in self._run("CONTRACT_PREDICATES", queries.CONTRACT_PREDICATES, {"cv": cv})
+        )
+        return ContractRecord(
+            contract_version_id=cv,
+            procedure_version_id=proc_version,
+            revision=r["revision"],
+            supersedes=r["supersedes"],
+            content_hash=r["hash"],
+            provenance_json=r["prov"],
+            predicates=preds,
+        )
+
+    def add_contract_version(self, record: ContractRecord) -> None:
+        """Append one contract revision with its predicates and READS edges.
+
+        All checks finish before the first write; the write is one transaction.
+        There is no update or delete path.
+        """
+        self._require_writable()
+        pv = record.procedure_version_id
+        cv = record.contract_version_id
+        if not self.has_procedure_version(pv):
+            raise UnknownIdError(f"unknown procedure version: {pv}")
+        if self._existing("ContractVersion", [cv]):
+            raise DuplicateIdError(f"contract version id already in store: {cv}")
+        pred_ids = [p.predicate_id for p in record.predicates]
+        if len(set(pred_ids)) != len(pred_ids):
+            raise DuplicateIdError(f"duplicate predicate ids within {cv}")
+        taken = self._existing("Predicate", pred_ids)
+        if taken:
+            raise DuplicateIdError(f"predicate ids already in store: {sorted(taken)[:5]}")
+        ordinals = [p.ordinal for p in record.predicates]
+        if len(set(ordinals)) != len(ordinals):
+            raise FixtureLoadError(f"duplicate predicate ordinals within {cv}")
+        read_ids = sorted({prop for p in record.predicates for prop in p.reads})
+        missing = set(read_ids) - self._existing("Property", read_ids)
+        if missing:
+            raise UnknownIdError(f"unknown property ids read by {cv}: {sorted(missing)[:5]}")
+        if isinstance(record.revision, bool) or not isinstance(record.revision, int) or record.revision < 1:
+            raise ContractChainError(f"revision must be an integer >= 1, got {record.revision!r}")
+        existing = {c.revision: c for c in self.contract_versions(pv)}
+        if record.revision in existing:
+            raise ContractChainError(f"{pv} already has revision {record.revision}")
+        if record.revision == 1:
+            if record.supersedes is not None:
+                raise ContractChainError("revision 1 must not supersede another revision")
+        else:
+            prev = existing.get(record.revision - 1)
+            if prev is None or record.supersedes != prev.contract_version_id:
+                raise ContractChainError(
+                    f"revision {record.revision} must supersede the existing revision "
+                    f"{record.revision - 1} of {pv}"
+                )
+
+        with self._transaction():
+            self._run(
+                "create_contract_version",
+                "MATCH (pv:ProcedureVersion {id: $pv}) "
+                "CREATE (pv)-[:HAS_CONTRACT]->(:ContractVersion {id: $id, revision: $rev, "
+                "supersedes: $sup, content_hash: $hash, provenance_json: $prov})",
+                {
+                    "pv": pv,
+                    "id": cv,
+                    "rev": record.revision,
+                    "sup": record.supersedes,
+                    "hash": record.content_hash,
+                    "prov": record.provenance_json,
+                },
+            )
+            if record.predicates:
+                self._run(
+                    "create_predicates",
+                    "UNWIND $rows AS r MATCH (c:ContractVersion {id: r.cv}) "
+                    "CREATE (c)-[:REQUIRES]->(:Predicate {id: r.id, kind: r.kind, "
+                    "spec_json: r.spec, ordinal: r.ord})",
+                    {
+                        "rows": [
+                            {"cv": cv, "id": p.predicate_id, "kind": p.kind,
+                             "spec": p.spec_json, "ord": p.ordinal}
+                            for p in record.predicates
+                        ]
+                    },
+                )
+                reads = [
+                    {"p": p.predicate_id, "prop": prop}
+                    for p in record.predicates
+                    for prop in p.reads
+                ]
+                if reads:
+                    self._run(
+                        "link_reads",
+                        "UNWIND $rows AS r MATCH (p:Predicate {id: r.p}), (prop:Property {id: r.prop}) "
+                        "CREATE (p)-[:READS]->(prop)",
+                        {"rows": reads},
+                    )
 
     def history_stats(
         self, proc_version: str, property_ids: Sequence[str]

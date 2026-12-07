@@ -1,0 +1,3 @@
+frozen_check: git diff --name-only 6e8a5b9 HEAD -- PREREG, EXPERIMENT_PROTOCOL, simulator, domain, fixtures(src), fixtures/m1 => 0 lines
+unchanged vs 5dbdb4f (M4 start): src/opsmem/evaluation/contract.py, results/m3, src/opsmem/detector/rules.py, src/opsmem/detector/config.py => 0 lines (they differ vs 6e8a5b9 only because M3 changed them earlier)
+contract fixtures r1 and r2: git log --follow shows one commit each (8bedcf5); git diff 8bedcf5 HEAD -- fixtures/m4/contracts => 0 lines

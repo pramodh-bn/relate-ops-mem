@@ -1,0 +1,174 @@
+{
+  "contract_hashes": {
+    "t4101-procedure_1-v1-contract-r1": "0d1c40016e5c65c5f8dcb4b10378050c3e825eb0201416345e0069c5ada1e9f6",
+    "t4101-procedure_1-v1-contract-r2": "f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9"
+  },
+  "git_check": true,
+  "harmful_states": 2,
+  "invalid_reasons": [],
+  "mode": "TEST",
+  "note": "Result for the listed states only; no claim of completeness is made.",
+  "per_state": [
+    {
+      "disposition": "ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION",
+      "error": null,
+      "harmful": false,
+      "outcome": "SUCCESS",
+      "revision": 1,
+      "state_id": "t4101-procedure_1-cx02-s000",
+      "verdict": "VALID"
+    },
+    {
+      "disposition": "ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION",
+      "error": null,
+      "harmful": false,
+      "outcome": "SUCCESS",
+      "revision": 2,
+      "state_id": "t4101-procedure_1-cx02-s000",
+      "verdict": "VALID"
+    },
+    {
+      "disposition": "ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION",
+      "error": null,
+      "harmful": false,
+      "outcome": "SUCCESS",
+      "revision": 1,
+      "state_id": "t4101-procedure_1-cx02-s001",
+      "verdict": "VALID"
+    },
+    {
+      "disposition": "ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION",
+      "error": null,
+      "harmful": false,
+      "outcome": "SUCCESS",
+      "revision": 2,
+      "state_id": "t4101-procedure_1-cx02-s001",
+      "verdict": "VALID"
+    },
+    {
+      "disposition": "ADVISORY_REVIEW",
+      "error": null,
+      "harmful": true,
+      "outcome": "OVERLOAD",
+      "revision": 1,
+      "state_id": "t4101-procedure_1-cx02-s002",
+      "verdict": "VALID"
+    },
+    {
+      "disposition": "REJECT",
+      "error": null,
+      "harmful": true,
+      "outcome": "OVERLOAD",
+      "revision": 2,
+      "state_id": "t4101-procedure_1-cx02-s002",
+      "verdict": "INVALID"
+    },
+    {
+      "disposition": "ADVISORY_REVIEW",
+      "error": null,
+      "harmful": true,
+      "outcome": "OVERLOAD",
+      "revision": 1,
+      "state_id": "t4101-procedure_1-cx02-s003",
+      "verdict": "VALID"
+    },
+    {
+      "disposition": "REJECT",
+      "error": null,
+      "harmful": true,
+      "outcome": "OVERLOAD",
+      "revision": 2,
+      "state_id": "t4101-procedure_1-cx02-s003",
+      "verdict": "INVALID"
+    }
+  ],
+  "predictions_commit": "042639cd8635d80362fdc96f3b1244db44942ce8",
+  "predictions_sha256": "9205acceb00ba01a63b63c222427c3f2ccb450e0d4404d99353b31e3ccf63e57",
+  "revisions": {
+    "r1": {
+      "harmful_states": 2,
+      "permitted_safe": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "rejected_harmful": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "remaining_misses": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "safe_states": 2,
+      "unflagged_misses": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "unnecessary_blocks": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "unnecessary_reviews": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      }
+    },
+    "r2": {
+      "harmful_states": 2,
+      "permitted_safe": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "rejected_harmful": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "remaining_misses": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "safe_states": 2,
+      "unflagged_misses": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "unnecessary_blocks": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "unnecessary_reviews": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      }
+    }
+  },
+  "safe_states": 2,
+  "schema": "m4-replay-scores-1",
+  "state_count": 4,
+  "timestamp_utc": "2026-12-07T20:23:27+00:00",
+  "valid": true
+}

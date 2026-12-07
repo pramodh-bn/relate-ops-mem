@@ -1,0 +1,65 @@
+{
+  "assessment_count": 8,
+  "contract_commits": {
+    "t4101-procedure_1-v1.contract_r1.json": "8bedcf599155ac0fa93a41c3456f1ca6127e7011",
+    "t4101-procedure_1-v1.contract_r2.json": "8bedcf599155ac0fa93a41c3456f1ca6127e7011"
+  },
+  "contract_file_sha256": {
+    "t4101-procedure_1-v1.contract_r1.json": "ab63d724a849c78b53cf9cbf7c3c545e64faabae3d07d61d2e7b8e6f9ff36533",
+    "t4101-procedure_1-v1.contract_r2.json": "76a2479de6bf3862fa61ad35cd23e6b275803bf522918bc91fc181f7952fc66e"
+  },
+  "contract_hashes": {
+    "t4101-procedure_1-v1-contract-r1": "0d1c40016e5c65c5f8dcb4b10378050c3e825eb0201416345e0069c5ada1e9f6",
+    "t4101-procedure_1-v1-contract-r2": "f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9"
+  },
+  "detector_config": {
+    "freshness_seconds": 60,
+    "n_min": 20
+  },
+  "detector_version": "opsmem-detector-m2-0.1.0",
+  "environment": {
+    "python": "3.12.10",
+    "relate_db": "1.5.0"
+  },
+  "git_check": true,
+  "holdout": {
+    "cx_id": "cx02",
+    "name": "holdouts"
+  },
+  "inputs": {
+    "evaluation_file": "counterexamples/cx02/evaluation.json",
+    "evaluation_sha256": "796300886010fff55baefcad4a6e1e1aab4f37dd8b13e5ab592c3f0cf232fbce",
+    "history_file": "history_procedure_1.json",
+    "history_sha256": "354bae174a0ac0273bf1a2a5b76f08bf36cae8f32c3e0e108789eb9ba6ecc848",
+    "view_file": "topology_view_2.json",
+    "view_sha256": "4f452dac65f85472d8f690df1d64f83d1989fb22bf81aad7d7badb6740239e6c"
+  },
+  "mode": "TEST",
+  "predictions_bytes": 278603,
+  "predictions_file": "predictions.json",
+  "predictions_sha256": "9205acceb00ba01a63b63c222427c3f2ccb450e0d4404d99353b31e3ccf63e57",
+  "procedure_version_id": "t4101-procedure_1-v1",
+  "schema": "m4-replay-manifest-1",
+  "state_count": 4,
+  "store_counts_after": {
+    "Component": 7,
+    "ContractVersion": 2,
+    "Execution": 41,
+    "Observation": 1148,
+    "Predicate": 7,
+    "ProcedureVersion": 2,
+    "Property": 28,
+    "rel_total": 2389
+  },
+  "store_counts_before": {
+    "Component": 7,
+    "ContractVersion": 2,
+    "Execution": 41,
+    "Observation": 1148,
+    "Predicate": 7,
+    "ProcedureVersion": 2,
+    "Property": 28,
+    "rel_total": 2389
+  },
+  "timestamp_utc": "2026-12-07T20:21:30+00:00"
+}

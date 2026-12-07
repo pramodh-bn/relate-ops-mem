@@ -1,6 +1,7 @@
 """Single-owner persistent Relate repository (store.py: OpsMemRepository)."""
 
 from opsmem.repository.errors import (
+    ContractChainError,
     DuplicateIdError,
     FixtureLoadError,
     PrivatePathError,
@@ -12,11 +13,13 @@ from opsmem.repository.errors import (
 from opsmem.repository.records import (
     ClosureEntry,
     ComponentRecord,
+    ContractRecord,
     EdgeRecord,
     ExecutionRecord,
     HistoryStats,
     LoadSummary,
     ObservationRecord,
+    PredicateRecord,
     ProcedureTargetRecord,
     PropertyOwnershipRecord,
     StatsGroup,
@@ -29,7 +32,10 @@ __all__ = [
     "OpsMemRepository",
     "ClosureEntry",
     "ComponentRecord",
+    "ContractChainError",
+    "ContractRecord",
     "DuplicateIdError",
+    "PredicateRecord",
     "EdgeRecord",
     "ExecutionRecord",
     "FixtureLoadError",
