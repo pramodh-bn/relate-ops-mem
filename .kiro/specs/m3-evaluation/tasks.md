@@ -147,15 +147,15 @@ Rules that apply to every task (AGENTS.md, ADR-006):
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 10. Full prediction run and commit before scoring (about 0.4 h)
-  - [-] 10.1 Commit the evaluation code and tests
+  - [x] 10.1 Commit the evaluation code and tests
     - `git add` the specific paths (`src/opsmem/evaluation`, `src/opsmem/detector/detector.py`, the new tests, `.gitignore`, spec files, `results/m3/*.txt` evidence so far) and commit; confirm `git status --short src tests` is clean so the manifest records `src_clean: true`
     - _Requirements: 1.6, 9.2_
-  - [~] 10.2 Run `predict` on all 12 Topologies
+  - [x] 10.2 Run `predict` on all 12 Topologies
     - `python -m opsmem.evaluation predict --fixtures fixtures\m1 --out results\m3 --work-dir results\m3\stores`; save stdout, exit code and elapsed time to `results/m3/predict_run.txt`
     - Label-free integrity checks, saved to `results/m3/predict_checks.txt`: file and row counts (expected 12 Topologies x 3 Conditions x 5 Arms x 2 procedures files of 100 rows; Arm A rows included), C-prime check counts and mismatches per Condition, H0 coverage comparability per Topology and direction, manifest has no label-derived field
     - A defect found here (before any label is read) may be fixed in code, tests rerun and the prediction run repeated; record each fix and the reason in `results/m3/predict_checks.txt`; no detector rule, threshold or fixture change
     - _Requirements: 6.5, 7.1, 8.2, 8.4, 9.1, 9.2, 9.3, 9.4, 14.5_
-  - [~] 10.3 Commit the predictions before any label is read
+  - [-] 10.3 Commit the predictions before any label is read
     - Explicit step: `git add results/m3/predictions results/m3/predictions_manifest.json results/m3/predict_run.txt results/m3/predict_checks.txt`, `git commit`, then record the commit id, date and `git show --stat` summary in `results/m3/predictions_commit.txt`
     - Verify with `git status --short results/m3/predictions results/m3/predictions_manifest.json` (empty) and `python -m opsmem.evaluation score` is not yet run; no Label_File, `id_map.json` or `true_topology.json` has been opened in this session before this commit
     - Do not push if the Owner wants to review; the commit alone satisfies the pre-label record

@@ -1,0 +1,3 @@
+0
+Source: deterministic rerun of `python -m opsmem.evaluation predict --out %TEMP%\m3_predict_rerun` (all 12 topologies), not the original run into results/m3/predictions (whose exit code was NOT_CAPTURED; its stdout showed normal completion).
+Hashes matched: predictions_hash 74a031731815cf46cc5dbbbf815c4859f2cae4ba82d84b08eddfb253122b71b3 equal; all 468 per-file sha256 equal.

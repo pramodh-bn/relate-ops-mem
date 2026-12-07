@@ -1,0 +1,50 @@
+Task 10.2 checks (Requirement 15.1 determinism)
+
+rows: 43200 prediction rows = 6 arms (A,B,C_full,C_matched,C-prime,H0) x 3 conditions x 12 topologies x 2 procedures x 100 rows. The 72 coverage.json files (not prediction rows) are listed separately in the manifest and the raw on-disk file count is 468 (396 prediction files + 72 coverage files).
+C-prime: 0 mismatches / 2400 checks in each of main, corrupt, sparse.
+verify_predictions(results/m3/predictions, results/m3/predictions_manifest.json): []
+verify_predictions on the rerun: []
+Coverage summary: 24 records per condition (12 topologies x 2 procedures); coverage min=mean=max=1.0000 in main, corrupt, sparse.
+Rerun hash equality: predictions_hash equal; manifest file entries identical (468/468); on-disk sha256 of every file equal between results/m3 and rerun; whole manifest JSON identical (no differing top-level keys, runtime fields none present).
+Rerun exit code: 0.
+
+--- raw output of comparison script ---
+predictions_hash equal: True
+manifest file entries: 468 468 same paths: True entries identical: True
+actual on-disk file sha256 mismatches (disk A vs disk B vs manifests): 0
+on-disk file sets equal: True 468
+top-level manifest keys differing: []
+rows total: 43272
+verify_predictions(results/m3): []
+verify_predictions(rerun): []
+cprime: {"corrupt": {"checks": 2400, "mismatches": 0}, "main": {"checks": 2400, "mismatches": 0}, "sparse": {"checks": 2400, "mismatches": 0}}
+conditions: ['main', 'corrupt', 'sparse']
+arms: ['A', 'B', 'C_full', 'C_matched', 'C-prime', 'H0']
+coverage keys: ['corrupt', 'main', 'sparse']
+coverage corrupt: records=24 min=1.0000 mean=1.0000 max=1.0000
+coverage main: records=24 min=1.0000 mean=1.0000 max=1.0000
+coverage sparse: records=24 min=1.0000 mean=1.0000 max=1.0000
+rows ('corrupt', 'A') 2400
+rows ('corrupt', 'B') 2400
+rows ('corrupt', 'C-prime') 2400
+rows ('corrupt', 'C_full') 2400
+rows ('corrupt', 'C_matched') 2400
+rows ('corrupt', 'H0') 2400
+rows ('corrupt', 'coverage.json') 24
+rows ('main', 'A') 2400
+rows ('main', 'B') 2400
+rows ('main', 'C-prime') 2400
+rows ('main', 'C_full') 2400
+rows ('main', 'C_matched') 2400
+rows ('main', 'H0') 2400
+rows ('main', 'coverage.json') 24
+rows ('sparse', 'A') 2400
+rows ('sparse', 'B') 2400
+rows ('sparse', 'C-prime') 2400
+rows ('sparse', 'C_full') 2400
+rows ('sparse', 'C_matched') 2400
+rows ('sparse', 'H0') 2400
+rows ('sparse', 'coverage.json') 24
+
+
+CORRECTION (2026-12-07T12:54:16.5263269-05:00): direct count of results/m3/predictions is 468 files = 432 .jsonl.gz prediction files (12 topologies x 3 conditions x 6 arms x 2 procedures) + 36 coverage.json (12 x 3). The '396 + 72' split above is wrong; totals, hashes and row counts are unaffected.
