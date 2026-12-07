@@ -1,0 +1,3 @@
+Python 3.12.10
+Name: relate-db
+Version: 1.5.0

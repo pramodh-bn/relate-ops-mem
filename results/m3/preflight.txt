@@ -1,0 +1,6 @@
+HEAD: 8a8a1c83954fbcc912042c95c37d7db0be42e69d
+branch: feature/m3-evaluation
+git status --short:
+ M .kiro/specs/m3-evaluation/tasks.md
+ M .kiro/specs/m3-evaluation/tasks.meta.json
+?? results/m3/
