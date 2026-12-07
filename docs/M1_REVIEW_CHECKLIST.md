@@ -1,6 +1,6 @@
 # M1 independent review checklist (Oracle and generator)
 
-**Review status: PERFORMED by Codex (2026-12-06, commit `b32b41d`); findings are in `docs/M1_CODEX_REVIEW.md` (two findings, fixed in `f72f02f`; Codex has not re-checked the fixes). Owner acceptance of the review is pending, so no box below is ticked and the sign-off block stays blank.**
+**Review status: performed and accepted by the owner.** Performed by Codex (2026-12-06, commit `b32b41d`); findings are in `docs/M1_CODEX_REVIEW.md` (two findings, fixed in `f72f02f`; Codex has not re-checked the fixes or the later id projection). Owner acceptance: ADR-004.
 
 Reviewer rules:
 

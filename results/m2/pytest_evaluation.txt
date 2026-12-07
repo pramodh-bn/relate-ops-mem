@@ -1,0 +1,48 @@
+.................................                                        [100%]
+=================================== PASSES ====================================
+============================ slowest 10 durations =============================
+0.39s call     tests/evaluation/test_counterexamples_detector.py::test_holdouts_record_statuses_only
+0.37s call     tests/evaluation/test_counterexamples_detector.py::test_mixed_regime_is_familiar_on_every_property_and_oracle_is_overload
+0.14s call     tests/evaluation/test_counterexamples_detector.py::test_missing_edge_drops_property_from_closure
+0.08s call     tests/evaluation/test_counterexamples_detector.py::test_empty_closure_is_unknown
+0.08s call     tests/evaluation/test_stats_cx06.py::test_cx06_stats_match_private_expectation
+0.08s call     tests/evaluation/test_counterexamples_detector.py::test_duplicates_conflicts_counts_and_exclusion
+0.07s call     tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4110-view2]
+0.07s call     tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4109-view2]
+0.07s call     tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4102-view2]
+0.07s call     tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4111-view1]
+=========================== short test summary info ===========================
+PASSED tests/evaluation/test_counterexamples_detector.py::test_cx_map_resolves_to_visible_fixtures
+PASSED tests/evaluation/test_counterexamples_detector.py::test_empty_closure_is_unknown
+PASSED tests/evaluation/test_counterexamples_detector.py::test_unknown_version_is_unknown
+PASSED tests/evaluation/test_counterexamples_detector.py::test_mixed_regime_is_familiar_on_every_property_and_oracle_is_overload
+PASSED tests/evaluation/test_counterexamples_detector.py::test_missing_edge_drops_property_from_closure
+PASSED tests/evaluation/test_counterexamples_detector.py::test_duplicates_conflicts_counts_and_exclusion
+PASSED tests/evaluation/test_counterexamples_detector.py::test_holdouts_record_statuses_only
+PASSED tests/evaluation/test_cprime_closure.py::test_cprime_tie_break_self_check
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4101-view1]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4101-view2]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4102-view1]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4102-view2]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4103-view1]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4103-view2]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4104-view1]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4104-view2]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4105-view1]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4105-view2]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4106-view1]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4106-view2]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4107-view1]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4107-view2]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4108-view1]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4108-view2]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4109-view1]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4109-view2]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4110-view1]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4110-view2]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4111-view1]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4111-view2]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4112-view1]
+PASSED tests/evaluation/test_cprime_closure.py::test_relate_closure_equals_cprime[t4112-view2]
+PASSED tests/evaluation/test_stats_cx06.py::test_cx06_stats_match_private_expectation
+33 passed in 5.06s

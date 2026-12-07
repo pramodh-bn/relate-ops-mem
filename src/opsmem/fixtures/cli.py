@@ -29,6 +29,14 @@ Safe output handling
 Exit codes: 0 success, 1 generation or verification failure, 2 refused or
 bad usage.
 
+Naming (ADR-004): internal property ids are unchanged everywhere the simulator,
+the generator and the private files use them. Every detector-visible file is
+written through ``projection.project_visible``, which renames property ids to
+opaque ``<topology_id>-pNN`` ids (contract inputs keep readable names).
+Counterexample visible parts live under ``counterexamples/cx01..cx07``. The
+internal-to-visible maps are private: ``private/<tid>/id_map.json`` and
+``private/counterexamples/cx_map.json``.
+
 Private (labels, true topology, corruption spec, counterexample expectations)
 files live only under ``<out>/private/``. Counterexample private parts have no
 published schema and are written as canonical JSON without schema validation.
@@ -59,9 +67,15 @@ from .corruption import (
     corrupt_graph,
     view_assignment,
 )
-from .counterexamples import CounterexampleError, build_all_counterexamples
+from .counterexamples import (
+    CX_IDS,
+    TOPOLOGY_SEED as CX_TOPOLOGY_SEED,
+    CounterexampleError,
+    build_all_counterexamples,
+)
 from .generator import OracleLabelError, generate_evaluation, generate_history
 from .io import SchemaValidationError, load_schema, write_fixture
+from .projection import SCHEME as ID_SCHEME, ProjectionError, build_id_map, id_map_file, project_visible
 from .manifest import (
     MANIFEST_RELPATH,
     ManifestError,
@@ -151,6 +165,7 @@ def _build(root: Path, demo: bool) -> tuple[dict[str, Any], _Writer, dict[str, A
     eval_counts: dict[str, int] = {}
     shortfalls: dict[str, dict[str, bool]] = {}
     corruption_stats: dict[str, Any] = {}
+    id_map_files: dict[str, str] = {}
 
     for seed in seeds:
         topo = gen.generate(seed)  # 2. may raise TopologyGenerationError(seed, constraint)
@@ -172,12 +187,14 @@ def _build(root: Path, demo: bool) -> tuple[dict[str, Any], _Writer, dict[str, A
         )
 
         slots = view_assignment(seed)
-        w.emit(f"{tid}/{VIEW_FILES[slots['clean']]}", _detector_topology(topo, gen), "detector_topology", "topology")
-        w.emit(f"{tid}/{VIEW_FILES[slots['corrupted']]}", corr.detector_topology, "detector_topology", "topology")
+        id_map = build_id_map(topo)  # internal -> detector-visible property ids
+        vis = lambda obj: project_visible(obj, id_map)  # noqa: E731 - the one projection step
+        w.emit(f"{tid}/{VIEW_FILES[slots['clean']]}", vis(_detector_topology(topo, gen)), "detector_topology", "topology")
+        w.emit(f"{tid}/{VIEW_FILES[slots['corrupted']]}", vis(corr.detector_topology), "detector_topology", "topology")
         for role in ROLES:
-            w.emit(f"{tid}/history_{role}.json", history["full"][role], "history", "history")
-            w.emit(f"{tid}/history_{role}_sparse.json", history["sparse"][role], "history", "history")
-        w.emit(f"{tid}/evaluation.json", evaluation, "evaluation", "primary")
+            w.emit(f"{tid}/history_{role}.json", vis(history["full"][role]), "history", "history")
+            w.emit(f"{tid}/history_{role}_sparse.json", vis(history["sparse"][role]), "history", "history")
+        w.emit(f"{tid}/evaluation.json", vis(evaluation), "evaluation", "primary")
 
         if not demo:
             true_obj = _listify(topo.to_dict())
@@ -186,6 +203,9 @@ def _build(root: Path, demo: bool) -> tuple[dict[str, Any], _Writer, dict[str, A
             w.emit(f"private/{tid}/true_topology.json", true_obj, "true_topology", "topology")
             w.emit(f"private/{tid}/labels.json", labels, "label", "label")
             w.emit(f"private/{tid}/corruption.json", corr.spec, "corruption", "corruption")
+            id_map_rel = f"private/{tid}/id_map.json"
+            w.emit(id_map_rel, id_map_file(topo, id_map), "id_map", "topology")
+            id_map_files[tid] = id_map_rel
 
         key = str(seed)
         attempts[key] = {r: hstats[r]["attempts"] for r in ROLES}
@@ -201,13 +221,34 @@ def _build(root: Path, demo: bool) -> tuple[dict[str, Any], _Writer, dict[str, A
             "addition_rate_achieved": corr.spec["addition_rate_achieved"],
         }
 
-    if not demo:  # 7. counterexamples, once
+    if not demo:  # 7. counterexamples, once (all on topology CX_TOPOLOGY_SEED)
+        cx_id_map = build_id_map(gen.generate(CX_TOPOLOGY_SEED))
+        cx_map: dict[str, Any] = {}
         for name, entry in build_all_counterexamples().items():
             cat = entry["category"]
+            cx = entry["cx_id"]
+            cx_map[cx] = {"name": name, "category": cat}
             for part, obj in entry["detector_visible"].items():
-                w.emit(f"counterexamples/{name}/{part}", obj, entry["schemas"][part], cat)
+                w.emit(
+                    f"counterexamples/{cx}/{part}",
+                    project_visible(obj, cx_id_map),
+                    entry["schemas"][part],
+                    cat,
+                )
             for part, obj in entry["private"].items():
                 w.emit(f"private/counterexamples/{name}/{part}", obj, None, cat)
+        cx_map_rel = "private/counterexamples/cx_map.json"
+        w.emit(
+            cx_map_rel,
+            {
+                "schema_version": "1",
+                "fixture_id": "m1-cx-map",
+                "topology_id": f"t{CX_TOPOLOGY_SEED}",
+                "map": dict(sorted(cx_map.items())),
+            },
+            None,
+            "counterexample",
+        )
 
     stats = {
         "fixture_id": "m1",
@@ -220,6 +261,13 @@ def _build(root: Path, demo: bool) -> tuple[dict[str, Any], _Writer, dict[str, A
         "stream_seeds": {str(s): stream_seeds(s) for s in seeds},
         "file_categories": dict(w.categories),
     }
+    if not demo:
+        stats["naming_projection"] = {
+            "scheme": ID_SCHEME,
+            "id_map_files": dict(sorted(id_map_files.items())),
+            "counterexample_map_file": cx_map_rel,
+            "counterexample_ids": sorted(CX_IDS.values()),
+        }
     return stats, w, {"seeds": seeds}
 
 
@@ -468,7 +516,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return EXIT_FAIL
     except (
         DuplicateStreamSeedError, OracleLabelError, SchemaValidationError, CorruptionError,
-        CounterexampleError, ManifestError, OSError, ValueError,
+        CounterexampleError, ManifestError, ProjectionError, OSError, ValueError,
     ) as exc:
         print(f"ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
         return EXIT_FAIL

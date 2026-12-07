@@ -1,0 +1,5 @@
+unit : exit 0 | 804 passed in 51.46s
+integration : exit 0 | 87 passed in 269.47s (0:04:29)
+evaluation : exit 0 | 33 passed in 5.06s
+properties : exit 0 | 7 passed in 8.38s
+all : exit 0 | 931 passed in 342.16s (0:05:42)
