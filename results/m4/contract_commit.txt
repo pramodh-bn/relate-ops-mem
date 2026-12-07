@@ -1,0 +1,6 @@
+﻿Contract revisions committed before any holdout evaluation.
+commit: 8bedcf599155ac0fa93a41c3456f1ca6127e7011
+commit_time: 2026-12-07T14:59:24-05:00
+t4101-procedure_1-v1.contract_r1.json sha256=ab63d724a849c78b53cf9cbf7c3c545e64faabae3d07d61d2e7b8e6f9ff36533
+t4101-procedure_1-v1.contract_r2.json sha256=76a2479de6bf3862fa61ad35cd23e6b275803bf522918bc91fc181f7952fc66e
+id_resolution.json sha256=26a95a9a091c5abba6ac0472cff1f52156e8a60891a0384e9818d7db46961a63
