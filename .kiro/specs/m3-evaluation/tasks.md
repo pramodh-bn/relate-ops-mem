@@ -177,7 +177,7 @@ Rules that apply to every task (AGENTS.md, ADR-006):
     - Add one line to `docs/JOURNAL.md`; list the evidence files in the report appendix; confirm the report's table values equal `metrics.json` by a small script whose output is saved to `results/m3/report_check.txt`
     - _Requirements: 17.3_
 
-- [~] 13. Final checkpoint - stop for the Owner's M3 result gate (about 0.1 h)
+- [-] 13. Final checkpoint - stop for the Owner's M3 result gate (about 0.1 h)
   - Confirm `git status --short` shows only intended files, frozen paths unchanged against `6e8a5b9`, and the full-suite result from task 9 still applies (no code change since)
   - Start no M4 work. Report the gate outcome and recommendation and stop for the Owner's decision.
   - Ensure all tests pass, ask the user if questions arise.

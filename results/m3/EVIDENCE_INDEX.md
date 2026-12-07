@@ -1,6 +1,6 @@
 # M3 evidence index
 
-Every artifact under `results/m3/` as of the single score run (commit `73bd5e7`). Files not present (not produced in this run): `predictions_commit.txt`, `score_run.txt`, `pytest_output.txt`, `pytest_exit_code.txt`, `pytest_elapsed.txt`, `memo_equality.txt`.
+Every artifact under `results/m3/` as of the single score run (commit `73bd5e7`). Files named in the task text but not produced in the run (reported as deviation D8 in `docs/M3_REPORT.md`): `score_run.txt`, `pytest_output.txt`, `pytest_exit_code.txt`, `pytest_elapsed.txt`, `memo_equality.txt`.
 
 | Path | Content |
 |---|---|
@@ -31,4 +31,5 @@ Every artifact under `results/m3/` as of the single score run (commit `73bd5e7`)
 | `results/m3/scores/score_run.json` | Score run record (predictions commit, elapsed, validity) |
 | `results/m3/scores/tables.md` | Rendered tables, copied into `docs/M3_REPORT.md` Appendix A |
 | `results/m3/report_check.txt` | Check that report table values equal `metrics.json`, `gate.json`, `cross_tabs.json` |
+| `results/m3/predictions_commit.txt` | Predictions commit sha, its commit timestamp and predictions_hash; written after the review from `git show`, not at commit time |
 | `results/m3/EVIDENCE_INDEX.md` | This file |

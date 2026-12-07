@@ -6,8 +6,8 @@ Branch `feature/m3-evaluation`. Evidence is under `results/m3/` (index: `results
 
 ## 1. Headline
 
-- **Official gate (`main`, pooled over 12 Topologies, both procedures, both Regimes): NARROW.** Reason recorded in `gate.json`: the safe drift warning rate for C_matched is 128/204 (0.6275), above 50% (A14: 2 x 128 = 256 > 204).
-- Incremental harm recall (C_matched, harmful contract-VALID cases): **809/931** (0.8690). This is above the 50% STOP threshold.
+- **Official gate (`main`, pooled over 12 Topologies, both procedures, both Regimes): NARROW.** Reason recorded in `gate.json`: "safe drift warning rate above 50%". The gate takes its safe drift warning rate (128/204, 0.6275; A14: 2 x 128 = 256 > 204) from C_full, not C_matched (`score.py` lines 403 to 419).
+- Incremental harm recall (C_full, which is the gate input; C_matched has the same value here; harmful contract-VALID cases): **809/931** (0.8690). This is above the 50% STOP threshold.
 - C_matched flags 809 harmful cases, H0 flags 604 (tie: false), so the second STOP condition does not trigger. The C_matched versus H0 cross-tab on 931 identical cases: **575 both, 234 only C_matched, 29 only H0, 93 neither.**
 - Preconditions for INCONCLUSIVE were all clear: `experiment_valid` true, C-prime 0 mismatches of 2400 checks, harmful denominator 931 and safe drift denominator 204 (both non-zero), H0 coverage comparable (A11) true.
 - Descriptive gates (not official): **`corrupt` = NARROW** (recall 763/931, H0 537/931, safe drift warning 118/204). **`sparse` = STOP** (recall 0/931; reasons "incremental harm recall below 50%" and "C_matched does not exceed H0 in harm flags", with 0 and 0 flags, a tie).
@@ -35,7 +35,7 @@ C_matched vs H0 on identical cases per procedure (`cross_tabs.json`, `main`):
 | procedure_1 | 342 | 235 | 25 | 14 | 68 | 260 | 249 |
 | procedure_2 | 589 | 340 | 209 | 15 | 25 | 549 | 355 |
 
-All Arms, all three Conditions, and the per procedure, per Regime, per procedure-and-Regime and per Topology (seed) tables, nulls and NA cells included, are in Appendix A, copied verbatim from `results/m3/scores/tables.md`. NA cells occur for the safe drift warning rate in the history Regime (0/0, no safe contract-VALID drift case exists there). Tables with the pooled Arm metrics, verdict-by-label counts and H0 coverage are given for each of `main`, `corrupt`, `sparse`.
+All Arms, all three Conditions, and the per procedure, per Regime, per procedure-and-Regime and per Topology (seed) tables, nulls and NA cells included, are in Appendix A, copied verbatim from `results/m3/scores/tables.md`. NA cells occur for the safe drift warning rate in the history Regime (0/0 by definition: drift cases are not in the history slice; the history Regime has 294 safe contract-VALID cases, reported as `safe_history_warning_rate`). Tables with the pooled Arm metrics, verdict-by-label counts and H0 coverage are given for each of `main`, `corrupt`, `sparse`.
 
 H0 matching coverage (observed and Oracle-relative, both directions, `main`): procedure_1<-procedure_2 180/180, mean observed 1.0000, oracle 48/48; procedure_2<-procedure_1 180/180, 1.0000, oracle 48/48. In `corrupt` the observed coverage is still 1.0000 (177/177 and 170/170) while the Oracle-relative coverage is 32/48 (0.6667) and 38/48 (0.7917). `sparse`: 180/180 each, oracle 48/48.
 
@@ -59,7 +59,7 @@ Also observed: review burden for C is 1332/1429 (0.9321), so connected history f
 
 ## 4. Integrity
 
-- **Predictions committed before labels were read:** commit `5e63449` ("M3 10.3: commit predictions before any label is read", 2026-12-07 12:54:18 -0500). The single score run happened in `73bd5e7` (12:55:26 -0500). `score_run.json` records `predictions_commit` 5e6344984ed70fd0507685db0beb16686253dcbf and `git_check` true.
+- **Predictions committed before labels were read:** commit `5e63449` ("M3 10.3: commit predictions before any label is read", 2026-12-07 12:54:18 -0500). The single score run executed against `5e63449` (`score_run.json` timestamp 2026-12-07T17:54:55Z, which is 12:54:55 -0500); its outputs were committed afterwards in `73bd5e7` (12:55:26 -0500). `score_run.json` records `predictions_commit` 5e6344984ed70fd0507685db0beb16686253dcbf and `git_check` true.
 - **Predictions hash:** `74a031731815cf46cc5dbbbf815c4859f2cae4ba82d84b08eddfb253122b71b3` (468 files: 432 prediction files + 36 coverage files; 43,200 rows). The score run read 468 prediction files and 2400 labeled states.
 - **Deterministic rerun:** a second full run into a temporary directory gave an equal predictions hash, 468/468 equal file entries and 0 on-disk sha256 mismatches (`predict_checks.txt`, `predict_exit_code.txt`). Exit code of the rerun: 0.
 - **Label isolation test:** `tests/evaluation/test_m3_isolation.py` patches the file-open functions to fail on `labels.json`, `id_map.json` and `true_topology.json` and records every `corruption.json` open; it passed within the suites below (pytest_checkpoint6, pytest_checkpoint9). Task 10.2 notes that no label file was opened before the predictions commit.
@@ -82,26 +82,38 @@ Commands and exit codes (from the result files): predict (original run) elapsed 
 | D4 | File-count correction in `predict_checks.txt` (2026-12-07 12:54:16 -0500): the 468 files are 432 prediction files + 36 coverage files, not "396 + 72". | Wrong split in the first note. | None on totals, hashes or row counts. |
 | D5 | Task 7.3: `memo_equality.txt` was not written, and the twice-run determinism check on t4101 was not done as specified (run B was memoized). Determinism was instead shown on the full run (D3 rerun). | Memoization stayed off because the projection (17.8 min) was under 30 min. | None on results. |
 | D6 | The predict CLI has no memoize flag; run B used the Python API. | Timing measurement only. | None. |
+| D8 | Artifacts named in the task text but never produced: `predictions_commit.txt` (written afterwards, see below), `score_run.txt`, `pytest_output.txt`, `pytest_exit_code.txt`, `pytest_elapsed.txt`, `memo_equality.txt` (see D5). Checkpoint outputs are in `pytest_checkpoint6.txt` and `pytest_checkpoint9.txt`; score output is in `score_output.txt` and `scores/score_run.json`. | Different file names were used. | None on results. `predictions_commit.txt` was added after the review, from `git show`, and was not captured at commit time. |
 | D7 | The `sparse` Condition tie (0 vs 0 flags) is reported with a note: "A tie does not establish that C_matched is superior to H0". | Gate rule gives STOP for ties. | Descriptive only. |
 
-Checks that found no deviation: no change to `docs/PREREG.md`, `docs/EXPERIMENT_PROTOCOL.md`, simulator, domain, fixtures or `fixtures/m1` (see `frozen_check.txt`; no detector rule or threshold changed; the only detector edit is the added method `check_in_scope`, committed in `ff81eca`, before the prediction run).
+Checks that found no deviation: no change to `docs/PREREG.md`, `docs/EXPERIMENT_PROTOCOL.md`, simulator, domain, fixtures or `fixtures/m1` (see `frozen_check.txt`; no detector rule or threshold changed; the only detector edit is the added method `check_in_scope`, committed in `ff81eca`, before the prediction run). `check_in_scope` is a minimal evaluation-scope helper. It does not select, filter or weight properties by unit, type or ownership.
+
+Commit order, verbatim `git log --oneline e404e73^..HEAD` (run when this report was revised, newest first):
+
+```
+1bf6b1c M3: report (official gate NARROW), evidence index, journal
+73bd5e7 M3 11.1: single official score run (exit 0, experiment valid): gate main = NARROW (safe drift warning 128/204 > 50%); C_matched 809 vs H0 604 harm flags; C-prime 0 mismatches
+5e63449 M3 10.3: commit predictions before any label is read (43,200 rows, predictions_hash 74a03173...b71b3, C-prime 0 mismatches, deterministic rerun identical)
+e404e73 M3 10.1: evaluation code and tests committed before prediction; checkpoint 9: 1183 passed
+```
+
+Prediction commit, timestamp and hash are also in `results/m3/predictions_commit.txt`.
 
 ## 6. Limitations
 
 - Synthetic data only. No significance and no generalization claim.
-- Residual metadata leak of PREREG section 14 (accepted limitation): detector-visible ids are readable, for example the contract inputs `<target>-availability`, `-maintenance`, `-permission` (A2).
+- Residual metadata leak of PREREG section 14 (accepted limitation): units W and C appear only on relevant properties, type `category` appears only on the component version property, and the Shared PSU owns only relevant properties. Detector-visible names are not part of this leak.
 - The holdout-label exposure during M2 (M2_REPORT section 10): one evaluation-side test read a holdout label. No holdout or counterexample fixture was used in M3.
 - Coverage was 1.0000 everywhere, so C_matched is redundant with C_full here and the matching mechanism was not stressed. The report cannot say how C_matched behaves under partial coverage.
 - H0 is confounded by the asymmetric compatibility laws; the per procedure split shows different gaps (observation (d)).
 - Native Windows only; no WSL2 or Linux run.
 - `corrupt` and `sparse` gates are descriptive. `sparse` is determined by n = 10 < n_min = 20.
-- The safe drift denominator is 204 and the history Regime has no safe case (0/0, NA), so safe warning evidence comes only from drift states.
+- The safe drift denominator is 204 and the gate input is the safe drift warning rate over those 204 safe contract-VALID drift cases. That rate is 0/0 (NA) in the history slice by definition. The history Regime has its own 294 safe contract-VALID cases, reported as the secondary `safe_history_warning_rate` (C_full 111/294, 0.3776).
 - High review burden: 1332/1429 for C_full on contract-VALID cases.
 - Wall-clock against the 5 h estimate (`results/m3/start_time.txt` 2026-12-07T16:31:45Z; `score_run.json` timestamp 2026-12-07T17:54:55Z): about 1 h 23 min from start to the score run. Time to write this report is not included. The two full prediction runs were 1115.2 s and 1132.58 s; the full suite 453 s.
 
 ## 7. Recommendation (advisory)
 
-Proceed to M4 under the NARROW outcome, meaning a narrowed claim. Recommended narrowed claim wording, for Owner approval: **connected history adds harm detection over contract-only and over unrelated-procedure history in this synthetic setting, at a high review burden.** Supporting numbers: 809/931 vs 0/931 for contract-only (Arm A) and vs 604/931 for H0 on identical cases, with review burden 1332/1429 and a safe drift warning rate of 128/204.
+Proceed to M4 under the NARROW outcome, meaning a narrowed claim. Recommended narrowed claim wording, for Owner approval: **connected history adds harm detection over contract-only and over other-procedure history (H0), noting the asymmetric version-compatibility confound, in this synthetic setting, at a high review burden.** Supporting numbers: 809/931 vs 0/931 for contract-only (Arm A) and vs 604/931 for H0 on identical cases, with review burden 1332/1429 and a safe drift warning rate of 128/204. The H0 gap differs by procedure: procedure_2 549/589 vs 355/589 (194 cases), procedure_1 260/342 vs 249/342 (11 cases), see observation (d).
 
 This is not a safety statement and not authorization. The M3 result gate decision belongs to the Owner. No M4 work has been started.
 

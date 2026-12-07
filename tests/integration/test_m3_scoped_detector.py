@@ -287,3 +287,29 @@ def test_property_1_scoped_check_applies_the_identical_rule(det, case):
     if sorted(scope) == CLOSURE:
         assert with_paths == full
         assert no_paths.to_dict()["summary"] == full.to_dict()["summary"]
+
+
+# ------------------------------------- ReadThroughRepository equality (Req 16.7, A16)
+
+
+@pytest.mark.parametrize(
+    "kinds",
+    [
+        {"pT": "in", "pM": "in", "pX": "in"},
+        {"pT": "in", "pM": "out", "pX": "masked"},
+        {"pT": "stale", "pM": "absent", "pX": "out"},
+    ],
+)
+@pytest.mark.parametrize("version", [V1, V2])
+def test_read_through_repository_gives_identical_results(repo, kinds, version):
+    from opsmem.evaluation.arms import ReadThroughRepository
+
+    plain = FamiliarityDetector(repo, DetectorConfig())
+    wrapped = FamiliarityDetector(ReadThroughRepository(repo), DetectorConfig())
+    req = _request(kinds, version)
+    for _ in range(2):  # second pass exercises the memoized path
+        assert wrapped.check(req) == plain.check(req)
+        for scope, paths in ((CLOSURE, True), (CLOSURE, False), ([OUTSIDE, "pT"], False)):
+            assert wrapped.check_in_scope(req, scope, closure_paths=paths) == plain.check_in_scope(
+                req, scope, closure_paths=paths
+            )
