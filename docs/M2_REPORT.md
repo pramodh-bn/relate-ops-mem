@@ -8,7 +8,7 @@ All numbers come from files under `results/m2/`, `results/m2_start_time.txt`, `g
 - Status: all mandatory M2 tasks (1 to 11.2) are complete. This report is task 11.3. M3 work has not been started.
 - Full suite: 946 passed, 0 failed, 0 skipped, exit 0 (`results/m2/test_counts.txt`). This is the post-review run (PR #8 review round 1 fixes, section 14). The pre-review run (931 passed) is kept in `results/m2/superseded_pre_review/`.
 - Frozen files unchanged: `git diff --stat 6e8a5b9 HEAD` over the frozen paths is empty and the working tree is clean for them (`results/m2/frozen_check.txt`, section 8).
-- Advisory recommendation: **GO** for M3, with the limitations in section 11. This is advisory only. **The M3 gate decision belongs to the owner.** The owner pre-authorized proceeding through the milestones but keeps the M3 gate, so work stops here until the owner decides.
+- Advisory recommendation: **GO** for M3, with the limitations in section 12. This is advisory only. **The M3 gate decision belongs to the owner.** The owner pre-authorized proceeding through the milestones but keeps the M3 gate, so work stops here until the owner decides.
 - OpsMem remains advisory procedure-specific familiarity. It is not safety certification and not authorization.
 
 ## 2. Environment and versions
@@ -74,7 +74,7 @@ From `results/m2/test_counts.txt` (post-review run). Per-suite counts are the PA
 
 Exit 0, 613.36 s (pytest), 616 s wall clock. 804 + 103 + 32 + 7 = 946. Change from 931: integration +16 (stats +4: pre-action, post-action conflict, two-unit accounting, null-plus-unit; load +10: type and value-kind rejection x7, null accepted, wrapped query error x2; detector e2e +2: the old version test was replaced by one same-procedure test, and UNFAMILIAR and stale cases were added), evaluation -1 (holdout test removed). The 7 property tests are the M1 files in `tests/properties/`. The optional M2 property tests were not written (section 12). Unit counts include the M1 unit tests.
 
-Load time (Requirement 2.7, limit 120 s): `t4101` view 1 plus `history_procedure_1` loaded in 0.12 to 0.15 s across four runs.
+Load time (Requirement 2.7, limit 120 s): `t4101` view 1 plus `history_procedure_1` loaded in 0.12 to 0.15 s across four pre-review runs, and 0.28 s in the post-review run.
 
 ## 6. Requirement coverage
 
