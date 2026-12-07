@@ -156,6 +156,10 @@ None of these changes a frozen document. All are exploratory and need owner revi
 | D8 | 2026-12-07 | `OpsMemRepository` routes every Relate call through `_run`, which raises `RepositoryError` naming the query on a Relate error; `record_execution` validates type label and value kind with the loader's rules (`loader.check_observation`) before any write (review finding 7) | `design.md` error handling requires wrapped, named errors; the record path skipped the loader's validation | A bad type or value kind raises `FixtureLoadError` and writes nothing. No change for valid input |
 | D9 | 2026-12-07 | Removed the holdout-status test and `results/m2/holdout_statuses_cx02.json` (review finding 3) | Holdout labels are reserved for M4 | Evaluation suite has one fewer test. See section 10 |
 | D10 | 2026-12-07 | `smoke_closure.py` moved from `results/m2/` to `spikes/m2/` (review finding 8) | It is an exploratory script, not evidence | None on results. The script still reads `fixtures/m1_demo`, unchanged |
+| D11 | 2026-12-07 | `check_not_private` now also resolves the path (`Path.resolve(strict=False)`, following symlinks, junctions and `..`) and refuses if any component of the given or the resolved path is `private`, case-insensitive (Codex finding 1) | A symlink or junction with an innocent name could point into `fixtures/m1/private/` and bypass the literal-component check | Alias and `..` paths into `private/` now raise `PrivatePathError` before any open. A path that cannot be resolved is also refused. No change for the controlled M1 and M3 paths |
+| D12 | 2026-12-07 | `load_topology_view`, `load_history` and `record_execution` write inside one Relate transaction (`autocommit = False`, then `commit()`; `rollback()` and `RepositoryError` on any error; autocommit restored in `finally`). Probe output: `results/m2/probe_transactions.txt` (Codex finding 2) | Execution and Observation creation were separate autocommit statements, so a failure in the second could leave Executions without observations, against the one-batched-write requirement | Failed writes leave the store unchanged. Validation and duplicate checks still run before the transaction. Commit adds no measured cost beyond the previous per-statement fsyncs (see section 5 for load time) |
+| D13 | 2026-12-07 | Comparison timestamps are stored as integer epoch milliseconds `observed_at_ms` and `started_at_ms` (was `observed_at_s`, `started_at_s`, truncated seconds). `HISTORY_STATS` and `CONFLICT_COUNT` still use strict `<` (Codex finding 3) | Truncation to seconds made an observation at 00:00:00.100 equal to an action at 00:00:00.900, so a truly earlier observation was dropped | Subsecond order is kept; microsecond digits below one millisecond are truncated. D6 text above uses the old field names. M1 fixture results unchanged (whole-second timestamps) |
+
 
 I inferred some of the reason text for D1 to D5 from the spec and the test files, not from a prior written record of the decision; the owner should correct any that differ from the intent.
 
@@ -165,8 +169,8 @@ I inferred some of the reason text for D1 to D5 from the spec and the test files
 - Residual metadata leak (PREREG section 14, accepted limitation): detector-visible file structure and sizes can still carry information about the hidden state. M2 enforces the separation with the isolation guard and private-path refusal, but does not remove that leak.
 - Staleness is covered by unit boundary tests (0, 59, 60, 61 s, future) and, after the review fixes, by an e2e case on `fixtures/m1/t4101` (age 61 s gives UNKNOWN/STALE, age 60 s stays FAMILIAR). UNFAMILIAR (numeric above and below the JSON-computed range, unseen category) is also covered end to end.
 - The optional property tests (tasks 3.3, 4.3, 7.3, 7.4, 7.5, 8.4: Properties 1 to 7) were skipped. The example tests cover the boundaries, but input variety from random graphs and histories was not added. Determinism (11.4) has only example coverage.
-- No scale claim: load time was measured on one topology and one history (0.12 to 0.15 s).
-- Pre-action filter is strict: only observations with `observed_at_s < started_at_s` count (D6). An observation exactly at the action instant is excluded. The M1 fixtures place every history observation 5 s before its action, so no M1 result changed. The filter compares stored timestamps only; it does not know about clock skew.
+- No scale claim: load time was measured on one topology and one history (0.12 to 0.15 s in four pre-review runs, 0.28 s in the post-review full-suite run, 1.22 s in the post-Codex run after writes moved into a transaction; see section 5).
+- Pre-action filter is strict: only observations with `observed_at_ms < started_at_ms` (integer epoch milliseconds, D13) count (D6). An observation exactly at the action instant is excluded. The M1 fixtures place every history observation 5 s before its action, so no M1 result changed. The filter compares stored timestamps only; it does not know about clock skew.
 - Requirement 7.2 (no all-nodes method) has no dedicated test.
 - Holdout labels were viewed once during M2 (section 10).
 - Wall-clock time versus the 5-hour estimate: `results/m2_start_time.txt` is 2026-12-06 23:16:28 (-05:00). The spec commit is 23:16:24, the last full-suite output is 00:20:33 and the frozen check is 00:07:44, so about 1 h 11 min had passed when this report was written (about 00:27 on 2026-12-07). That is far below the 5-hour estimate (tasks.md totals about 4.9 h). Focused effort was not measured separately, and the figure counts agent working time without owner review time. Test runtime is about 25 min of the elapsed time (318.7 s + 633.7 s + 342.2 s plus the suite runs).
@@ -175,9 +179,9 @@ I inferred some of the reason text for D1 to D5 from the spec and the test files
 
 Advisory: **GO**.
 
-Basis: 946 tests pass after the review fixes; the Relate closure matches the independent C-prime closure on all 24 topology-view pairs; every counterexample expectation was met on the real detector, including the demonstrated familiar-harm case; the repository persists across processes and rejects a second writer; frozen files are unchanged.
+Basis: 952 tests pass after the review and Codex fixes; the Relate closure matches the independent C-prime closure on all 24 topology-view pairs; every counterexample expectation was met on the real detector, including the demonstrated familiar-harm case; the repository persists across processes and rejects a second writer; frozen files are unchanged.
 
-Open items for the owner before or during M3: the holdout label exposure (section 10), the deviations D1 to D10 (section 11), the skipped property tests, and the Windows-only run.
+Open items for the owner before or during M3: the holdout label exposure (section 10), the deviations D1 to D13 (section 11), the skipped property tests, and the Windows-only run.
 
 **The M3 gate decision belongs to the owner.** The owner pre-authorized proceeding through the milestones but keeps the M3 gate, so no M3 work has been or will be started from this report.
 
@@ -197,3 +201,17 @@ Review file: `results/m2/agy_review_pr8_round1.md`. Each finding was checked aga
 | 8 | minor | Applied | `git mv results/m2/smoke_closure.py spikes/m2/smoke_closure.py`; report reference updated |
 
 Not touched: PREREG, EXPERIMENT_PROTOCOL, `src/opsmem/{simulator,fixtures,domain}` and `fixtures/m1` (git status on those paths is empty).
+
+
+## 15. Codex review and fixes
+
+Review file: `docs/M2_CODEX_REVIEW.md` (Codex, no blocking findings). Each finding was checked in code first. All four were confirmed and applied on 2026-12-07; none was rejected. Nothing was committed or pushed. Detector rules, PREREG, EXPERIMENT_PROTOCOL and `src/opsmem/{simulator,fixtures,domain}` were not touched.
+
+| # | Severity | Result | What changed |
+|---|---|---|---|
+| 1 | major | Applied | See D11. `check_not_private` resolves the path and checks every component of the given and resolved path. Tests: directory alias to `private/` (symlink, junction fallback, skip with reason if neither works) and a `..` path resolving into `private/` |
+| 2 | major | Applied | See D12. Probe confirmed rollback leaves no Execution (`results/m2/probe_transactions.txt`, script `spikes/m2/probe_transactions.py`). Tests inject a failure after Execution creation (history load) and after `link_has_property` (topology load); the store is unchanged in both |
+| 3 | minor | Applied | See D13. `observed_at_ms` and `started_at_ms`; strict `<` kept. Tests: observed .100 vs action .900 counts, equal and later do not, and the conflict filter uses the same precision. M1 fixture-agreement, e2e and counterexample tests pass unchanged |
+| 4 | minor | Applied | Limitation on load time now lists 0.12 to 0.15 s, 0.28 s and 1.22 s |
+
+Full suite: `python -m pytest tests -q`, exit 0, 952 passed in 583.71 s (587 s wall), 0 skipped (the alias test created a real alias). Previous outputs are in `results/m2/superseded_pre_codex/`. The load-time line in the new run is 1.22 s versus 0.28 s before; the load now commits in one transaction per file, which may account for it; I did not measure the cause. It is far below the 120 s limit.

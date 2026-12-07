@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import math
 import os
+from pathlib import Path
 from typing import Any
 
 from opsmem.repository.errors import FixtureLoadError, PrivatePathError
@@ -26,10 +27,21 @@ KNOWN_TYPES = ("bool", "float", "category")
 
 
 def check_not_private(path: str | os.PathLike) -> None:
-    """Raise PrivatePathError if any path component equals ``private``."""
-    parts = os.path.normpath(os.fspath(path)).replace("\\", "/").split("/")
-    if any(part.casefold() == "private" for part in parts):
-        raise PrivatePathError(f"refusing private path: {os.fspath(path)}")
+    """Raise PrivatePathError if any component is ``private`` (case-insensitive).
+
+    Checks the path as given and the fully resolved target (symlinks, junctions
+    and ``..`` followed), so an alias whose own name omits ``private`` is refused.
+    """
+    given = os.fspath(path)
+    candidates = [given]
+    try:
+        candidates.append(str(Path(given).resolve(strict=False)))
+    except (OSError, RuntimeError, ValueError) as exc:
+        raise PrivatePathError(f"cannot resolve path {given!r}: {exc}") from exc
+    for cand in candidates:
+        parts = os.path.normpath(cand).replace("\\", "/").split("/")
+        if any(part.casefold() == "private" for part in parts):
+            raise PrivatePathError(f"refusing private path: {given}")
 
 
 def _read_json(path: str | os.PathLike) -> Any:
