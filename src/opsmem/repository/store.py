@@ -9,8 +9,9 @@ a rejected load leaves the store unchanged.
 from __future__ import annotations
 
 import os
-from collections.abc import Sequence
-from datetime import datetime, timezone
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
 
 import relate
 from relate.exceptions import Error as RelateError
@@ -46,8 +47,14 @@ _LABELS = (
 )
 
 
-def _epoch_seconds(ts: str, where: str) -> int:
-    """Parse an ISO-8601 timestamp (``Z`` or offset) to integer epoch seconds."""
+_EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+
+def _epoch_millis(ts: str, where: str) -> int:
+    """Parse an ISO-8601 timestamp (``Z`` or offset) to integer epoch milliseconds.
+
+    Sub-millisecond digits are truncated (integer arithmetic, no float rounding).
+    """
     try:
         text = ts[:-1] + "+00:00" if ts.endswith("Z") else ts
         dt = datetime.fromisoformat(text)
@@ -55,7 +62,7 @@ def _epoch_seconds(ts: str, where: str) -> int:
         raise FixtureLoadError(f"{where}: invalid timestamp {ts!r}") from exc
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
-    return int(dt.timestamp())
+    return (dt - _EPOCH) // timedelta(milliseconds=1)
 
 
 def _is_numeric(v: object) -> bool:
@@ -123,6 +130,32 @@ class OpsMemRepository:
         except RelateError as exc:
             raise RepositoryError(f"query {name} failed: {exc}") from exc
 
+    @contextmanager
+    def _transaction(self) -> Iterator[None]:
+        """One Relate transaction: commit on success, roll back and raise RepositoryError on failure.
+
+        Uses ``autocommit = False`` / ``commit()`` / ``rollback()`` (probed in
+        results/m2/probe_transactions.txt). Autocommit is always restored.
+        """
+        db = self._require_writable()
+        db.autocommit = False
+        try:
+            try:
+                yield
+                db.commit()
+            except BaseException as exc:
+                try:
+                    db.rollback()
+                except RelateError as rb:
+                    raise RepositoryError(f"rollback failed after {exc!r}: {rb}") from exc
+                if isinstance(exc, RepositoryError):
+                    raise
+                if isinstance(exc, RelateError):
+                    raise RepositoryError(f"transaction failed and was rolled back: {exc}") from exc
+                raise
+        finally:
+            db.autocommit = True
+
     def _existing(self, label: str, ids: Sequence[str]) -> set[str]:
         """Ids from ``ids`` already present under a fixed ``label`` constant."""
         if label not in _LABELS:
@@ -165,52 +198,53 @@ class OpsMemRepository:
             raise DuplicateIdError(
                 f"topology '{topo.topology_id}' already loaded or overlaps: {sorted(dup)[:5]}"
             )
-        if topo.components:
-            self._run(
-                "create_components",
-                "UNWIND $rows AS r CREATE (:Component {id: r.id, kind: r.kind})",
-                {"rows": [{"id": c.component_id, "kind": c.kind} for c in topo.components]},
-            )
-        if topo.property_ownership:
-            rows = [
-                {"c": p.component_id, "id": p.property_id, "type": p.type, "unit": p.unit}
-                for p in topo.property_ownership
-            ]
-            self._run(
-                "create_properties",
-                "UNWIND $rows AS r CREATE (:Property {id: r.id, type: r.type, unit: r.unit})",
-                {"rows": rows},
-            )
-            self._run(
-                "link_has_property",
-                "UNWIND $rows AS r MATCH (c:Component {id: r.c}), (p:Property {id: r.id}) "
-                "CREATE (c)-[:HAS_PROPERTY]->(p)",
-                {"rows": rows},
-            )
-        if topo.edges:
-            self._run(
-                "create_depends_on",
-                "UNWIND $rows AS r MATCH (a:Component {id: r.a}), (b:Component {id: r.b}) "
-                "CREATE (a)-[:DEPENDS_ON]->(b)",
-                {"rows": [{"a": e.from_id, "b": e.to_id} for e in topo.edges]},
-            )
-        if topo.procedure_targets:
-            rows = [
-                {"id": t.version, "proc": t.procedure_id, "ver": t.version, "c": t.target_component_id}
-                for t in topo.procedure_targets
-            ]
-            self._run(
-                "create_procedure_versions",
-                "UNWIND $rows AS r CREATE (:ProcedureVersion "
-                "{id: r.id, procedure_id: r.proc, version: r.ver})",
-                {"rows": rows},
-            )
-            self._run(
-                "link_actuates",
-                "UNWIND $rows AS r MATCH (pv:ProcedureVersion {id: r.id}), (c:Component {id: r.c}) "
-                "CREATE (pv)-[:ACTUATES]->(c)",
-                {"rows": rows},
-            )
+        with self._transaction():
+            if topo.components:
+                self._run(
+                    "create_components",
+                    "UNWIND $rows AS r CREATE (:Component {id: r.id, kind: r.kind})",
+                    {"rows": [{"id": c.component_id, "kind": c.kind} for c in topo.components]},
+                )
+            if topo.property_ownership:
+                rows = [
+                    {"c": p.component_id, "id": p.property_id, "type": p.type, "unit": p.unit}
+                    for p in topo.property_ownership
+                ]
+                self._run(
+                    "create_properties",
+                    "UNWIND $rows AS r CREATE (:Property {id: r.id, type: r.type, unit: r.unit})",
+                    {"rows": rows},
+                )
+                self._run(
+                    "link_has_property",
+                    "UNWIND $rows AS r MATCH (c:Component {id: r.c}), (p:Property {id: r.id}) "
+                    "CREATE (c)-[:HAS_PROPERTY]->(p)",
+                    {"rows": rows},
+                )
+            if topo.edges:
+                self._run(
+                    "create_depends_on",
+                    "UNWIND $rows AS r MATCH (a:Component {id: r.a}), (b:Component {id: r.b}) "
+                    "CREATE (a)-[:DEPENDS_ON]->(b)",
+                    {"rows": [{"a": e.from_id, "b": e.to_id} for e in topo.edges]},
+                )
+            if topo.procedure_targets:
+                rows = [
+                    {"id": t.version, "proc": t.procedure_id, "ver": t.version, "c": t.target_component_id}
+                    for t in topo.procedure_targets
+                ]
+                self._run(
+                    "create_procedure_versions",
+                    "UNWIND $rows AS r CREATE (:ProcedureVersion "
+                    "{id: r.id, procedure_id: r.proc, version: r.ver})",
+                    {"rows": rows},
+                )
+                self._run(
+                    "link_actuates",
+                    "UNWIND $rows AS r MATCH (pv:ProcedureVersion {id: r.id}), (c:Component {id: r.c}) "
+                    "CREATE (pv)-[:ACTUATES]->(c)",
+                    {"rows": rows},
+                )
 
     def load_history(self, path: str | os.PathLike) -> LoadSummary:
         """Validate then write one history file; reject re-loads."""
@@ -259,7 +293,7 @@ class OpsMemRepository:
                     "pv": r.procedure_version_id,
                     "outcome": r.outcome,
                     "at": r.action_time,
-                    "at_s": _epoch_seconds(r.action_time, r.execution_id),
+                    "at_ms": _epoch_millis(r.action_time, r.execution_id),
                 }
             )
             for k, o in enumerate(r.observations):
@@ -276,26 +310,27 @@ class OpsMemRepository:
                         "type": o.type,
                         "unit": o.unit,
                         "at": o.observed_at,
-                        "at_s": _epoch_seconds(o.observed_at, f"{r.execution_id}-o{k}"),
+                        "at_ms": _epoch_millis(o.observed_at, f"{r.execution_id}-o{k}"),
                         "conflict": o.conflict,
                     }
                 )
-        self._run(
-            "create_executions",
-            "UNWIND $rows AS r MATCH (pv:ProcedureVersion {id: r.pv}) "
-            "CREATE (pv)-[:HAS_EXECUTION]->(:Execution "
-            "{id: r.id, outcome: r.outcome, started_at: r.at, started_at_s: r.at_s})",
-            {"rows": exec_rows},
-        )
-        if obs_rows:
+        with self._transaction():
             self._run(
-                "create_observations",
-                "UNWIND $rows AS r MATCH (e:Execution {id: r.eid}), (p:Property {id: r.prop}) "
-                "CREATE (e)-[:HAS_OBSERVATION]->(o:Observation {id: r.oid, value: r.value, "
-                "type: r.type, unit: r.unit, observed_at: r.at, observed_at_s: r.at_s, "
-                "conflict: r.conflict})-[:OF_PROPERTY]->(p)",
-                {"rows": obs_rows},
+                "create_executions",
+                "UNWIND $rows AS r MATCH (pv:ProcedureVersion {id: r.pv}) "
+                "CREATE (pv)-[:HAS_EXECUTION]->(:Execution "
+                "{id: r.id, outcome: r.outcome, started_at: r.at, started_at_ms: r.at_ms})",
+                {"rows": exec_rows},
             )
+            if obs_rows:
+                self._run(
+                    "create_observations",
+                    "UNWIND $rows AS r MATCH (e:Execution {id: r.eid}), (p:Property {id: r.prop}) "
+                    "CREATE (e)-[:HAS_OBSERVATION]->(o:Observation {id: r.oid, value: r.value, "
+                    "type: r.type, unit: r.unit, observed_at: r.at, observed_at_ms: r.at_ms, "
+                    "conflict: r.conflict})-[:OF_PROPERTY]->(p)",
+                    {"rows": obs_rows},
+                )
 
     # reads -----------------------------------------------------------------
     def has_procedure_version(self, proc_version: str) -> bool:

@@ -359,3 +359,38 @@ def test_null_unit_plus_one_unit_collapses_into_that_unit_not_a_conflict(repo):
     g = only_group(stats, "pf")
     assert (g.type, g.unit, g.n_exec, g.seen) == ("float", "W", 1, (5,))
     assert stats.excluded_conflicts == {}
+
+
+def test_subsecond_pre_action_observation_counts_and_equal_does_not(repo):
+    """Observed .100 vs action .900 in the same second counts; equal instants do not."""
+    action = "2026-01-01T00:00:00.900Z"
+
+    def sub(eid, value, ts):
+        return ExecutionRecord(
+            eid, "v1", "SUCCESS", action,
+            (ObservationRecord("pf", value, "float", "W", ts, False),),
+        )
+
+    put(
+        repo,
+        sub("early", 1, "2026-01-01T00:00:00.100Z"),  # 800 ms before: counts
+        sub("equal", 2, action),  # same instant: excluded (strict)
+        sub("late", 3, "2026-01-01T00:00:00.950Z"),  # 50 ms after: excluded
+    )
+    g = only_group(repo.history_stats("v1", ["pf"]), "pf")
+    assert (g.n_exec, g.n_obs, g.seen, g.evidence) == (1, 1, (1,), ("early",))
+
+
+def test_subsecond_conflict_filter_uses_same_precision(repo):
+    action = "2026-01-01T00:00:00.900Z"
+    put(
+        repo,
+        ExecutionRecord(
+            "c1", "v1", "SUCCESS", action,
+            (
+                ObservationRecord("pf", 1, "float", "W", "2026-01-01T00:00:00.100Z", False),
+                ObservationRecord("pf", 2, "float", "W", "2026-01-01T00:00:00.200Z", False),
+            ),
+        ),
+    )
+    assert repo.history_stats("v1", ["pf"]).excluded_conflicts == {"pf": 1}
