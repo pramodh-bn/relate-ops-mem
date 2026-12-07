@@ -1,0 +1,85 @@
+M5 task 2.1: Property 9 rewritten, run against UNFIXED src/opsmem/gateway/assess.py (task 2.2 not applied)
+
+== Part 1: pytest ==
+Command: PYTHONPATH=src .venv312\Scripts\python.exe -m pytest tests\unit\test_m4_prop_execution.py -q -p no:cacheprovider --tb=short
+Exit code: 1
+Elapsed seconds: 6.6
+
+F....                                                                    [100%]
+================================== FAILURES ===================================
+_______________ test_eligible_recheck_outcome_matches_mutation ________________
+tests\unit\test_m4_prop_execution.py:285: in test_eligible_recheck_outcome_matches_mutation
+    @given(repo=worlds(), mutation=st.sampled_from(MUTATIONS), extra=entry)
+                   ^^^
+tests\unit\test_m4_prop_execution.py:298: in test_eligible_recheck_outcome_matches_mutation
+    assert attempt.status is ExecStatus.FAILED_CLOSED
+E   AssertionError: assert <ExecStatus.SIMULATED_RAN: 'SIMULATED_RAN'> is <ExecStatus.FAILED_CLOSED: 'FAILED_CLOSED'>
+E    +  where <ExecStatus.SIMULATED_RAN: 'SIMULATED_RAN'> = ExecutionAttempt(status=<ExecStatus.SIMULATED_RAN: 'SIMULATED_RAN'>, reasons=('simulated run in TEST mode; nothing executed',), changed_fields=(), mode='TEST').status
+E    +  and   <ExecStatus.FAILED_CLOSED: 'FAILED_CLOSED'> = ExecStatus.FAILED_CLOSED
+E   Falsifying example: test_eligible_recheck_outcome_matches_mutation(
+E       repo=<test_m4_prop_execution.FakeRepo object at 0x00000207C09DCB00>,
+E       mutation='predicate_text',
+E       extra=ClosureEntry(property_id='0', path_nodes=('0',), path_rels=(), type='float', unit=None),
+E   )
+=========================== short test summary info ===========================
+FAILED tests/unit/test_m4_prop_execution.py::test_eligible_recheck_outcome_matches_mutation
+1 failed, 4 passed in 5.53s
+
+== Part 2: one Hypothesis run per mutation (100 examples each, same assertions as the test) ==
+Command: PYTHONPATH=src .venv312\Scripts\python.exe <temp>\per_mut.py (calls test_eligible_recheck_outcome_matches_mutation.hypothesis.inner_test with each mutation fixed)
+
+none: PASS (100 examples)
+new_revision: PASS (100 examples)
+closure: PASS (100 examples)
+hash: FAIL
+    Falsifying example: run(
+        repo=<test_m4_prop_execution.FakeRepo object at 0x000002011189FDA0>,
+        extra=ClosureEntry(property_id='0', path_nodes=('0',), path_rels=(), type='float', unit=None),
+    )
+unknown_pv: PASS (100 examples)
+raise_has_pv: PASS (100 examples)
+raise_closure: PASS (100 examples)
+raise_contract_versions: PASS (100 examples)
+predicate_text: FAIL
+    Falsifying example: run(
+        repo=<test_m4_prop_execution.FakeRepo object at 0x000002011194D280>,
+        extra=ClosureEntry(property_id='0', path_nodes=('0',), path_rels=(), type='float', unit=None),
+    )
+predicate_text_rehash: FAIL
+    Falsifying example: run(
+        repo=<test_m4_prop_execution.FakeRepo object at 0x0000020111C2A090>,
+        extra=ClosureEntry(property_id='0', path_nodes=('0',), path_rels=(), type='float', unit=None),
+    )
+reads: FAIL
+    Falsifying example: run(
+        repo=<test_m4_prop_execution.FakeRepo object at 0x0000020111C292E0>,
+        extra=ClosureEntry(property_id='0', path_nodes=('0',), path_rels=(), type='float', unit=None),
+    )
+not_json: FAIL
+    Falsifying example: run(
+        repo=<test_m4_prop_execution.FakeRepo object at 0x00000201117F9970>,
+        extra=ClosureEntry(property_id='0', path_nodes=('0',), path_rels=(), type='float', unit=None),
+    )
+provenance_keys: FAIL
+    Falsifying example: run(
+        repo=<test_m4_prop_execution.FakeRepo object at 0x000002011154D610>,
+        extra=ClosureEntry(property_id='0', path_nodes=('0',), path_rels=(), type='float', unit=None),
+    )
+
+== Part 3: deterministic single-world outcome per mutation ==
+Command: PYTHONPATH=src .venv312\Scripts\python.exe <temp>\det.py
+
+Deterministic counterexample per mutation (fixed world: 1 revision, 1 Bool predicate):
+  none                       actual=SIMULATED_RAN changed=[] expected=SIMULATED_RAN -> ok
+  new_revision               actual=FAILED_CLOSED changed=['contract_hash', 'contract_version_id'] expected=['contract_hash', 'contract_version_id'] -> ok
+  closure                    actual=FAILED_CLOSED changed=['closure_fingerprint'] expected=['closure_fingerprint'] -> ok
+  hash                       actual=FAILED_CLOSED changed=['contract_hash'] expected=['contract_hash', 'contract_integrity'] -> MISMATCH
+  unknown_pv                 actual=FAILED_CLOSED changed=['closure_fingerprint', 'contract_hash', 'contract_version_id', 'procedure_version_id'] expected=['closure_fingerprint', 'contract_hash', 'contract_version_id', 'procedure_version_id'] -> ok
+  raise_has_pv               actual=FAILED_CLOSED changed=['recheck_error'] expected=['recheck_error'] -> ok
+  raise_closure              actual=FAILED_CLOSED changed=['recheck_error'] expected=['recheck_error'] -> ok
+  raise_contract_versions    actual=FAILED_CLOSED changed=['recheck_error'] expected=['recheck_error'] -> ok
+  predicate_text             actual=SIMULATED_RAN changed=[] expected=['contract_integrity'] -> MISMATCH
+  predicate_text_rehash      actual=SIMULATED_RAN changed=[] expected=['contract_integrity'] -> MISMATCH
+  reads                      actual=SIMULATED_RAN changed=[] expected=['contract_integrity'] -> MISMATCH
+  not_json                   actual=SIMULATED_RAN changed=[] expected=['contract_integrity'] -> MISMATCH
+  provenance_keys            actual=SIMULATED_RAN changed=[] expected=['recheck_error'] -> MISMATCH

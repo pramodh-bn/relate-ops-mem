@@ -76,7 +76,11 @@ def combine(states: Iterable[PredicateState]) -> ContractVerdict:
 
     An empty input raises ValueError: no evidence must never read as VALID.
     """
-    seen = set(states)
+    items = list(states)
+    for s in items:
+        if not isinstance(s, PredicateState):
+            raise ValueError(f"combine accepts only PredicateState members, got {s!r}")
+    seen = set(items)
     if not seen:
         raise ValueError("combine requires at least one predicate state")
     if PredicateState.FALSE in seen:
@@ -135,6 +139,13 @@ def _eval_bool(
     return res(state, PredicateReason.OK)
 
 
+def _is_finite(x: Number) -> bool:
+    try:
+        return math.isfinite(x)
+    except OverflowError:  # an int too large for float is not a usable number
+        return False
+
+
 def _eval_linear(
     pred: LinearPredicate,
     observations: Sequence[CurrentObservation],
@@ -153,7 +164,7 @@ def _eval_linear(
                 obs.type != "float"
                 or isinstance(value, bool)
                 or not isinstance(value, (int, float))
-                or not math.isfinite(value)
+                or not _is_finite(value)
             ):
                 reason = PredicateReason.TYPE_MISMATCH
             elif obs.unit != pred.unit:
@@ -172,6 +183,8 @@ def _eval_linear(
 
     if first_reason is not None:
         return res(PredicateState.UNKNOWN, first_reason, None)
+    if not _is_finite(total):
+        return res(PredicateState.UNKNOWN, PredicateReason.TYPE_MISMATCH, None)
     state = PredicateState.TRUE if total >= pred.threshold else PredicateState.FALSE
     return res(state, PredicateReason.OK, total)
 

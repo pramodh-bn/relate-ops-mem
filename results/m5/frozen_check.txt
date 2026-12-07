@@ -1,0 +1,8 @@
+command: git diff --name-status c1ef44414233ae6d50bfbe84477e94f5f28315a7 -- docs/PREREG.md docs/EXPERIMENT_PROTOCOL.md src/opsmem/simulator src/opsmem/domain src/opsmem/fixtures fixtures/m1 src/opsmem/evaluation/contract.py src/opsmem/detector/rules.py src/opsmem/detector/config.py results/m3 results/m4 fixtures/m4/contracts
+command: git ls-files --others --exclude-standard -- <same paths>
+exit: 0
+output (tracked diff):
+
+output (untracked):
+
+(end; empty = no change)

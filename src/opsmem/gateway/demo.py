@@ -25,7 +25,7 @@ from opsmem.gateway.assess import Gateway
 from opsmem.gateway.disposition import Disposition
 from opsmem.repository.store import OpsMemRepository
 
-__all__ = ["DemoError", "run_scenario", "run_all", "load_catalog"]
+__all__ = ["DemoError", "run_scenario", "run_all", "load_catalog", "request_from_state"]
 
 CATALOG_NAME = "scenarios.json"
 
@@ -62,7 +62,7 @@ def _ts(value: str | None) -> datetime | None:
     return None if value is None else datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
-def _request(state: dict[str, Any]) -> DetectionRequest:
+def request_from_state(state: dict[str, Any]) -> DetectionRequest:
     return DetectionRequest(
         procedure_version_id=state["procedure_version_id"],
         decision_time=_ts(state["decision_time"]),
@@ -80,6 +80,9 @@ def _request(state: dict[str, Any]) -> DetectionRequest:
     )
 
 
+_request = request_from_state
+
+
 def load_catalog(catalog_dir: str | Path) -> dict[str, Any]:
     catalog_dir = Path(catalog_dir)
     catalog = _load_json(catalog_dir / CATALOG_NAME)
@@ -90,7 +93,7 @@ def load_catalog(catalog_dir: str | Path) -> dict[str, Any]:
 
 def _run_one(root: Path, scenario: dict[str, Any], run: dict[str, Any]) -> dict[str, Any]:
     state = _load_json(_resolve(root, scenario["state_file"]))["states"][0]
-    request = _request(state)
+    request = request_from_state(state)
     view = _resolve(root, run["topology_view"])
     histories = [_resolve(root, h) for h in scenario["history_files"]]
     fixtures = [_resolve(root, c) for c in scenario["contract_fixtures"]]

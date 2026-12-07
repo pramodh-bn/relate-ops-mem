@@ -227,7 +227,7 @@ if closure_fingerprint(closure) != snap.closure_fingerprint:
     changed.append("closure_fingerprint")
 ```
 
-Any non-empty `changed` gives FAILED_CLOSED; an exception raised by a repository call keeps the existing outer handler (`recheck_error`). Outcome by mutation: predicate text changed with the stored hash kept gives `contract_integrity`; text changed and the stored hash set to the snapshot hash gives `contract_integrity` (this is the fail-open path of M4: the stored-hash comparison alone passed); stored hash replaced gives `contract_hash` and `contract_integrity`; READS changed or stored text not JSON gives `contract_integrity`; provenance text with the wrong keys gives `recheck_error`. The repository is only read, and `from_record` is a pure function over the record (no I/O). No new function is added to `contracts/io.py` and the repository still imports nothing from `opsmem.contracts`.
+Any non-empty `changed` gives FAILED_CLOSED; an exception raised by a repository call keeps the existing outer handler (`recheck_error`). Outcome by mutation: predicate text changed with the stored hash kept gives `contract_integrity`; text changed and the stored hash set to the snapshot hash gives `contract_integrity` (this is the fail-open path of M4: the stored-hash comparison alone passed); stored hash replaced gives `contract_hash` and `contract_integrity`; READS changed or stored text not JSON gives `contract_integrity`; provenance text with the wrong keys gives `contract_integrity` (`from_record` wraps the format error as `ContractIntegrityError`; see D-M5-2). The repository is only read, and `from_record` is a pure function over the record (no I/O). No new function is added to `contracts/io.py` and the repository still imports nothing from `opsmem.contracts`.
 ### Fix: non-finite values (Requirement 10)
 
 - `render.py`: a private `_safe_request_hash(request) -> str` returns `request_hash(request)` or the string `unavailable` when `canonical_json` raises `ValueError`. `render_text` and `to_dict` use it. `snapshot.request_hash` is unchanged (it keeps raising; `Gateway.assess` already catches it and returns REVIEW with `error`).
@@ -278,7 +278,7 @@ Any non-empty `changed` gives FAILED_CLOSED; an exception raised by a repository
 | predicate_text_rehash (same text change, stored hash set to the snapshot hash: the M4 fail-open path) | FAILED_CLOSED | `contract_integrity` |
 | reads (one READS id changed) | FAILED_CLOSED | `contract_integrity` |
 | not_json (`spec_json` not JSON) | FAILED_CLOSED | `contract_integrity` |
-| provenance_keys (`provenance_json` is `{}`) | FAILED_CLOSED | `recheck_error` |
+| provenance_keys (`provenance_json` is `{}`) | FAILED_CLOSED | `contract_integrity` |
 | unknown_pv | FAILED_CLOSED | the four fields of M4 |
 | raise_has_pv, raise_closure, raise_contract_versions | FAILED_CLOSED | `recheck_error` |
 
@@ -403,7 +403,12 @@ Property-based tests use Hypothesis (already pinned in `requirements-dev.txt`), 
 | `tests/unit/test_m4_prop_execution.py` (rewritten in place) | 9 |
 | `tests/unit/test_m5_prop_nonfinite.py` | 10, 11, 12 |
 
-Property 9 uses `FakeRepo` over real records. A negative check runs the rewritten test file against the unfixed production code: export the sources of commit `cfbdb49` with `git archive cfbdb49 src` into a temporary directory outside the repository, put that `src` first on `PYTHONPATH` and run the new test file. The mutations `predicate_text`, `predicate_text_rehash`, `reads` and `not_json` must fail there (the old code returns SIMULATED_RAN) and pass on the fixed code. Output goes to `results/m5/negative_check.txt`.
+Property 9 uses `FakeRepo` over real records. A negative check runs the rewritten test file against the unfixed production code: export the sources of commit `cfbdb49` with `git archive cfbdb49 src` into a temporary directory outside the repository, put that `src` first on `PYTHONPATH`, clear the pytest `pythonpath` ini option with `-o pythonpath=` (see D-M5-3) and run the new test file, recording which `opsmem` path each session loaded. The mutations `predicate_text`, `predicate_text_rehash`, `reads` and `not_json` must fail there (the old code returns SIMULATED_RAN) and pass on the fixed code. Output goes to `results/m5/negative_check.txt`.
+
+Deviations and design notes:
+
+- D-M5-2 (2026-12-07): provenance_keys expectation corrected from recheck_error to contract_integrity; from_record wraps malformed stored provenance as ContractIntegrityError. Impact: none on fail-closed behavior.
+- D-M5-3 (2026-12-07): the negative check must clear the pytest pythonpath ini option (`-o pythonpath=`) because pyproject.toml puts the repository src ahead of PYTHONPATH; without it the old-code run silently tests the new code.
 
 ### Example and static tests
 

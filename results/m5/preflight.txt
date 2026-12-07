@@ -1,0 +1,43 @@
+M5 preflight (task 1)
+start commit (git rev-parse HEAD): c1ef44414233ae6d50bfbe84477e94f5f28315a7
+branch: feature/m5-cli   (created from dev at cfbdb49, which is an ancestor of HEAD)
+origin/feature/m5-cli: c1ef44414233ae6d50bfbe84477e94f5f28315a7
+git status --short (before results/m5 and spikes/m5 were created, as observed):
+ M .kiro/specs/m5-cli-demo/tasks.md
+?? .kiro/specs/m5-cli-demo/tasks.meta.json
+git status --short (at time of writing):
+ M .kiro/specs/m5-cli-demo/tasks.md
+?? .kiro/specs/m5-cli-demo/tasks.meta.json
+?? results/m5/
+?? spikes/m5/
+Frozen_Paths comparison base: c1ef44414233ae6d50bfbe84477e94f5f28315a7 (see frozen_check.txt)
+
+== Six bundle source files (read with open and read bytes) ==
+fixtures/m1/t4101/topology_view_2.json exists=yes readable=yes size=3292 expected=3292 size_ok=True sha256=4f452dac65f85472d8f690df1d64f83d1989fb22bf81aad7d7badb6740239e6c
+fixtures/m1/t4101/history_procedure_1.json exists=yes readable=yes size=149332 expected=149332 size_ok=True sha256=354bae174a0ac0273bf1a2a5b76f08bf36cae8f32c3e0e108789eb9ba6ecc848
+fixtures/m1/t4101/history_procedure_1_sparse.json exists=yes readable=yes size=36543 expected=36543 size_ok=True sha256=5530943cf018751fc3d0238a5a5f2b7d93a756a27b6cbcb08cf73fdf4481f0f2
+fixtures/m1/counterexamples/cx03/evaluation.json exists=yes readable=yes size=3727 expected=3727 size_ok=True sha256=98943acb39f3b04254a80a21d3983f46c25902730d135c3f13fe4f6a7c85f5be
+fixtures/m1/counterexamples/cx03/history.json exists=yes readable=yes size=87530 expected=87530 size_ok=True sha256=10bf65337527f274a1c644f054d1fb2af9dc060ed67b3dff59310467c421e41f
+fixtures/m1/counterexamples/cx07/topology.json exists=yes readable=yes size=3244 expected=3244 size_ok=True sha256=e2a93f4f6acbd279952a1e9b973374e910a38830fecdec59b50b489ad3f9a2e2
+All six exist, are readable, and match the expected sizes.
+
+== Cross-check with committed copies in fixtures/m1_demo/t4101 (worktree, HEAD, fixtures/m1) ==
+topology_view_2.json            worktree = HEAD = fixtures/m1: 4f452dac65f85472d8f690df1d64f83d1989fb22bf81aad7d7badb6740239e6c
+history_procedure_1.json        worktree = HEAD = fixtures/m1: 354bae174a0ac0273bf1a2a5b76f08bf36cae8f32c3e0e108789eb9ba6ecc848
+history_procedure_1_sparse.json worktree = HEAD = fixtures/m1: 5530943cf018751fc3d0238a5a5f2b7d93a756a27b6cbcb08cf73fdf4481f0f2
+cx03 and cx07 files have no copy in fixtures/m1_demo.
+Catalog check: all six fixtures/m1/ paths named by fixtures/m4/demo/scenarios.json exist.
+Earlier owner-reported access failure on fixtures/m1/t4101 was not reproduced in this session (no ACL query needed; no access error occurred).
+
+== fixtures/m1_demo deletions (owner reported seven deleted files) ==
+git status --short fixtures/m1_demo : empty (no deletions, no modifications)
+git ls-files -d fixtures/m1_demo    : empty
+git ls-files fixtures/m1_demo       : 8 tracked files; worktree has 8 files (demo_manifest.json, t4101/evaluation.json, history_procedure_1/_sparse/2/2_sparse, topology_view_1/2)
+git log -3 --oneline -- fixtures/m1_demo:
+  bad25f1 M1 final evidence from freezing commit 6e8a5b9 ...
+  a5eef67 M1: regenerate from f72f02f after Codex fixes ...
+  b32b41d M1 11.2: reproducible manifest export, demo fixture ...
+Last commit touching it predates M5; reflog since cfbdb49 shows only commits, no reset or checkout of fixtures/m1_demo.
+origin/feature/m5-cli contains the same 8 files under fixtures/m1_demo.
+Writers/deleters: grep for m1_demo in src/ and tests/ finds src/opsmem/fixtures/cli.py (generate --demo; its cleanup code at lines ~353-372 uses rmtree/unlink on the generate target, only when run with --out fixtures/m1_demo) and tests/integration/test_repository_load.py:29 (read-only use of DEMO). No test writes or deletes under fixtures/m1_demo.
+Finding: the seven deletions reported by the owner are not present now. A possible cause is a transient state (for example a run of python -m opsmem.fixtures generate --demo --out fixtures/m1_demo, or an editor/sync tool) that was repaired before this check; this cannot be established from the reflog. Nothing was restored, staged or committed by this task. The working tree files are byte-identical to HEAD for the three files hashed above.

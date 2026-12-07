@@ -3,13 +3,18 @@
 The Gateway reads through a read-only repository protocol and never writes.
 It never grants authorization: ``simulate_execution`` needs a caller-supplied
 ``SimulatedAuthorization`` with ``test_mode`` True, rechecks the captured
-state and fails closed on any change or error.
+state and fails closed on any change or error. The recheck compares the
+active contract version id, the stored hash and the closure fingerprint, and
+rebuilds the active record with ``from_record`` (recomputing the Content_Hash,
+verifying READS and stored text): ``ContractIntegrityError`` gives
+``contract_integrity``, any other error gives ``recheck_error``.
 """
 
 from __future__ import annotations
 
 from opsmem.contracts.evaluate import ContractResult, ContractVerdict, evaluate_contract
 from opsmem.contracts.io import from_record
+from opsmem.contracts.types import ContractIntegrityError
 from opsmem.detector.config import DETECTOR_VERSION, DetectorConfig
 from opsmem.detector.types import DetectionRequest, DetectionResult, Status
 from opsmem.gateway.disposition import Disposition, decide
@@ -171,6 +176,13 @@ class Gateway:
                 changed.append("contract_version_id")
             if active is None or active.content_hash != snap.contract_hash:
                 changed.append("contract_hash")
+            if active is not None:
+                try:
+                    from_record(active)  # recompute the hash, verify READS and text
+                except ContractIntegrityError:
+                    changed.append("contract_integrity")
+                except Exception:
+                    changed.append("recheck_error")
             if closure_fingerprint(closure) != snap.closure_fingerprint:
                 changed.append("closure_fingerprint")
         except Exception as exc:
