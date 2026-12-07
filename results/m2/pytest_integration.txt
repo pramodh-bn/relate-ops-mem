@@ -1,0 +1,129 @@
+.............................................................
+[load-time] t4101 view1 + history_procedure_1 loaded in 0.14 s
+........... [ 82%]
+...............                                                          [100%]
+=================================== PASSES ====================================
+_________ test_generated_naming_projection_files_and_manifest_record __________
+---------------------------- Captured stdout setup ----------------------------
+generated fixtures: 27 files, 2217477 bytes, 7.688 s -> C:\Users\User\AppData\Local\Temp\pytest-of-User\pytest-268\small0\m1
+____________________ test_two_clean_runs_are_reproducible _____________________
+---------------------------- Captured stdout setup ----------------------------
+generated fixtures: 148 files, 27836997 bytes, 87.968 s -> C:\Users\User\AppData\Local\Temp\pytest-of-User\pytest-268\full0\run_a\m1
+generated fixtures: 148 files, 27836997 bytes, 87.579 s -> C:\Users\User\AppData\Local\Temp\pytest-of-User\pytest-268\full0\run_b\m1
+_______________ test_verify_passes_then_fails_after_alteration ________________
+---------------------------- Captured stdout call -----------------------------
+verify OK (full manifest): C:\Users\User\AppData\Local\Temp\pytest-of-User\pytest-268\test_verify_passes_then_fails_0\copy
+MISMATCH changed: t4101/evaluation.json
+verify FAILED (full manifest): 1 problem(s)
+verify OK (full manifest): C:\Users\User\AppData\Local\Temp\pytest-of-User\pytest-268\full0\run_a\m1
+___________________ test_output_goes_to_out_directory_only ____________________
+---------------------------- Captured stdout call -----------------------------
+generated fixtures: 27 files, 2217477 bytes, 7.343 s -> C:\Users\User\AppData\Local\Temp\pytest-of-User\pytest-268\test_output_goes_to_out_direct0\work\m1
+________________ test_frozen_target_overwritten_only_with_flag ________________
+---------------------------- Captured stdout call -----------------------------
+generated fixtures: 27 files, 2217477 bytes, 7.797 s -> C:\Users\User\AppData\Local\Temp\pytest-of-User\pytest-268\test_frozen_target_overwritten0\target\m1
+verify OK (full manifest): C:\Users\User\AppData\Local\Temp\pytest-of-User\pytest-268\test_frozen_target_overwritten0\target\m1
+__________________ test_demo_has_one_topology_and_no_private __________________
+---------------------------- Captured stdout call -----------------------------
+generated demo fixtures: 8 files, 2013631 bytes, 6.625 s -> C:\Users\User\AppData\Local\Temp\pytest-of-User\pytest-268\test_demo_has_one_topology_and0\demo
+verify OK (demo manifest): C:\Users\User\AppData\Local\Temp\pytest-of-User\pytest-268\test_demo_has_one_topology_and0\demo
+============================ slowest 10 durations =============================
+175.56s setup    tests/integration/test_pipeline.py::test_two_clean_runs_are_reproducible
+45.94s call     tests/integration/test_pipeline.py::test_failure_after_temp_write_leaves_target_unchanged
+7.84s call     tests/integration/test_pipeline.py::test_frozen_target_overwritten_only_with_flag
+7.69s setup    tests/integration/test_pipeline.py::test_generated_naming_projection_files_and_manifest_record
+7.36s call     tests/integration/test_pipeline.py::test_output_goes_to_out_directory_only
+6.64s call     tests/integration/test_pipeline.py::test_demo_has_one_topology_and_no_private
+1.58s call     tests/integration/test_repository_stats.py::test_fixture_conflict_flag_matches_relate_derivation[history_procedure_2.json]
+1.49s call     tests/integration/test_detector_e2e.py::test_structure_over_all_procedure_1_states
+1.09s call     tests/integration/test_repository_persistence.py::test_second_writer_process_gets_locked_error_while_owner_holds
+0.98s setup    tests/integration/test_detector_e2e.py::test_structure_over_all_procedure_1_states
+=========================== short test summary info ===========================
+PASSED tests/integration/test_closure_unread.py::test_closure_property_set_and_sort_order
+PASSED tests/integration/test_closure_unread.py::test_closure_paths_diamond_tie_break_and_shortest_first
+PASSED tests/integration/test_closure_unread.py::test_closure_carries_type_and_unit
+PASSED tests/integration/test_closure_unread.py::test_closure_from_chain_midpoint_excludes_upstream
+PASSED tests/integration/test_closure_unread.py::test_closure_empty_when_target_has_no_reachable_property
+PASSED tests/integration/test_closure_unread.py::test_closure_empty_for_unknown_version
+PASSED tests/integration/test_closure_unread.py::test_closure_is_repeatable
+PASSED tests/integration/test_closure_unread.py::test_closure_omits_properties_behind_missing_edge
+PASSED tests/integration/test_closure_unread.py::test_closure_keeps_property_with_alternative_route_when_one_edge_missing
+PASSED tests/integration/test_closure_unread.py::test_closure_terminates_and_stays_correct_with_cycle
+PASSED tests/integration/test_closure_unread.py::test_unread_without_contract_nodes_is_full_closure
+PASSED tests/integration/test_closure_unread.py::test_unread_excludes_properties_read_by_contract
+PASSED tests/integration/test_closure_unread.py::test_unread_ignores_reads_outside_closure_and_other_versions
+PASSED tests/integration/test_closure_unread.py::test_unread_all_read_gives_empty
+PASSED tests/integration/test_closure_unread.py::test_unread_unknown_version_and_empty_closure
+PASSED tests/integration/test_closure_unread.py::test_closure_and_unread_after_close_raise
+PASSED tests/integration/test_closure_unread.py::test_t4101_views_closure_invariants[1]
+PASSED tests/integration/test_closure_unread.py::test_t4101_views_closure_invariants[2]
+PASSED tests/integration/test_detector_e2e.py::test_structure_over_all_procedure_1_states
+PASSED tests/integration/test_detector_e2e.py::test_deterministic_across_two_runs
+PASSED tests/integration/test_detector_e2e.py::test_custom_config_is_recorded
+PASSED tests/integration/test_detector_e2e.py::test_full_history_in_range_state_is_familiar
+PASSED tests/integration/test_detector_e2e.py::test_masked_property_gives_unknown
+PASSED tests/integration/test_detector_e2e.py::test_all_masked_gives_unknown_everywhere
+PASSED tests/integration/test_detector_e2e.py::test_unknown_version_gives_unknown
+PASSED tests/integration/test_detector_e2e.py::test_sparse_history_gives_insufficient_never_familiar
+PASSED tests/integration/test_detector_e2e.py::test_versions_do_not_share_history
+PASSED tests/integration/test_pipeline.py::test_generated_naming_projection_files_and_manifest_record
+PASSED tests/integration/test_pipeline.py::test_generated_detector_visible_names_and_ids_are_neutral
+PASSED tests/integration/test_pipeline.py::test_two_clean_runs_are_reproducible
+PASSED tests/integration/test_pipeline.py::test_exactly_2400_primary_states
+PASSED tests/integration/test_pipeline.py::test_manifest_hashes_and_self_reference
+PASSED tests/integration/test_pipeline.py::test_manifest_records_five_seeds_per_topology
+PASSED tests/integration/test_pipeline.py::test_verify_passes_then_fails_after_alteration
+PASSED tests/integration/test_pipeline.py::test_output_goes_to_out_directory_only
+PASSED tests/integration/test_pipeline.py::test_failure_after_temp_write_leaves_target_unchanged
+PASSED tests/integration/test_pipeline.py::test_frozen_target_refused_and_unchanged
+PASSED tests/integration/test_pipeline.py::test_frozen_target_overwritten_only_with_flag
+PASSED tests/integration/test_pipeline.py::test_demo_has_one_topology_and_no_private
+PASSED tests/integration/test_pipeline.py::test_gitattributes_sets_lf_eol
+PASSED tests/integration/test_repository_load.py::test_tiny_fixture_counts_match_hand_computation
+PASSED tests/integration/test_repository_load.py::test_tiny_reload_rejected_without_changes
+PASSED tests/integration/test_repository_load.py::test_history_before_topology_rejected_store_unchanged
+PASSED tests/integration/test_repository_load.py::test_history_with_unknown_property_rejected_store_unchanged
+PASSED tests/integration/test_repository_load.py::test_history_with_bad_timestamp_rejected_store_unchanged
+PASSED tests/integration/test_repository_load.py::test_invalid_json_and_missing_key_rejected_store_unchanged
+PASSED tests/integration/test_repository_load.py::test_private_path_refused
+PASSED tests/integration/test_repository_load.py::test_topology_overlapping_existing_ids_rejected_store_unchanged
+PASSED tests/integration/test_repository_load.py::test_second_writer_raises_store_locked
+PASSED tests/integration/test_repository_load.py::test_close_is_idempotent_and_operations_raise_closed
+PASSED tests/integration/test_repository_load.py::test_context_manager_closes_and_releases_lock
+PASSED tests/integration/test_repository_load.py::test_read_only_repository_refuses_writes
+PASSED tests/integration/test_repository_load.py::test_record_execution_adds_hand_counted_nodes
+PASSED tests/integration/test_repository_load.py::test_record_execution_duplicate_id_rejected_store_unchanged
+PASSED tests/integration/test_repository_load.py::test_record_execution_unknown_version_rejected_store_unchanged
+PASSED tests/integration/test_repository_load.py::test_record_execution_unknown_property_rejected_store_unchanged
+PASSED tests/integration/test_repository_load.py::test_record_execution_bad_timestamp_rejected_store_unchanged
+PASSED tests/integration/test_repository_load.py::test_t4101_topology_view_counts_match_json[topology_view_1.json]
+PASSED tests/integration/test_repository_load.py::test_t4101_topology_view_counts_match_json[topology_view_2.json]
+PASSED tests/integration/test_repository_load.py::test_t4101_history_counts_match_json[history_procedure_1.json]
+PASSED tests/integration/test_repository_load.py::test_t4101_history_counts_match_json[history_procedure_1_sparse.json]
+PASSED tests/integration/test_repository_load.py::test_t4101_full_history_procedure_1_load_time_reported
+PASSED tests/integration/test_repository_load.py::test_t4101_persists_across_close_and_reopen
+PASSED tests/integration/test_repository_load.py::test_demo_fixture_loads_with_counts_from_json
+PASSED tests/integration/test_repository_persistence.py::test_reader_process_matches_independent_expectation
+PASSED tests/integration/test_repository_persistence.py::test_reader_process_matches_in_process_reload
+PASSED tests/integration/test_repository_persistence.py::test_second_writer_process_gets_locked_error_while_owner_holds
+PASSED tests/integration/test_repository_persistence.py::test_read_only_access_while_owner_holds
+PASSED tests/integration/test_repository_persistence.py::test_read_only_reopen_after_close_and_rejects_writes
+PASSED tests/integration/test_repository_stats.py::test_numeric_min_max_inclusive_and_evidence_sorted
+PASSED tests/integration/test_repository_stats.py::test_identical_duplicates_counted_once
+PASSED tests/integration/test_repository_stats.py::test_conflicting_pair_excluded_and_counted
+PASSED tests/integration/test_repository_stats.py::test_conflict_with_only_conflicting_values_leaves_no_group
+PASSED tests/integration/test_repository_stats.py::test_conflict_counts_distinct_execution_property_pairs
+PASSED tests/integration/test_repository_stats.py::test_nulls_ignored
+PASSED tests/integration/test_repository_stats.py::test_all_null_history_gives_no_group
+PASSED tests/integration/test_repository_stats.py::test_non_success_outcomes_excluded
+PASSED tests/integration/test_repository_stats.py::test_other_procedure_versions_excluded
+PASSED tests/integration/test_repository_stats.py::test_unit_and_type_groups_kept_separate
+PASSED tests/integration/test_repository_stats.py::test_categorical_and_bool_seen_sets
+PASSED tests/integration/test_repository_stats.py::test_unknown_version_unknown_property_and_empty_inputs
+PASSED tests/integration/test_repository_stats.py::test_record_execution_changes_next_result
+PASSED tests/integration/test_repository_stats.py::test_fixture_conflict_flag_matches_relate_derivation[history_procedure_1.json]
+PASSED tests/integration/test_repository_stats.py::test_fixture_conflict_flag_matches_relate_derivation[history_procedure_1_sparse.json]
+PASSED tests/integration/test_repository_stats.py::test_fixture_conflict_flag_matches_relate_derivation[history_procedure_2.json]
+PASSED tests/integration/test_repository_stats.py::test_fixture_conflict_flag_matches_relate_derivation[history_procedure_2_sparse.json]
+PASSED tests/integration/test_repository_stats.py::test_fixture_conflict_flag_matches_relate_derivation[history.json]
+87 passed in 269.47s (0:04:29)
