@@ -83,6 +83,18 @@ def _check_value_kind(value: Any, type_label: str, where: str, name: str) -> Non
         )
 
 
+def check_observation(type_label: str, value: Any, where: str, name: str) -> None:
+    """Validate one observation's type label and value kind (shared with the store).
+
+    Same rules as ``read_history``: the type must be known, and a non-null value must
+    match the observation's own type label (finite number, bool, or string).
+    """
+    if type_label not in KNOWN_TYPES:
+        raise FixtureLoadError(f"{name}: {where} unknown type '{type_label}'")
+    if value is not None:
+        _check_value_kind(value, type_label, where, name)
+
+
 def read_topology_view(path: str | os.PathLike) -> TopologyData:
     """Validate one topology view file and return plain records."""
     name = os.fspath(path)
@@ -223,4 +235,4 @@ def read_history(
     return tuple(out)
 
 
-__all__ = ["check_not_private", "read_history", "read_topology_view", "KNOWN_TYPES"]
+__all__ = ["check_not_private", "check_observation", "read_history", "read_topology_view", "KNOWN_TYPES"]

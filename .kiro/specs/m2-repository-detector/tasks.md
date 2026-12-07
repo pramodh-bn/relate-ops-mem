@@ -127,7 +127,7 @@ Raw outputs go to `results/m2/`. Run commands from the repository root, for exam
     - Commands with exit codes and elapsed time, test counts per suite, probe findings, load time, counterexample outcomes and any findings, deviations marked exploratory (date, reason, impact), limitations (residual metadata leak, no WSL2 or Linux run, no scale claim, no pre-action filter on history), advisory GO or NO-GO for M3, and the statement that the M3 gate decision is the owner's
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6_
 
-- [~] 12. Final checkpoint - stop for the owner's M3 gate
+- [-] 12. Final checkpoint - stop for the owner's M3 gate
   - Ensure all tests pass, ask the user if questions arise. Do not begin M3.
 
 ## Notes

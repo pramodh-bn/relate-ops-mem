@@ -1,5 +1,7 @@
-unit : exit 0 | 804 passed in 51.46s
-integration : exit 0 | 87 passed in 269.47s (0:04:29)
-evaluation : exit 0 | 33 passed in 5.06s
-properties : exit 0 | 7 passed in 8.38s
-all : exit 0 | 931 passed in 342.16s (0:05:42)
+Post-review run (2026-12-07). Per-suite counts are PASSED lines of results/m2/pytest_output.txt grouped by tests/<dir>; per-suite times were not re-measured.
+unit : 804 passed
+integration : 103 passed
+evaluation : 32 passed
+properties : 7 passed
+all : exit 0 | 946 passed in 613.36s (0:10:13); wall clock 616 s (pytest_elapsed.txt)
+Pre-review counts are in superseded_pre_review/test_counts.txt.

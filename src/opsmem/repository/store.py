@@ -13,6 +13,7 @@ from collections.abc import Sequence
 from datetime import datetime, timezone
 
 import relate
+from relate.exceptions import Error as RelateError
 from relate.exceptions import OperationalError
 
 from opsmem.repository import loader, queries
@@ -114,14 +115,22 @@ class OpsMemRepository:
         return db
 
     # helpers ---------------------------------------------------------------
+    def _run(self, name: str, cypher: str, params: dict | None = None):
+        """Execute one statement; Relate errors become RepositoryError naming the query."""
+        db = self._require_open()
+        try:  # Relate's own errors only; programming errors still propagate
+            return db.execute(cypher) if params is None else db.execute(cypher, params)
+        except RelateError as exc:
+            raise RepositoryError(f"query {name} failed: {exc}") from exc
+
     def _existing(self, label: str, ids: Sequence[str]) -> set[str]:
         """Ids from ``ids`` already present under a fixed ``label`` constant."""
         if label not in _LABELS:
             raise ValueError(f"unknown label {label}")
         if not ids:
             return set()
-        db = self._require_open()
-        res = db.execute(
+        res = self._run(
+            f"existing_{label}",
             f"MATCH (n:{label}) WHERE n.id IN $ids RETURN n.id AS id", {"ids": list(ids)}
         )
         return {r["id"] for r in res}
@@ -143,7 +152,7 @@ class OpsMemRepository:
         )
 
     def _write_topology(self, topo: TopologyData) -> None:
-        db = self._require_writable()
+        self._require_writable()
         comp_ids = [c.component_id for c in topo.components]
         ver_ids = [t.version for t in topo.procedure_targets]
         prop_ids = [p.property_id for p in topo.property_ownership]
@@ -157,7 +166,8 @@ class OpsMemRepository:
                 f"topology '{topo.topology_id}' already loaded or overlaps: {sorted(dup)[:5]}"
             )
         if topo.components:
-            db.execute(
+            self._run(
+                "create_components",
                 "UNWIND $rows AS r CREATE (:Component {id: r.id, kind: r.kind})",
                 {"rows": [{"id": c.component_id, "kind": c.kind} for c in topo.components]},
             )
@@ -166,17 +176,20 @@ class OpsMemRepository:
                 {"c": p.component_id, "id": p.property_id, "type": p.type, "unit": p.unit}
                 for p in topo.property_ownership
             ]
-            db.execute(
+            self._run(
+                "create_properties",
                 "UNWIND $rows AS r CREATE (:Property {id: r.id, type: r.type, unit: r.unit})",
                 {"rows": rows},
             )
-            db.execute(
+            self._run(
+                "link_has_property",
                 "UNWIND $rows AS r MATCH (c:Component {id: r.c}), (p:Property {id: r.id}) "
                 "CREATE (c)-[:HAS_PROPERTY]->(p)",
                 {"rows": rows},
             )
         if topo.edges:
-            db.execute(
+            self._run(
+                "create_depends_on",
                 "UNWIND $rows AS r MATCH (a:Component {id: r.a}), (b:Component {id: r.b}) "
                 "CREATE (a)-[:DEPENDS_ON]->(b)",
                 {"rows": [{"a": e.from_id, "b": e.to_id} for e in topo.edges]},
@@ -186,12 +199,14 @@ class OpsMemRepository:
                 {"id": t.version, "proc": t.procedure_id, "ver": t.version, "c": t.target_component_id}
                 for t in topo.procedure_targets
             ]
-            db.execute(
+            self._run(
+                "create_procedure_versions",
                 "UNWIND $rows AS r CREATE (:ProcedureVersion "
                 "{id: r.id, procedure_id: r.proc, version: r.ver})",
                 {"rows": rows},
             )
-            db.execute(
+            self._run(
+                "link_actuates",
                 "UNWIND $rows AS r MATCH (pv:ProcedureVersion {id: r.id}), (c:Component {id: r.c}) "
                 "CREATE (pv)-[:ACTUATES]->(c)",
                 {"rows": rows},
@@ -216,7 +231,7 @@ class OpsMemRepository:
         self._write_executions((record,))
 
     def _write_executions(self, records: Sequence[ExecutionRecord]) -> None:
-        db = self._require_writable()
+        self._require_writable()
         if not records:
             return
         exec_ids = [r.execution_id for r in records]
@@ -248,6 +263,10 @@ class OpsMemRepository:
                 }
             )
             for k, o in enumerate(r.observations):
+                # Same type and value-kind rules as the file loader, before any write.
+                loader.check_observation(
+                    o.type, o.value, f"observations[{k}] of {r.execution_id}", "record"
+                )
                 obs_rows.append(
                     {
                         "eid": r.execution_id,
@@ -261,14 +280,16 @@ class OpsMemRepository:
                         "conflict": o.conflict,
                     }
                 )
-        db.execute(
+        self._run(
+            "create_executions",
             "UNWIND $rows AS r MATCH (pv:ProcedureVersion {id: r.pv}) "
             "CREATE (pv)-[:HAS_EXECUTION]->(:Execution "
             "{id: r.id, outcome: r.outcome, started_at: r.at, started_at_s: r.at_s})",
             {"rows": exec_rows},
         )
         if obs_rows:
-            db.execute(
+            self._run(
+                "create_observations",
                 "UNWIND $rows AS r MATCH (e:Execution {id: r.eid}), (p:Property {id: r.prop}) "
                 "CREATE (e)-[:HAS_OBSERVATION]->(o:Observation {id: r.oid, value: r.value, "
                 "type: r.type, unit: r.unit, observed_at: r.at, observed_at_s: r.at_s, "
@@ -281,10 +302,11 @@ class OpsMemRepository:
         return bool(self._existing("ProcedureVersion", [proc_version]))
 
     def property_meta(self, property_ids: Sequence[str]) -> dict[str, tuple[str, str | None]]:
-        db = self._require_open()
         if not property_ids:
+            self._require_open()
             return {}
-        res = db.execute(
+        res = self._run(
+            "property_meta",
             "MATCH (p:Property) WHERE p.id IN $ids RETURN p.id AS id, p.type AS type, p.unit AS unit",
             {"ids": list(property_ids)},
         )
@@ -297,8 +319,7 @@ class OpsMemRepository:
         smallest node-id list) run inside Relate. Unknown version or no
         reachable property gives an empty list.
         """
-        db = self._require_open()
-        res = db.execute(queries.CLOSURE, {"pv": proc_version})
+        res = self._run("CLOSURE", queries.CLOSURE, {"pv": proc_version})
         out = [
             ClosureEntry(
                 property_id=r["pid"],
@@ -317,9 +338,9 @@ class OpsMemRepository:
 
         Two scoped Relate queries and a Python set difference.
         """
-        db = self._require_open()
         closure_ids = {e.property_id for e in self.closure(proc_version)}
-        read_ids = {r["pid"] for r in db.execute(queries.CONTRACT_READS, {"pv": proc_version})}
+        rows = self._run("CONTRACT_READS", queries.CONTRACT_READS, {"pv": proc_version})
+        read_ids = {r["pid"] for r in rows}
         return sorted(closure_ids - read_ids)
 
     def history_stats(
@@ -333,13 +354,13 @@ class OpsMemRepository:
         Unknown version, unknown property ids or no matching history give no
         entries.
         """
-        db = self._require_open()
+        self._require_open()
         pids = sorted(set(property_ids))
         if not pids:
             return HistoryStats()
         params = {"pv": proc_version, "pids": pids}
         groups: dict[str, list[StatsGroup]] = {}
-        for r in db.execute(queries.HISTORY_STATS, params):
+        for r in self._run("HISTORY_STATS", queries.HISTORY_STATS, params):
             seen = sorted(r["seen"], key=_seen_key)
             numeric = bool(seen) and all(_is_numeric(v) for v in seen)
             groups.setdefault(r["pid"], []).append(
@@ -357,17 +378,17 @@ class OpsMemRepository:
         for lst in groups.values():
             lst.sort(key=lambda g: (g.type, g.unit is not None, g.unit or ""))
         excluded = {
-            r["pid"]: r["n_conflict"] for r in db.execute(queries.CONFLICT_COUNT, params)
+            r["pid"]: r["n_conflict"]
+            for r in self._run("CONFLICT_COUNT", queries.CONFLICT_COUNT, params)
         }
         return HistoryStats(groups=groups, excluded_conflicts=excluded)
 
     def counts(self) -> dict[str, int]:
         """Label counts plus total relationships (``rel_total``); no graph content."""
-        db = self._require_open()
         out: dict[str, int] = {}
         for label in _LABELS:
-            out[label] = db.execute(f"MATCH (n:{label}) RETURN count(n) AS n").single()["n"]
-        out["rel_total"] = db.execute("MATCH ()-[r]->() RETURN count(r) AS n").single()["n"]
+            out[label] = self._run(f"count_{label}", f"MATCH (n:{label}) RETURN count(n) AS n").single()["n"]
+        out["rel_total"] = self._run("count_rel_total", "MATCH ()-[r]->() RETURN count(r) AS n").single()["n"]
         return out
 
 

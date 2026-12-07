@@ -14,14 +14,21 @@ from opsmem.repository.store import OpsMemRepository
 
 ROOT = Path(__file__).resolve().parents[2]
 M1 = ROOT / "fixtures" / "m1"
-HISTORY = M1 / "counterexamples" / "cx06" / "history.json"
-EXPECTATION = M1 / "private" / "counterexamples" / "duplicates_conflicts" / "expectation.json"
+PRIV_CX = M1 / "private" / "counterexamples"
+EXPECTATION = PRIV_CX / "duplicates_conflicts" / "expectation.json"
 ID_MAP = M1 / "private" / "t4101" / "id_map.json"
 VERSION = "t4101-procedure_1-v1"
 
 
 def _json(p: Path) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
+
+
+# Resolve the visible directory through cx_map.json instead of hardcoding its name.
+_CX_MAP = _json(PRIV_CX / "cx_map.json")["map"]
+HISTORY = M1 / "counterexamples" / next(
+    k for k, v in _CX_MAP.items() if v["name"] == "duplicates_conflicts"
+) / "history.json"
 
 
 def test_cx06_stats_match_private_expectation(tmp_path):

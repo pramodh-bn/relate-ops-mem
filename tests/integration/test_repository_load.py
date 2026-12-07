@@ -358,6 +358,60 @@ def test_record_execution_bad_timestamp_rejected_store_unchanged(repo):
     assert repo.counts() == before
 
 
+@pytest.mark.parametrize(
+    "value,type_,fragment",
+    [
+        (1.0, "int", "unknown type 'int'"),
+        ("hot", "float", "does not match declared type 'float'"),
+        (True, "float", "does not match declared type 'float'"),
+        (float("nan"), "float", "does not match declared type 'float'"),
+        (float("inf"), "float", "does not match declared type 'float'"),
+        (1, "bool", "does not match declared type 'bool'"),
+        (3.5, "category", "does not match declared type 'category'"),
+    ],
+)
+def test_record_execution_bad_type_or_value_kind_rejected_store_unchanged(
+    repo, value, type_, fragment
+):
+    repo.load_topology_view(T4101 / "topology_view_1.json")
+    before = repo.counts()
+    rec = ExecutionRecord(
+        "tiny-x5", "t4101-procedure_1-v1", "SUCCESS", "2026-01-01T00:00:00Z",
+        (
+            ObservationRecord("t4101-p01", 1.0, "float", "kPa", "2025-12-31T23:59:55Z", False),
+            ObservationRecord("t4101-p01", value, type_, "kPa", "2025-12-31T23:59:55Z", False),
+        ),
+    )
+    with pytest.raises(FixtureLoadError, match=fragment):
+        repo.record_execution(rec)
+    assert repo.counts() == before  # the valid first observation was not written either
+
+
+def test_record_execution_null_value_is_accepted(repo):
+    repo.load_topology_view(T4101 / "topology_view_1.json")
+    rec = ExecutionRecord(
+        "tiny-x6", "t4101-procedure_1-v1", "SUCCESS", "2026-01-01T00:00:00Z",
+        (ObservationRecord("t4101-p01", None, "float", "kPa", "2025-12-31T23:59:55Z", False),),
+    )
+    repo.record_execution(rec)
+    assert repo.counts()["Observation"] == 1
+
+
+def test_relate_error_becomes_repository_error_naming_the_query(repo):
+    with pytest.raises(RepositoryError, match=r"query BROKEN_QUERY failed"):
+        repo._run("BROKEN_QUERY", "THIS IS NOT CYPHER")
+    # The store is still usable afterwards.
+    assert repo.counts()["Component"] == 0
+
+
+def test_public_query_failure_names_the_query(repo, monkeypatch):
+    from opsmem.repository import queries
+
+    monkeypatch.setattr(queries, "HISTORY_STATS", "MATCH (broken")
+    with pytest.raises(RepositoryError, match=r"query HISTORY_STATS failed"):
+        repo.history_stats("v1", ["p"])
+
+
 # --------------------------------------------------------------------------
 # real t4101 fixtures
 # --------------------------------------------------------------------------

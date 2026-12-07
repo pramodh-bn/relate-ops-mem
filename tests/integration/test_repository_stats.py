@@ -35,11 +35,12 @@ TOPOLOGY = {
         {"component_id": "C", "property_id": "pk", "type": "float", "unit": "kW"},
     ],
 }
-TS = "2026-01-01T00:00:00Z"
+TS = "2026-01-01T00:00:00Z"  # action time of every hand-built execution
+OBS_TS = "2025-12-31T23:59:55Z"  # 5 s before the action, as in the M1 fixtures
 
 
 def obs(prop, value, type_="float", unit="W", conflict=False) -> ObservationRecord:
-    return ObservationRecord(prop, value, type_, unit, TS, conflict)
+    return ObservationRecord(prop, value, type_, unit, OBS_TS, conflict)
 
 
 def fobs(value, prop="pf") -> ObservationRecord:
@@ -298,3 +299,63 @@ def _per_version_flagged(doc: dict, version: str) -> dict[str, int]:
             for pid in {o["property_id"] for o in e["observations"] if o["conflict"]}:
                 out[pid] += 1
     return dict(out)
+
+
+# --- pre-action filter (MASTER_SPEC: "successful pre-action observations") -----------------
+
+
+def test_post_action_and_same_instant_observations_excluded(repo):
+    def at(value, ts):
+        return ObservationRecord("pf", value, "float", "W", ts, False)
+
+    put(
+        repo,
+        ex("pre", at(1, "2025-12-31T23:59:55Z")),  # 5 s before the action: counts
+        ex("eq", at(2, TS)),  # at the action instant: not before it, excluded (strict)
+        ex("post", at(3, "2026-01-01T00:00:05Z")),  # 5 s after the action: excluded
+        # One execution with a pre-action 4 and a post-action 9: only the 4 is seen, no conflict.
+        ex("mix", at(4, "2025-12-31T23:59:55Z"), at(9, "2026-01-01T00:00:05Z")),
+    )
+    stats = repo.history_stats("v1", ["pf"])
+    g = only_group(stats, "pf")
+    assert (g.n_exec, g.n_obs, g.vmin, g.vmax, g.seen) == (2, 2, 1.0, 4.0, (1, 4))
+    assert g.evidence == ("mix", "pre")
+    assert stats.excluded_conflicts == {}
+
+
+def test_post_action_values_do_not_create_conflicts(repo):
+    # Two distinct values, but only one is pre-action: not a conflict pair.
+    put(
+        repo,
+        ex(
+            "e1",
+            ObservationRecord("pf", 5, "float", "W", "2025-12-31T23:59:55Z", False),
+            ObservationRecord("pf", 7, "float", "W", "2026-01-01T00:00:30Z", False),
+        ),
+    )
+    stats = repo.history_stats("v1", ["pf"])
+    assert only_group(stats, "pf").seen == (5,)
+    assert stats.excluded_conflicts == {}
+
+
+# --- exclusion accounting matches HISTORY_STATS (type and unit conflicts) ------------------
+
+
+def test_two_non_null_units_for_same_value_are_excluded_and_counted(repo):
+    put(
+        repo,
+        ex("e1", obs("pf", 5, "float", "W"), obs("pf", 5, "float", "kW")),
+        ex("e2", fobs(6)),
+    )
+    stats = repo.history_stats("v1", ["pf"])
+    g = only_group(stats, "pf")
+    assert g.evidence == ("e2",)  # e1/pf dropped from the groups
+    assert stats.excluded_conflicts == {"pf": 1}  # and counted, so the accounting matches
+
+
+def test_null_unit_plus_one_unit_collapses_into_that_unit_not_a_conflict(repo):
+    put(repo, ex("e1", obs("pf", 5, "float", None), obs("pf", 5, "float", "W")))
+    stats = repo.history_stats("v1", ["pf"])
+    g = only_group(stats, "pf")
+    assert (g.type, g.unit, g.n_exec, g.seen) == ("float", "W", 1, (5,))
+    assert stats.excluded_conflicts == {}

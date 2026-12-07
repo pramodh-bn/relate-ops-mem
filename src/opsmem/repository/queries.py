@@ -25,10 +25,14 @@ ORDER BY pid
 
 # Params: pv, pids. Rows: pid, type, unit, n_exec, n_obs, vmin, vmax, seen, evidence.
 # Conflicting (execution, property) pairs and null values are excluded inside the query.
+# Only pre-action observations count: MASTER_SPEC requires "successful pre-action
+# observations", so an observation must satisfy observed_at_s < started_at_s (strict).
+# Strict, because PREREG places every history observation 5 s before its action and an
+# observation at the action instant is not "before" it. (Both fields are epoch seconds.)
 HISTORY_STATS = """
 MATCH (:ProcedureVersion {id: $pv})-[:HAS_EXECUTION]->(e:Execution {outcome: 'SUCCESS'})
       -[:HAS_OBSERVATION]->(o:Observation)-[:OF_PROPERTY]->(p:Property)
-WHERE p.id IN $pids AND o.value IS NOT NULL
+WHERE p.id IN $pids AND o.value IS NOT NULL AND o.observed_at_s < e.started_at_s
 WITH e, p, count(DISTINCT o.value) AS nv, collect(DISTINCT o.value) AS vals,
      collect(DISTINCT o.type) AS types, collect(DISTINCT o.unit) AS units
 WHERE nv = 1 AND size(types) = 1 AND size(units) <= 1
@@ -39,12 +43,15 @@ ORDER BY pid, type, unit
 """
 
 # Params: pv, pids. Rows: pid, n_conflict (excluded execution-property pairs).
+# Mirrors HISTORY_STATS exclusions: same pre-action filter, and a pair is counted when it has
+# more than one distinct value, more than one type, or more than one non-null unit.
 CONFLICT_COUNT = """
 MATCH (:ProcedureVersion {id: $pv})-[:HAS_EXECUTION]->(e:Execution {outcome: 'SUCCESS'})
       -[:HAS_OBSERVATION]->(o:Observation)-[:OF_PROPERTY]->(p:Property)
-WHERE p.id IN $pids AND o.value IS NOT NULL
-WITH e, p, count(DISTINCT o.value) AS nv
-WHERE nv > 1
+WHERE p.id IN $pids AND o.value IS NOT NULL AND o.observed_at_s < e.started_at_s
+WITH e, p, count(DISTINCT o.value) AS nv, collect(DISTINCT o.type) AS types,
+     collect(DISTINCT o.unit) AS units
+WHERE nv > 1 OR size(types) > 1 OR size(units) > 1
 RETURN p.id AS pid, count(e) AS n_conflict
 ORDER BY pid
 """
