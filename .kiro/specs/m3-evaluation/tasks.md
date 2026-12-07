@@ -114,40 +114,40 @@ Rules that apply to every task (AGENTS.md, ADR-006):
   - Run `tests\unit`, `tests\evaluation` and `tests\integration\test_m3_scoped_detector.py`; save output and exit code to `results/m3/pytest_checkpoint6.txt`
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 7. Predict CLI, label isolation and timing (about 0.4 h)
-  - [~] 7.1 Implement the `predict` subcommand
+- [x] 7. Predict CLI, label isolation and timing (about 0.4 h)
+  - [x] 7.1 Implement the `predict` subcommand
     - `cli.py` argparse with `--fixtures`, `--out`, `--work-dir`, `--topologies`, `--force`; exit codes 0, 2, 3, 4; unknown Topology id and unknown subcommand give exit 2 and no output change; print elapsed time and file and row counts
     - _Requirements: 8.7, 14.1, 14.2, 14.4, 14.5, 14.6_
-  - [~] 7.2 Write the isolation test
+  - [x] 7.2 Write the isolation test
     - `tests/evaluation/test_m3_isolation.py`: copy two Topologies' visible files and `corruption.json` into `tmp_path`, patch `builtins.open`, `io.open`, `Path.open`, `Path.read_text`, `Path.read_bytes` to raise on the names `labels.json`, `id_map.json`, `true_topology.json`, and to record every `corruption.json` open with the calling function; run `predict`; assert completion, assert the set of recorded private opens equals the Clean_View_Lookup calls
     - Static scan: phase 1 modules contain no `labels.json`, `id_map` or `true_topology` string and do not import `labels` or `score`
     - _Requirements: 1.4, 1.5, 7.2, 8.1, 16.5_
-  - [~] 7.3 Measure run time on `t4101` and decide on memoization
+  - [x] 7.3 Measure run time on `t4101` and decide on memoization
     - Run `predict --topologies t4101` for all three Conditions, save raw output, exit code and elapsed time to `results/m3/timing_t4101.txt`; project the 12-Topology time
     - If the projection exceeds 30 minutes, enable `ReadThroughRepository` by default in `arms.py`; compare the Prediction_Files of `t4101` with and without it and save the byte comparison to `results/m3/memo_equality.txt` (identical bytes required)
     - Run `predict --topologies t4101` twice into separate output directories and compare the Predictions_Hash (determinism, Requirement 15.1)
     - Delete these exploratory outputs; the final run is task 10.2
     - _Requirements: 15.1, 14.5_
 
-- [ ] 8. Score phase and pipeline test (about 0.5 h)
-  - [~] 8.1 Implement `labels.py`, `score.py`, `report.py` and the `score` subcommand
+- [x] 8. Score phase and pipeline test (about 0.5 h)
+  - [x] 8.1 Implement `labels.py`, `score.py`, `report.py` and the `score` subcommand
     - `score.py`: verify hashes and git state first (exit 3, no label opened on failure), then read labels, `id_map`, `true_topology` of the selected Topologies only; join by state id; build `Case` lists; metrics per Arm, Condition, seed, procedure, Regime and pooled; C versus H0 cross-tabs; H0 coverage (observed and Oracle-relative, both directions); C-prime counts; `experiment_valid` checks (A13); gate on `main` pooled plus descriptive gates for `corrupt` and `sparse`
     - Write `metrics.json`, `cross_tabs.json`, `coverage.json`, `gate.json`, `tables.md`, CSV files and `score_run.json` (predictions commit id, elapsed time) under the `--out` directory; never write under the predictions directory
     - `cli.py`: `--fixtures`, `--predictions`, `--out`, `--topologies`, `--no-git-check`
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 11.1, 11.9, 11.10, 12.1, 12.2, 12.4, 12.6, 13.7, 13.8, 13.9, 14.3, 15.2_
-  - [~] 8.2 Write the pipeline test
+  - [x] 8.2 Write the pipeline test
     - `tests/evaluation/test_m3_pipeline.py`: build a small subset of `t4101` in `tmp_path` (visible files with the first few states per procedure from `evaluation.json`, matching labels, `id_map`, `true_topology`, `corruption.json`); run `predict` then `score --no-git-check`; assert hand-computed case counts, a NA cell for a zero denominator, row counts per Prediction_File, the gate output file, and byte-identical `predict` outputs on a second run
     - Tamper test: change one byte of one Prediction_File, run `score`, assert exit 3 and, with the patched-open recorder from task 7.2, that no label file was opened
     - Assert `score` writes nothing under the predictions directory
     - _Requirements: 10.1, 10.2, 10.5, 10.6, 11.7, 15.1, 15.2, 16.4, 16.6_
 
-- [~] 9. Checkpoint - code complete, full suite (about 0.2 h)
+- [x] 9. Checkpoint - code complete, full suite (about 0.2 h)
   - Run the full suite `python -m pytest tests -q` (about 10 minutes at M2 scale) via a background process; save output, exit code and elapsed time to `results/m3/pytest_output.txt`, `pytest_exit_code.txt`, `pytest_elapsed.txt`; M2 tests must pass unmodified
   - Re-run the frozen-file check against `6e8a5b9` into `results/m3/frozen_check.txt`
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 10. Full prediction run and commit before scoring (about 0.4 h)
-  - [~] 10.1 Commit the evaluation code and tests
+  - [-] 10.1 Commit the evaluation code and tests
     - `git add` the specific paths (`src/opsmem/evaluation`, `src/opsmem/detector/detector.py`, the new tests, `.gitignore`, spec files, `results/m3/*.txt` evidence so far) and commit; confirm `git status --short src tests` is clean so the manifest records `src_clean: true`
     - _Requirements: 1.6, 9.2_
   - [~] 10.2 Run `predict` on all 12 Topologies
