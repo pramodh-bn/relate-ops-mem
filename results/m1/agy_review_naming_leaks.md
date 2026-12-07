@@ -1,0 +1,26 @@
+Antigravity (agy -p, --mode plan, file reads only) review of feature/m1-naming-leaks at 0e48838. Conversation bef2095a-1ea7-46cb-8c37-d259d0cd18e1. Duration 192.7643575 s. An earlier attempt returned no response because a read of the large diff file was denied; this retry read the changed files directly.
+
+--- agy response ---
+Read-only review of branch `feature/m1-naming-leaks` (19 files listed in [.review_tmp/leak_stat.txt](file:///D:/Workspace/relate-ops-mem/.review_tmp/leak_stat.txt), checked against ADR-004 in [docs/DECISION_RECORD.md](file:///D:/Workspace/relate-ops-mem/docs/DECISION_RECORD.md)).
+
+### Checklist Summary
+
+1. **Projection ([src/opsmem/fixtures/projection.py](file:///D:/Workspace/relate-ops-mem/src/opsmem/fixtures/projection.py))**: Pass. `build_id_map` deterministically maps non-contract properties to `<topology_id>-pNN` in ascending `sha256(internal_id)` order while keeping readable contract-input ids; `project_visible` deep-copies before renaming `property_id` values and stably re-sorts `property_id`-keyed lists (`property_ownership`, observations), preserving duplicate/conflict tie-break order and raising `ProjectionError` on unknown ids.
+2. **CLI wiring ([src/opsmem/fixtures/cli.py](file:///D:/Workspace/relate-ops-mem/src/opsmem/fixtures/cli.py))**: Pass. Every detector-visible file (`topology_view_1/2`, all four histories, `evaluation.json`, and all counterexample visible parts) is emitted through `project_visible`; no private file (`true_topology.json`, `labels.json`, `corruption.json`, `id_map.json`, private counterexample parts, `cx_map.json`, `manifest.json`) is projected.
+3. **Counterexamples ([src/opsmem/fixtures/counterexamples.py](file:///D:/Workspace/relate-ops-mem/src/opsmem/fixtures/counterexamples.py))**: Pass. `cx01`–`cx07` are assigned by ascending `sha256(name)` (neither definition order nor category-grouped), all visible paths, `fixture_id`, `state_id`, and `execution_id` use neutral `cxNN` ids, and the name-to-`cx` map is written only to `private/counterexamples/cx_map.json`.
+4. **Sampling & draw order untouched ([results/m1/naming_leak_identity.txt](file:///D:/Workspace/relate-ops-mem/results/m1/naming_leak_identity.txt))**: Pass. No simulator, generator, masking, corruption, stream, or H0 module was modified; the identity check confirms 36/36 private topology files (`labels.json`, `true_topology.json`, `corruption.json`) are byte-identical to the pre-change manifest and 84/84 detector-visible `t*/` files match byte-for-byte after inverse id projection.
+5. **Tests ([tests/unit/test_leakage.py](file:///D:/Workspace/relate-ops-mem/tests/unit/test_leakage.py), [tests/integration/test_pipeline.py](file:///D:/Workspace/relate-ops-mem/tests/integration/test_pipeline.py), [tests/unit/test_counterexamples.py](file:///D:/Workspace/relate-ops-mem/tests/unit/test_counterexamples.py), [tests/unit/test_canonical_json.py](file:///D:/Workspace/relate-ops-mem/tests/unit/test_canonical_json.py))**: Pass. Existing assertions are preserved or tightened, schema count is updated for the new `id_map` schema (7 → 8), and comprehensive positive/negative ADR-004 naming, ordering, bijection, value-preservation, H0-compatibility, and manifest tests were added (712 passed in [results/m1/pytest_naming_leaks.txt](file:///D:/Workspace/relate-ops-mem/results/m1/pytest_naming_leaks.txt)).
+6. **Preregistration ([docs/PREREG.md](file:///D:/Workspace/relate-ops-mem/docs/PREREG.md))**: Pass. Sections 1.1, 2, 8, 14, and 17 (item 8) match the implementation, and the document remains `DRAFT` with the freeze checklist unchecked.
+
+### Findings
+
+- **minor** — [src/opsmem/fixtures/manifest.py:82-99](file:///D:/Workspace/relate-ops-mem/src/opsmem/fixtures/manifest.py#L82-L99): `SOURCE_MODULES_HASHED` does not list `src/opsmem/fixtures/projection.py` (it is still hashed via `list_source_files()` directory globbing, so `source_hashes` includes it, but it is exempt from the explicit missing-module guard).
+  - Fix: Add `"src/opsmem/fixtures/projection.py",` to `SOURCE_MODULES_HASHED`.
+- **minor** — [src/opsmem/fixtures/cli.py:517-520](file:///D:/Workspace/relate-ops-mem/src/opsmem/fixtures/cli.py#L517-L520): `ProjectionError` is not imported or included in `cli.main()`'s domain-exception `except` tuple, so an unexpected projection error would emit a traceback instead of the formatted `ERROR:` line.
+  - Fix: Import `ProjectionError` from `.projection` and add it to the `except (...)` tuple in `cli.main()`.
+- **minor** — [src/opsmem/fixtures/counterexamples.py:18-21](file:///D:/Workspace/relate-ops-mem/src/opsmem/fixtures/counterexamples.py#L18-L21): The module docstring for `build_all_counterexamples()` omits the new `"cx_id"` key returned in each entry dict.
+  - Fix: Add `"cx_id": "cx01".."cx07",` to the documented `entry` structure in the module docstring.
+- **minor** — [docs/PREREG.md:208](file:///D:/Workspace/relate-ops-mem/docs/PREREG.md#L208): The parenthetical description of the manifest's `naming_projection` object lists scheme, id map files, and counterexample map file, omitting the fourth field `counterexample_ids` emitted by [src/opsmem/fixtures/cli.py:269](file:///D:/Workspace/relate-ops-mem/src/opsmem/fixtures/cli.py#L269).
+  - Fix: Add `, counterexample ids` to the `naming_projection` field list on line 208.
+
+VERDICT: MERGE-READY

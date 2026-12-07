@@ -1,0 +1,3 @@
+Freezing commit for docs/PREREG.md (status FROZEN, owner approved ADR-004): 6e8a5b9d1bba220b9031f8fa1df8fef0faa17173
+Branch: feature/m1-naming-leaks. Recorded 2026-12-06T20:23:20.2120038-05:00 in a later commit, as PREREG section 16 requires. The Fixture_Manifest records input_commit 6e8a5b9 and prereg_hash of the frozen file; it never contains this file's commit.
+Note: four private counterexample files changed content at the freeze run because counterexample state and execution ids were renamed to neutral cx ids; primary labels, true topologies and corruption specs are byte-identical to the pre-projection run.

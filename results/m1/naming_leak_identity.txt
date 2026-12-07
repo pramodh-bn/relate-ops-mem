@@ -1,0 +1,171 @@
+ADR-004 naming-leak identity proof
+date: 2026-12-06
+old: fixtures/m1 (generated before this change; verify OK against its manifest)
+new: C:\Users\User\AppData\Local\Temp\m1_leakfix (python -m opsmem.fixtures generate --out <new>, exit 0, 160.5 s, 148 files)
+command: python results/m1/naming_leak_identity_check.py fixtures/m1 <new> results/m1/manifest_reproducible.json
+
+topologies: 12 (t4101..t4112)
+
+[1] private files that must be byte-identical (new == old == manifest)
+  OK   private/t4101/labels.json 8738bd15e57639589f82da3201ecfff80fd7edc904c2490269f55dd4785eb5c6
+  OK   private/t4101/true_topology.json 716143212eb037b704aaf66b30c625062cf3d24120036a13007fd64339bdd1d2
+  OK   private/t4101/corruption.json fbb7c7737543df0eb911d02ea12d76e5f313756328a782126f249486ba15e994
+  OK   private/t4102/labels.json efdea482eb53548c1baeb13093bd10cc72e2aa9edd890f3593143244665fa634
+  OK   private/t4102/true_topology.json 6bed7c62eba7a7ad85cf119ac30ac9c4827941e62ba5d34fe44f5c00a1395b60
+  OK   private/t4102/corruption.json d62da0ec12be9d86ea83524651f842c14f7252e503bdd216312b62ac55c92921
+  OK   private/t4103/labels.json b3d00893c8d3953f04f26e52e6c8c7eb52cc7a859059ce2200f2c6de99089e80
+  OK   private/t4103/true_topology.json 2a560635c31945106229032015cff754865a327c13e02041345e0e3f917b779d
+  OK   private/t4103/corruption.json 05f0060ad09cb7dff835f1fe776ecac44650bb24ed30871b2af490092156a8db
+  OK   private/t4104/labels.json 4ef9ed20784743fe89d79bad305ddd1cfbb8937dd176140088d7013804d67541
+  OK   private/t4104/true_topology.json 460d7ace9532af1c00dbcf8c6200863ed0c0bd1a15499bda192c9408609e65b1
+  OK   private/t4104/corruption.json 200c12e6d473d87795e2cf62ddbf6fba6936db0d80cbad959492494f3810e050
+  OK   private/t4105/labels.json ce11483df9f7e0cf3424e04f81cca5d0aa293bb0ba02e7751cf392bab06b52b4
+  OK   private/t4105/true_topology.json f4cf7333cc6e506427ef2702030827f32491dbcb0a4c35ab95a2b1bdd4942f39
+  OK   private/t4105/corruption.json 0b50aac2b8845bc7c015e63e91d50afefcd5e9d147961319c420a5d95a0de3b7
+  OK   private/t4106/labels.json ae187bca17807656586a04b559bf578b087ef2a569c249098c1cf29245734ca8
+  OK   private/t4106/true_topology.json b9698bf6a7bd64717a638d8fe96a20c0aed93eb86f16e31adb8bea254cc9f6c5
+  OK   private/t4106/corruption.json 226aabb48a8a41e06ae08cc460f061c804b5e5190c0bb4008cf0f3c16cf9a6d1
+  OK   private/t4107/labels.json 27400cd97356fe9adc614c47efffda07e534ab17b8479475c2c56fe89dc1f509
+  OK   private/t4107/true_topology.json 9e0063a7ba14ba9b2dcb02a42c602845b245e3c43bec4f67394e787e6f716364
+  OK   private/t4107/corruption.json 56695aad3de20e7b9a241ce41f29935f60ad9ce8bb4e6b0f808d87a48c6d7d1f
+  OK   private/t4108/labels.json 7dbab8a33d875319eb21ebc7debc07671f3a25eb497d5a6c9dd044b167254f95
+  OK   private/t4108/true_topology.json 478d2d66b6001a67d7462f9609f3a9d36f48ebea6f1b57776bb728ee248bbe8d
+  OK   private/t4108/corruption.json 6de62c051681966bbac03ec3ab1cb2ee7260a99f90d41bd8ee18601f4de3e284
+  OK   private/t4109/labels.json 174538e94cc717a52823358983cc6bf08b98375174737a83ec27538ffac7f48b
+  OK   private/t4109/true_topology.json 99fc1583f08e3419216e041504bc5f519f558f17ba8d46f492ea9ecc72cdea82
+  OK   private/t4109/corruption.json 5694437eeb4b3c1728c68dbc6f574d15c2db706420eae5105fb696fe6bd789dd
+  OK   private/t4110/labels.json acc7c741d37107a928b6c9d455faeb829a0af18ca821df9ee36a702bbca554e6
+  OK   private/t4110/true_topology.json f2ae038797b0ba7034b580ff12adaddcffd886f79cdbb3c668320706810a9ece
+  OK   private/t4110/corruption.json 38b2647838f5089102332bab7cbbf2fc0f344db13e234131d9d099959884df3f
+  OK   private/t4111/labels.json 0e680be7a13f807e106fbfb3e439f884bf5df7a85a783a1f305f2b60717eb56f
+  OK   private/t4111/true_topology.json 0f44495518ac280edaf20cce0ce0222b825173ce846e7a4ce842400ded1f6087
+  OK   private/t4111/corruption.json d7e45f7944a2e7273d046e093c7c033d89c8d31b0b63bdde42a898ba3c111443
+  OK   private/t4112/labels.json d4327adaf150068641d935aea35cc6ef49acd73b9f6e4c24258efaf568c6f6f3
+  OK   private/t4112/true_topology.json a41ca82651a17c80b3280b33074da7eed7e8a20548ccb01d2b2ebe844071035e
+  OK   private/t4112/corruption.json bebeb7b5d76593b9e29d8f94c7afa7f02b5c990e78a039622dddc19a23c76d6e
+  identical: 36/36
+
+[2] detector-visible t*/ files equal old after mapping ids back to internal
+  equal after inverse projection: 84/84
+
+[3] files whose bytes differ, are new, or are gone (expected: visible ids, cx fixtures, manifest)
+  byte-identical files: 39; changed: 89; new: 20; removed: 7
+  changed private/counterexamples/duplicates_conflicts/expectation.json
+  changed private/counterexamples/holdouts/labels.json
+  changed private/counterexamples/mixed_regime/expectation.json
+  changed private/counterexamples/unknown_version/expectation.json
+  changed private/manifest.json
+  changed t4101/evaluation.json
+  changed t4101/history_procedure_1.json
+  changed t4101/history_procedure_1_sparse.json
+  changed t4101/history_procedure_2.json
+  changed t4101/history_procedure_2_sparse.json
+  changed t4101/topology_view_1.json
+  changed t4101/topology_view_2.json
+  changed t4102/evaluation.json
+  changed t4102/history_procedure_1.json
+  changed t4102/history_procedure_1_sparse.json
+  changed t4102/history_procedure_2.json
+  changed t4102/history_procedure_2_sparse.json
+  changed t4102/topology_view_1.json
+  changed t4102/topology_view_2.json
+  changed t4103/evaluation.json
+  changed t4103/history_procedure_1.json
+  changed t4103/history_procedure_1_sparse.json
+  changed t4103/history_procedure_2.json
+  changed t4103/history_procedure_2_sparse.json
+  changed t4103/topology_view_1.json
+  changed t4103/topology_view_2.json
+  changed t4104/evaluation.json
+  changed t4104/history_procedure_1.json
+  changed t4104/history_procedure_1_sparse.json
+  changed t4104/history_procedure_2.json
+  changed t4104/history_procedure_2_sparse.json
+  changed t4104/topology_view_1.json
+  changed t4104/topology_view_2.json
+  changed t4105/evaluation.json
+  changed t4105/history_procedure_1.json
+  changed t4105/history_procedure_1_sparse.json
+  changed t4105/history_procedure_2.json
+  changed t4105/history_procedure_2_sparse.json
+  changed t4105/topology_view_1.json
+  changed t4105/topology_view_2.json
+  changed t4106/evaluation.json
+  changed t4106/history_procedure_1.json
+  changed t4106/history_procedure_1_sparse.json
+  changed t4106/history_procedure_2.json
+  changed t4106/history_procedure_2_sparse.json
+  changed t4106/topology_view_1.json
+  changed t4106/topology_view_2.json
+  changed t4107/evaluation.json
+  changed t4107/history_procedure_1.json
+  changed t4107/history_procedure_1_sparse.json
+  changed t4107/history_procedure_2.json
+  changed t4107/history_procedure_2_sparse.json
+  changed t4107/topology_view_1.json
+  changed t4107/topology_view_2.json
+  changed t4108/evaluation.json
+  changed t4108/history_procedure_1.json
+  changed t4108/history_procedure_1_sparse.json
+  changed t4108/history_procedure_2.json
+  changed t4108/history_procedure_2_sparse.json
+  changed t4108/topology_view_1.json
+  changed t4108/topology_view_2.json
+  changed t4109/evaluation.json
+  changed t4109/history_procedure_1.json
+  changed t4109/history_procedure_1_sparse.json
+  changed t4109/history_procedure_2.json
+  changed t4109/history_procedure_2_sparse.json
+  changed t4109/topology_view_1.json
+  changed t4109/topology_view_2.json
+  changed t4110/evaluation.json
+  changed t4110/history_procedure_1.json
+  changed t4110/history_procedure_1_sparse.json
+  changed t4110/history_procedure_2.json
+  changed t4110/history_procedure_2_sparse.json
+  changed t4110/topology_view_1.json
+  changed t4110/topology_view_2.json
+  changed t4111/evaluation.json
+  changed t4111/history_procedure_1.json
+  changed t4111/history_procedure_1_sparse.json
+  changed t4111/history_procedure_2.json
+  changed t4111/history_procedure_2_sparse.json
+  changed t4111/topology_view_1.json
+  changed t4111/topology_view_2.json
+  changed t4112/evaluation.json
+  changed t4112/history_procedure_1.json
+  changed t4112/history_procedure_1_sparse.json
+  changed t4112/history_procedure_2.json
+  changed t4112/history_procedure_2_sparse.json
+  changed t4112/topology_view_1.json
+  changed t4112/topology_view_2.json
+  new     counterexamples/cx01/evaluation.json
+  new     counterexamples/cx02/evaluation.json
+  new     counterexamples/cx03/evaluation.json
+  new     counterexamples/cx03/history.json
+  new     counterexamples/cx04/topology.json
+  new     counterexamples/cx06/history.json
+  new     counterexamples/cx07/topology.json
+  new     private/counterexamples/cx_map.json
+  new     private/t4101/id_map.json
+  new     private/t4102/id_map.json
+  new     private/t4103/id_map.json
+  new     private/t4104/id_map.json
+  new     private/t4105/id_map.json
+  new     private/t4106/id_map.json
+  new     private/t4107/id_map.json
+  new     private/t4108/id_map.json
+  new     private/t4109/id_map.json
+  new     private/t4110/id_map.json
+  new     private/t4111/id_map.json
+  new     private/t4112/id_map.json
+  removed counterexamples/duplicates_conflicts/history.json
+  removed counterexamples/empty_closure/topology.json
+  removed counterexamples/holdouts/evaluation.json
+  removed counterexamples/missing_edge/topology.json
+  removed counterexamples/mixed_regime/evaluation.json
+  removed counterexamples/mixed_regime/history.json
+  removed counterexamples/unknown_version/evaluation.json
+
+RESULT: PASS
+EXIT_CODE=0

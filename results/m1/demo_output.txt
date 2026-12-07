@@ -1,10 +1,19 @@
 COMMAND: python -m opsmem.fixtures generate --demo --out fixtures/m1_demo
-generated demo fixtures: 8 files, 2141940 bytes, 8.704 s -> D:\Workspace\relate-ops-mem\fixtures\m1_demo
+generated demo fixtures: 8 files, 2013631 bytes, 3.641 s -> D:\Workspace\relate-ops-mem\fixtures\m1_demo
 EXIT_CODE: 0
-ELAPSED: 9.083 s
+ELAPSED: 3.874 s
 COMMAND: python -m opsmem.fixtures verify --out fixtures/m1_demo
 verify OK (demo manifest): fixtures\m1_demo
 EXIT_CODE: 0
-DEMO FILES DIFFERING FROM GIT HEAD (git status --porcelain -- fixtures/m1_demo):
+DEMO FILES DIFFERING FROM GIT HEAD 6e8a5b9 (git status --porcelain -- fixtures/m1_demo):
+ M fixtures/m1_demo/demo_manifest.json
+ M fixtures/m1_demo/t4101/evaluation.json
+ M fixtures/m1_demo/t4101/history_procedure_1.json
+ M fixtures/m1_demo/t4101/history_procedure_1_sparse.json
+ M fixtures/m1_demo/t4101/history_procedure_2.json
+ M fixtures/m1_demo/t4101/history_procedure_2_sparse.json
+ M fixtures/m1_demo/t4101/topology_view_1.json
+ M fixtures/m1_demo/t4101/topology_view_2.json
 
-(none: all files under fixtures/m1_demo, including demo_manifest.json, are byte-identical to git HEAD a5eef67)
+NOTE: 8 of 8 demo files differ from the committed demo at HEAD 6e8a5b9 (all 7 t4101 files plus demo_manifest.json are modified; the committed demo predates the id projection). The regenerated demo is uncommitted and awaits the owner's commit.
+NOTE (2026-12-06, added later): the regenerated demo described in the NOTE above was committed in bad25f1; the 'uncommitted' statement is superseded.

@@ -1,0 +1,33 @@
+Regeneration check (post-Codex-fix), HEAD f72f02f7a8d11d1febbf73c88b526e1a30f2441d
+fixtures/m1 vs fresh regen at C:\Users\User\AppData\Local\Temp\m1_regen
+top-level: schema_version equal=True fixture_id equal=True
+reproducible keys compared: 18
+reproducible keys differing: []
+reproducible_digest fixtures/m1=bcf09d4b526b4ced9555ce3d142ed23ee88fcfc6446325e2961d79ad67eefbc6
+reproducible_digest regen      =bcf09d4b526b4ced9555ce3d142ed23ee88fcfc6446325e2961d79ad67eefbc6
+input_commit fixtures/m1=f72f02f7a8d11d1febbf73c88b526e1a30f2441d regen=f72f02f7a8d11d1febbf73c88b526e1a30f2441d; input_tree_dirty fixtures/m1=False regen=False
+files on disk: fixtures/m1=135 regen=135
+only in fixtures/m1: []
+only in regen: []
+on-disk sha256 mismatches (excluding private/manifest.json, which holds runtime): 0 []
+regen files vs fixtures/m1 manifest file_hashes (134 entries): mismatches=0 []
+manifest entries without regen file: []
+runtime metadata excluded from comparison: {"fixtures/m1": {"elapsed_seconds": 51.734, "generated_at": "2026-12-06T21:28:51Z", "host_name": "<redacted>"}, "regen": {"elapsed_seconds": 50.219, "generated_at": "2026-12-06T21:31:18Z", "host_name": "<redacted>"}}
+RESULT: IDENTICAL (reproducible content and all file hashes match)
+Regeneration command: python -m opsmem.fixtures generate --out %TEMP%\m1_regen
+generated fixtures: 135 files, 29535631 bytes, 98.047 s -> C:\Users\User\AppData\Local\Temp\m1_regen
+
+EXIT_CODE: 0
+ELAPSED: 98.29 s
+
+Temp directory %TEMP%\m1_regen deleted after comparison (Remove-Item succeeded; Test-Path afterwards = False).
+
+=== Hash-refresh comparison (2026-12-06) ===
+Compared results/m1/manifest_reproducible.json (regenerated at HEAD a5eef6749690eaa519d5d88638010e249bae1b61) against git show HEAD:results/m1/manifest_reproducible.json (previous run, input_commit f72f02f7a8d11d1febbf73c88b526e1a30f2441d). Full regeneration was not rerun for this section.
+file_hashes entries: previous=134 new=134; same key set=True; differing hashes=[]
+source_hashes entries: previous=25 new=25; differing=[]
+reproducible keys differing: ['input_commit', 'prereg_hash']
+  input_commit: f72f02f7a8d11d1febbf73c88b526e1a30f2441d -> a5eef6749690eaa519d5d88638010e249bae1b61
+  prereg_hash: a2c8a29946a5e150262262371507f1d4675ac0567c32b7c1149c0c40ffdc75d2 -> 6e3a2396c46568c201993117d5eeaa4523e712ccbe9c3d5b43ee7dcdbd26d3cb
+input_tree_dirty: False
+RESULT: all 134 fixture file hashes IDENTICAL; only input_commit and prereg_hash changed.

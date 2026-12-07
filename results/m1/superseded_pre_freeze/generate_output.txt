@@ -1,0 +1,4 @@
+COMMAND: python -m opsmem.fixtures generate --out fixtures/m1
+generated fixtures: 135 files, 29535631 bytes, 98.875 s -> D:\Workspace\relate-ops-mem\fixtures\m1
+EXIT_CODE: 0
+ELAPSED: 99.216 s

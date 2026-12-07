@@ -54,6 +54,33 @@
         "corruption": {
           "type": "object"
         },
+        "naming_projection": {
+          "additionalProperties": false,
+          "properties": {
+            "counterexample_ids": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "counterexample_map_file": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "id_map_files": {
+              "additionalProperties": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "scheme": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
         "hash_normalization": {
           "minLength": 1,
           "type": "string"
