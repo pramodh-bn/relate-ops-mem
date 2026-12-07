@@ -34,12 +34,12 @@ Raw outputs go to `results/m2/`. Run commands from the repository root, for exam
     - Load `t4101` view 1 plus full history for procedure_1 and record elapsed time (report only, no tight assert)
     - _Requirements: 1.1, 1.3, 1.4, 1.5, 2.1, 2.2, 2.5, 6.2, 6.3, 14.1, 14.5_
 
-- [ ] 3. Closure and unread (about 0.5 h)
-  - [~] 3.1 Implement `closure` and `unread`
+- [x] 3. Closure and unread (about 0.5 h)
+  - [x] 3.1 Implement `closure` and `unread`
     - Closure query inside Relate with deterministic path (shortest, then lexicographically smallest node ids), sorted by property id, empty for unknown version or empty reach; `unread` as two scoped queries plus Python set difference
     - Add a test-only helper to insert contract nodes (`ContractVersion`, `Predicate`, `READS`), kept under `tests/`
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 7.1_
-  - [~] 3.2 Write integration tests for closure and unread
+  - [x] 3.2 Write integration tests for closure and unread
     - Hand-written small topology (diamond with two equal-length paths, a chain, an unrelated component, an extra edge removed) with expected property sets and paths written in the test; empty closure; unknown version; unread with and without contract nodes
     - Both `t4101` views loaded: closure is non-empty for both procedures and contains the shared PSU properties in at least the true-edge view
     - _Requirements: 3.1, 3.3, 3.4, 3.5, 3.6, 4.2, 4.3, 14.1_
@@ -48,11 +48,11 @@ Raw outputs go to `results/m2/`. Run commands from the repository root, for exam
     - Random DAGs on `:memory:` stores (or temp dirs if the probe rejected `:memory:`), at least 100 examples
     - **Validates: Requirements 3.1, 3.3, 3.6, 4.1, 4.2, 4.3**
 
-- [ ] 4. History statistics (about 0.6 h)
-  - [~] 4.1 Implement `history_stats`
+- [x] 4. History statistics (about 0.6 h)
+  - [x] 4.1 Implement `history_stats`
     - Relate query with SUCCESS filter, exact version, null exclusion, conflict-pair exclusion, per `(type, unit)` grouping, distinct execution count, min, max, seen set, evidence ids; separate conflict-count query; numeric min/max only for numeric-kind values
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 7.1_
-  - [~] 4.2 Write integration tests for history statistics
+  - [x] 4.2 Write integration tests for history statistics
     - `tests/integration/test_repository_stats.py` with hand-computed expectations: 20 distinct executions with min and max; identical duplicate counted once; conflicting pair excluded and counted; null excluded; failed run excluded; other version of the same procedure excluded; unit mismatch group separate; unknown version and unknown property return nothing; `record_execution` of a SUCCESS execution changes the next result
     - Agreement test: for every `t4101` history file, the stored `conflict` flag marks exactly the pairs that the Relate query excludes
     - _Requirements: 5.1, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.4, 14.3, 14.4_
@@ -61,7 +61,7 @@ Raw outputs go to `results/m2/`. Run commands from the repository root, for exam
     - Random histories with mixed outcomes, versions, nulls, duplicates and conflicts; at least 100 examples
     - **Validates: Requirements 5.1, 5.3, 5.4, 5.5, 5.6**
 
-- [~] 5. Checkpoint - repository complete
+- [x] 5. Checkpoint - repository complete
   - Run `pytest tests/unit tests/integration`, save the log to `results/m2/`, ensure all tests pass, ask the user if questions arise.
 
 - [ ] 6. Persistence across processes (about 0.3 h)

@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 import relate
 from relate.exceptions import OperationalError
 
-from opsmem.repository import loader
+from opsmem.repository import loader, queries
 from opsmem.repository.errors import (
     DuplicateIdError,
     FixtureLoadError,
@@ -25,8 +25,11 @@ from opsmem.repository.errors import (
     UnknownIdError,
 )
 from opsmem.repository.records import (
+    ClosureEntry,
     ExecutionRecord,
+    HistoryStats,
     LoadSummary,
+    StatsGroup,
     TopologyData,
 )
 
@@ -52,6 +55,19 @@ def _epoch_seconds(ts: str, where: str) -> int:
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
     return int(dt.timestamp())
+
+
+def _is_numeric(v: object) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _seen_key(v: object) -> tuple:
+    """Deterministic order across mixed kinds: bool, number, string."""
+    if isinstance(v, bool):
+        return (0, int(v), "")
+    if _is_numeric(v):
+        return (1, v, "")
+    return (2, 0, str(v))
 
 
 class OpsMemRepository:
@@ -273,6 +289,77 @@ class OpsMemRepository:
             {"ids": list(property_ids)},
         )
         return {r["id"]: (r["type"], r["unit"]) for r in res}
+
+    def closure(self, proc_version: str) -> list[ClosureEntry]:
+        """Properties reachable from the version's target, sorted by property id.
+
+        Traversal and shortest-path choice (shortest, then lexicographically
+        smallest node-id list) run inside Relate. Unknown version or no
+        reachable property gives an empty list.
+        """
+        db = self._require_open()
+        res = db.execute(queries.CLOSURE, {"pv": proc_version})
+        out = [
+            ClosureEntry(
+                property_id=r["pid"],
+                path_nodes=tuple(r["ids"]),
+                path_rels=tuple(r["rels"]),
+                type=r["type"],
+                unit=r["unit"],
+            )
+            for r in res
+        ]
+        out.sort(key=lambda e: e.property_id)
+        return out
+
+    def unread(self, proc_version: str) -> list[str]:
+        """Closure property ids not read by any contract predicate, sorted.
+
+        Two scoped Relate queries and a Python set difference.
+        """
+        db = self._require_open()
+        closure_ids = {e.property_id for e in self.closure(proc_version)}
+        read_ids = {r["pid"] for r in db.execute(queries.CONTRACT_READS, {"pv": proc_version})}
+        return sorted(closure_ids - read_ids)
+
+    def history_stats(
+        self, proc_version: str, property_ids: Sequence[str]
+    ) -> HistoryStats:
+        """Per-property, per-(type, unit) statistics over SUCCESS executions.
+
+        Counting, min, max, distinct values and conflict detection run inside
+        Relate (queries.HISTORY_STATS, queries.CONFLICT_COUNT). Python only
+        sorts unordered collections and drops min/max for non-numeric groups.
+        Unknown version, unknown property ids or no matching history give no
+        entries.
+        """
+        db = self._require_open()
+        pids = sorted(set(property_ids))
+        if not pids:
+            return HistoryStats()
+        params = {"pv": proc_version, "pids": pids}
+        groups: dict[str, list[StatsGroup]] = {}
+        for r in db.execute(queries.HISTORY_STATS, params):
+            seen = sorted(r["seen"], key=_seen_key)
+            numeric = bool(seen) and all(_is_numeric(v) for v in seen)
+            groups.setdefault(r["pid"], []).append(
+                StatsGroup(
+                    type=r["type"],
+                    unit=r["unit"],
+                    n_exec=r["n_exec"],
+                    n_obs=r["n_obs"],
+                    vmin=float(r["vmin"]) if numeric else None,
+                    vmax=float(r["vmax"]) if numeric else None,
+                    seen=tuple(seen),
+                    evidence=tuple(sorted(r["evidence"])),
+                )
+            )
+        for lst in groups.values():
+            lst.sort(key=lambda g: (g.type, g.unit is not None, g.unit or ""))
+        excluded = {
+            r["pid"]: r["n_conflict"] for r in db.execute(queries.CONFLICT_COUNT, params)
+        }
+        return HistoryStats(groups=groups, excluded_conflicts=excluded)
 
     def counts(self) -> dict[str, int]:
         """Label counts plus total relationships (``rel_total``); no graph content."""
