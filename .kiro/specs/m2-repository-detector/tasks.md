@@ -64,17 +64,17 @@ Raw outputs go to `results/m2/`. Run commands from the repository root, for exam
 - [x] 5. Checkpoint - repository complete
   - Run `pytest tests/unit tests/integration`, save the log to `results/m2/`, ensure all tests pass, ask the user if questions arise.
 
-- [ ] 6. Persistence across processes (about 0.3 h)
-  - [~] 6.1 Write the cross-process persistence test
+- [x] 6. Persistence across processes (about 0.3 h)
+  - [x] 6.1 Write the cross-process persistence test
     - `tests/integration/test_repository_persistence.py`: a `subprocess` writer (venv interpreter) loads a view and history, records one extra execution, closes; a second `subprocess` reader reopens the same path and prints JSON of counts, sorted ids, closure and statistics; the test compares with the in-test expectation and with an in-process reload of the same files
     - Include an owner-held-open check using a subprocess that holds the store while the test process attempts a second writer
     - _Requirements: 1.2, 1.3, 14.2, 14.5_
 
-- [ ] 7. Detector pure rules (about 0.8 h)
-  - [~] 7.1 Implement config, types and rules
+- [x] 7. Detector pure rules (about 0.8 h)
+  - [x] 7.1 Implement config, types and rules
     - `config.py` (`DetectorConfig`, validation, `DETECTOR_VERSION`), `types.py` (statuses, reason codes, request and result dataclasses with `to_dict`), `rules.py` (`decide_property`, `summarize`, freshness classification) exactly as in the design; value kind from the Python type, never from labels; no file access
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.9, 8.10, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.9, 9.10, 10.2, 10.3, 10.4, 10.5, 11.1, 11.2, 11.3_
-  - [~] 7.2 Write unit tests for every rule with boundaries
+  - [x] 7.2 Write unit tests for every rule with boundaries
     - `tests/unit/test_detector_rules.py`: N_Min 19, 20, 21; value at min, max, just outside; freshness 0, 59, 60, 61, future; masked; missing; ambiguous; invalid (non-finite, kind mismatch, type or unit mismatch); categorical seen and unseen; bool versus 1; UNKNOWN beats INSUFFICIENT; precedence for every status pair; flags independent (UNFAMILIAR plus UNKNOWN gives summary UNKNOWN, both flags true); relabel-invariance on a fixed scenario; config validation errors
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.9, 8.10, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.10, 10.2, 10.3, 10.4, 10.5, 11.3, 13.1, 13.2, 13.3, 13.4, 13.5, 13.6_
   - [ ]* 7.3 Write property test for freshness classification
@@ -87,14 +87,14 @@ Raw outputs go to `results/m2/`. Run commands from the repository root, for exam
     - **Property 5: Summary precedence and independent flags**
     - **Validates: Requirements 10.2, 10.3, 10.4, 10.5**
 
-- [ ] 8. Detector class, isolation guard and end-to-end test (about 0.4 h)
-  - [~] 8.1 Implement `FamiliarityDetector`
+- [x] 8. Detector class, isolation guard and end-to-end test (about 0.4 h)
+  - [x] 8.1 Implement `FamiliarityDetector`
     - `detector.py`: unknown-version and empty-closure branches, one `closure` and one `history_stats` call, per-property decisions, `DetectionResult` with config, decision time, version, excluded-conflict counts; imports only stdlib, `opsmem.domain`, `opsmem.repository`
     - _Requirements: 8.7, 8.8, 9.8, 10.1, 10.6, 11.2, 11.4, 12.1, 12.4_
-  - [~] 8.2 Extend the static guard and its self-tests
+  - [x] 8.2 Extend the static guard and its self-tests
     - In `tests/unit/test_detector_isolation.py`: detector allowlist (stdlib, `opsmem.domain`, `opsmem.repository`, `opsmem.detector`), repository scan for `opsmem.simulator` and `opsmem.fixtures` imports and private-path strings, extra private markers (`labels.json`, `id_map`, `expectation.json`, `cx_map`); keep all existing self-tests; add self-tests for a forbidden `opsmem.evaluation` or `opsmem.contracts` import in the detector and a private path in the repository
     - _Requirements: 2.6, 12.1, 12.2, 12.3, 12.5_
-  - [~] 8.3 Write detector end-to-end integration test and the request adapter
+  - [x] 8.3 Write detector end-to-end integration test and the request adapter
     - `tests/helpers.py`: adapter from an `evaluation.json` state to a `DetectionRequest`; it reads only detector-visible JSON and ignores nothing needed
     - `tests/integration/test_detector_e2e.py`: `t4101` view plus full history in a temp store; a hand-chosen state yields expected per-property statuses (hand-written in the test); the sparse history yields INSUFFICIENT for every closure property with n below 20 and never FAMILIAR; a masked and a stale variant yield UNKNOWN; two procedure versions never share history
     - _Requirements: 9.8, 10.1, 10.6, 14.6_
@@ -103,7 +103,7 @@ Raw outputs go to `results/m2/`. Run commands from the repository root, for exam
     - **Property 7: Determinism**
     - **Validates: Requirements 9.10, 10.1, 11.2, 11.4**
 
-- [~] 9. Checkpoint - detector complete
+- [-] 9. Checkpoint - detector complete
   - Run `pytest tests/unit tests/integration`, save the log to `results/m2/`, ensure all tests pass, ask the user if questions arise.
 
 - [ ] 10. Evaluation-side checks (about 0.6 h)

@@ -176,6 +176,16 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796616992676
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796618801632
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796618873876
       }
     ],
     "7.1 Implement config, types and rules": [
@@ -183,6 +193,16 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796616992888
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796618874941
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796618935477
       }
     ],
     "7.2 Write unit tests for every rule with boundaries": [
@@ -190,6 +210,16 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796616993032
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796618942686
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619128174
       }
     ],
     "8.1 Implement `FamiliarityDetector`": [
@@ -197,6 +227,16 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796616993206
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619129212
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619174990
       }
     ],
     "8.2 Extend the static guard and its self-tests": [
@@ -204,6 +244,16 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796616993353
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619175989
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619260437
       }
     ],
     "8.3 Write detector end-to-end integration test and the request adapter": [
@@ -211,6 +261,16 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796616993639
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619176996
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619261437
       }
     ],
     "9. Checkpoint - detector complete": [
@@ -218,6 +278,11 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796616994043
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619262439
       }
     ],
     "10.1 Write counterexample tests against the real detector": [
@@ -288,6 +353,27 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796617946719
+      }
+    ],
+    "6. Persistence across processes (about 0.3 h)": [
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796618873926
+      }
+    ],
+    "7. Detector pure rules (about 0.8 h)": [
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619128251
+      }
+    ],
+    "8. Detector class, isolation guard and end-to-end test (about 0.4 h)": [
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619261485
       }
     ]
   }
