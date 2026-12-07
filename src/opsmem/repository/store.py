@@ -1,0 +1,287 @@
+"""Single-owner persistent Relate repository: open, close, load and record paths.
+
+Every statement binds parameters; no value is interpolated into Cypher text.
+Writes are batched with ``UNWIND $rows`` because each autocommit statement
+fsyncs. All validation and duplicate checks finish before the first write, so
+a rejected load leaves the store unchanged.
+"""
+
+from __future__ import annotations
+
+import os
+from collections.abc import Sequence
+from datetime import datetime, timezone
+
+import relate
+from relate.exceptions import OperationalError
+
+from opsmem.repository import loader
+from opsmem.repository.errors import (
+    DuplicateIdError,
+    FixtureLoadError,
+    RepositoryError,
+    StoreClosedError,
+    StoreLockedError,
+    UnknownIdError,
+)
+from opsmem.repository.records import (
+    ExecutionRecord,
+    LoadSummary,
+    TopologyData,
+)
+
+# Fixed label names (constants, never caller input) for counts().
+_LABELS = (
+    "ProcedureVersion",
+    "Component",
+    "Property",
+    "Execution",
+    "Observation",
+    "ContractVersion",
+    "Predicate",
+)
+
+
+def _epoch_seconds(ts: str, where: str) -> int:
+    """Parse an ISO-8601 timestamp (``Z`` or offset) to integer epoch seconds."""
+    try:
+        text = ts[:-1] + "+00:00" if ts.endswith("Z") else ts
+        dt = datetime.fromisoformat(text)
+    except (ValueError, TypeError) as exc:
+        raise FixtureLoadError(f"{where}: invalid timestamp {ts!r}") from exc
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return int(dt.timestamp())
+
+
+class OpsMemRepository:
+    """Owner of one persistent Relate store. Not thread-safe."""
+
+    def __init__(self, path: str | os.PathLike, *, read_only: bool = False) -> None:
+        self._path = os.fspath(path)
+        self._read_only = read_only
+        self._db = None
+        try:
+            self._db = relate.connect(self._path, read_only=read_only)
+        except OperationalError as exc:
+            if "locked" in str(exc).lower():
+                raise StoreLockedError(self._path) from exc
+            raise RepositoryError(f"cannot open store {self._path}: {exc}") from exc
+
+    # lifecycle -------------------------------------------------------------
+    def __enter__(self) -> "OpsMemRepository":
+        self._require_open()
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.close()
+
+    def close(self) -> None:
+        """Release the store; safe to call more than once."""
+        db, self._db = self._db, None
+        if db is not None:
+            db.close()
+
+    @property
+    def closed(self) -> bool:
+        return self._db is None
+
+    def _require_open(self):
+        if self._db is None:
+            raise StoreClosedError()
+        return self._db
+
+    def _require_writable(self):
+        db = self._require_open()
+        if self._read_only:
+            raise RepositoryError("repository opened read-only")
+        return db
+
+    # helpers ---------------------------------------------------------------
+    def _existing(self, label: str, ids: Sequence[str]) -> set[str]:
+        """Ids from ``ids`` already present under a fixed ``label`` constant."""
+        if label not in _LABELS:
+            raise ValueError(f"unknown label {label}")
+        if not ids:
+            return set()
+        db = self._require_open()
+        res = db.execute(
+            f"MATCH (n:{label}) WHERE n.id IN $ids RETURN n.id AS id", {"ids": list(ids)}
+        )
+        return {r["id"] for r in res}
+
+    # writes ----------------------------------------------------------------
+    def load_topology_view(self, path: str | os.PathLike) -> LoadSummary:
+        """Validate then write one topology view; reject re-loads."""
+        self._require_writable()
+        topo = loader.read_topology_view(path)
+        self._write_topology(topo)
+        return LoadSummary(
+            source=os.fspath(path),
+            counts={
+                "components": len(topo.components),
+                "edges": len(topo.edges),
+                "procedure_versions": len(topo.procedure_targets),
+                "properties": len(topo.property_ownership),
+            },
+        )
+
+    def _write_topology(self, topo: TopologyData) -> None:
+        db = self._require_writable()
+        comp_ids = [c.component_id for c in topo.components]
+        ver_ids = [t.version for t in topo.procedure_targets]
+        prop_ids = [p.property_id for p in topo.property_ownership]
+        dup = (
+            self._existing("Component", comp_ids)
+            | self._existing("ProcedureVersion", ver_ids)
+            | self._existing("Property", prop_ids)
+        )
+        if dup:
+            raise DuplicateIdError(
+                f"topology '{topo.topology_id}' already loaded or overlaps: {sorted(dup)[:5]}"
+            )
+        if topo.components:
+            db.execute(
+                "UNWIND $rows AS r CREATE (:Component {id: r.id, kind: r.kind})",
+                {"rows": [{"id": c.component_id, "kind": c.kind} for c in topo.components]},
+            )
+        if topo.property_ownership:
+            rows = [
+                {"c": p.component_id, "id": p.property_id, "type": p.type, "unit": p.unit}
+                for p in topo.property_ownership
+            ]
+            db.execute(
+                "UNWIND $rows AS r CREATE (:Property {id: r.id, type: r.type, unit: r.unit})",
+                {"rows": rows},
+            )
+            db.execute(
+                "UNWIND $rows AS r MATCH (c:Component {id: r.c}), (p:Property {id: r.id}) "
+                "CREATE (c)-[:HAS_PROPERTY]->(p)",
+                {"rows": rows},
+            )
+        if topo.edges:
+            db.execute(
+                "UNWIND $rows AS r MATCH (a:Component {id: r.a}), (b:Component {id: r.b}) "
+                "CREATE (a)-[:DEPENDS_ON]->(b)",
+                {"rows": [{"a": e.from_id, "b": e.to_id} for e in topo.edges]},
+            )
+        if topo.procedure_targets:
+            rows = [
+                {"id": t.version, "proc": t.procedure_id, "ver": t.version, "c": t.target_component_id}
+                for t in topo.procedure_targets
+            ]
+            db.execute(
+                "UNWIND $rows AS r CREATE (:ProcedureVersion "
+                "{id: r.id, procedure_id: r.proc, version: r.ver})",
+                {"rows": rows},
+            )
+            db.execute(
+                "UNWIND $rows AS r MATCH (pv:ProcedureVersion {id: r.id}), (c:Component {id: r.c}) "
+                "CREATE (pv)-[:ACTUATES]->(c)",
+                {"rows": rows},
+            )
+
+    def load_history(self, path: str | os.PathLike) -> LoadSummary:
+        """Validate then write one history file; reject re-loads."""
+        self._require_writable()
+        records = loader.read_history(path)
+        self._write_executions(records)
+        return LoadSummary(
+            source=os.fspath(path),
+            counts={
+                "executions": len(records),
+                "observations": sum(len(r.observations) for r in records),
+            },
+        )
+
+    def record_execution(self, record: ExecutionRecord) -> None:
+        """Append one Execution with its observations."""
+        self._require_writable()
+        self._write_executions((record,))
+
+    def _write_executions(self, records: Sequence[ExecutionRecord]) -> None:
+        db = self._require_writable()
+        if not records:
+            return
+        exec_ids = [r.execution_id for r in records]
+        if len(set(exec_ids)) != len(exec_ids):
+            raise DuplicateIdError("duplicate execution ids within one batch")
+        already = self._existing("Execution", exec_ids)
+        if already:
+            raise DuplicateIdError(f"execution ids already in store: {sorted(already)[:5]}")
+        versions = sorted({r.procedure_version_id for r in records})
+        missing_v = set(versions) - self._existing("ProcedureVersion", versions)
+        if missing_v:
+            raise UnknownIdError(f"unknown procedure versions: {sorted(missing_v)}")
+        prop_ids = sorted({o.property_id for r in records for o in r.observations})
+        missing_p = set(prop_ids) - self._existing("Property", prop_ids)
+        if missing_p:
+            raise UnknownIdError(f"unknown property ids: {sorted(missing_p)[:5]}")
+
+        # Timestamps are parsed before the first write so a bad one writes nothing.
+        exec_rows = []
+        obs_rows = []
+        for r in records:
+            exec_rows.append(
+                {
+                    "id": r.execution_id,
+                    "pv": r.procedure_version_id,
+                    "outcome": r.outcome,
+                    "at": r.action_time,
+                    "at_s": _epoch_seconds(r.action_time, r.execution_id),
+                }
+            )
+            for k, o in enumerate(r.observations):
+                obs_rows.append(
+                    {
+                        "eid": r.execution_id,
+                        "oid": f"{r.execution_id}-o{k}",
+                        "prop": o.property_id,
+                        "value": o.value,
+                        "type": o.type,
+                        "unit": o.unit,
+                        "at": o.observed_at,
+                        "at_s": _epoch_seconds(o.observed_at, f"{r.execution_id}-o{k}"),
+                        "conflict": o.conflict,
+                    }
+                )
+        db.execute(
+            "UNWIND $rows AS r MATCH (pv:ProcedureVersion {id: r.pv}) "
+            "CREATE (pv)-[:HAS_EXECUTION]->(:Execution "
+            "{id: r.id, outcome: r.outcome, started_at: r.at, started_at_s: r.at_s})",
+            {"rows": exec_rows},
+        )
+        if obs_rows:
+            db.execute(
+                "UNWIND $rows AS r MATCH (e:Execution {id: r.eid}), (p:Property {id: r.prop}) "
+                "CREATE (e)-[:HAS_OBSERVATION]->(o:Observation {id: r.oid, value: r.value, "
+                "type: r.type, unit: r.unit, observed_at: r.at, observed_at_s: r.at_s, "
+                "conflict: r.conflict})-[:OF_PROPERTY]->(p)",
+                {"rows": obs_rows},
+            )
+
+    # reads -----------------------------------------------------------------
+    def has_procedure_version(self, proc_version: str) -> bool:
+        return bool(self._existing("ProcedureVersion", [proc_version]))
+
+    def property_meta(self, property_ids: Sequence[str]) -> dict[str, tuple[str, str | None]]:
+        db = self._require_open()
+        if not property_ids:
+            return {}
+        res = db.execute(
+            "MATCH (p:Property) WHERE p.id IN $ids RETURN p.id AS id, p.type AS type, p.unit AS unit",
+            {"ids": list(property_ids)},
+        )
+        return {r["id"]: (r["type"], r["unit"]) for r in res}
+
+    def counts(self) -> dict[str, int]:
+        """Label counts plus total relationships (``rel_total``); no graph content."""
+        db = self._require_open()
+        out: dict[str, int] = {}
+        for label in _LABELS:
+            out[label] = db.execute(f"MATCH (n:{label}) RETURN count(n) AS n").single()["n"]
+        out["rel_total"] = db.execute("MATCH ()-[r]->() RETURN count(r) AS n").single()["n"]
+        return out
+
+
+__all__ = ["OpsMemRepository"]

@@ -1,0 +1,589 @@
+{
+  "relate_version": "1.5.0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "elapsed_s": 0.133,
+  "ok": 27,
+  "failed": [],
+  "results": [
+    {
+      "name": "closure_pv1",
+      "note": "variable-length, ORDER BY ... collect(p)[0]",
+      "query": "MATCH p = (pv:ProcedureVersion {id: $pv})-[:ACTUATES]->(:Component)-[:DEPENDS_ON*0..50]->(c:Component)-[:HAS_PROPERTY]->(prop:Property)\nWITH prop, p ORDER BY length(p), [n IN nodes(p) | n.id]\nWITH prop, collect(p)[0] AS best\nRETURN prop.id AS pid, prop.type AS type, prop.unit AS unit,\n       [n IN nodes(best) | n.id] AS ids, [r IN relationships(best) | type(r)] AS rels\nORDER BY pid",
+      "params": {
+        "pv": "pv1"
+      },
+      "rows": [
+        {
+          "pid": "ca.load",
+          "type": "float",
+          "unit": "W",
+          "ids": [
+            "pv1",
+            "ca",
+            "ca.load"
+          ],
+          "rels": [
+            "ACTUATES",
+            "HAS_PROPERTY"
+          ]
+        },
+        {
+          "pid": "cb.mode",
+          "type": "category",
+          "unit": null,
+          "ids": [
+            "pv1",
+            "ca",
+            "cb",
+            "cb.mode"
+          ],
+          "rels": [
+            "ACTUATES",
+            "DEPENDS_ON",
+            "HAS_PROPERTY"
+          ]
+        },
+        {
+          "pid": "cc.temp",
+          "type": "float",
+          "unit": "C",
+          "ids": [
+            "pv1",
+            "ca",
+            "cc",
+            "cc.temp"
+          ],
+          "rels": [
+            "ACTUATES",
+            "DEPENDS_ON",
+            "HAS_PROPERTY"
+          ]
+        },
+        {
+          "pid": "cd.state",
+          "type": "category",
+          "unit": null,
+          "ids": [
+            "pv1",
+            "ca",
+            "cb",
+            "cd",
+            "cd.state"
+          ],
+          "rels": [
+            "ACTUATES",
+            "DEPENDS_ON",
+            "DEPENDS_ON",
+            "HAS_PROPERTY"
+          ]
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.001186
+    },
+    {
+      "name": "closure_unknown_pv",
+      "note": "expect empty",
+      "query": "MATCH p = (pv:ProcedureVersion {id: $pv})-[:ACTUATES]->(:Component)-[:DEPENDS_ON*0..50]->(c:Component)-[:HAS_PROPERTY]->(prop:Property)\nWITH prop, p ORDER BY length(p), [n IN nodes(p) | n.id]\nWITH prop, collect(p)[0] AS best\nRETURN prop.id AS pid, prop.type AS type, prop.unit AS unit,\n       [n IN nodes(best) | n.id] AS ids, [r IN relationships(best) | type(r)] AS rels\nORDER BY pid",
+      "params": {
+        "pv": "nope"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000523
+    },
+    {
+      "name": "history_stats_pv1",
+      "note": "WITH..WHERE after aggregation, size, list index, null unit grouping",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_EXECUTION]->(e:Execution {outcome: 'SUCCESS'})\n      -[:HAS_OBSERVATION]->(o:Observation)-[:OF_PROPERTY]->(p:Property)\nWHERE p.id IN $pids AND o.value IS NOT NULL\nWITH e, p, count(DISTINCT o.value) AS nv, collect(DISTINCT o.value) AS vals,\n     collect(DISTINCT o.type) AS types, collect(DISTINCT o.unit) AS units\nWHERE nv = 1 AND size(types) = 1 AND size(units) <= 1\nWITH p.id AS pid, types[0] AS type, units[0] AS unit, e, vals[0] AS v\nRETURN pid, type, unit, count(DISTINCT e) AS n_exec, count(v) AS n_obs,\n       min(v) AS vmin, max(v) AS vmax, collect(DISTINCT v) AS seen, collect(DISTINCT e.id) AS evidence\nORDER BY pid, type, unit",
+      "params": {
+        "pv": "pv1",
+        "pids": [
+          "ca.load",
+          "cb.mode",
+          "cc.temp",
+          "cd.state"
+        ]
+      },
+      "rows": [
+        {
+          "pid": "ca.load",
+          "type": "float",
+          "unit": "W",
+          "n_exec": 2,
+          "n_obs": 2,
+          "vmin": 10.0,
+          "vmax": 20.0,
+          "seen": [
+            20.0,
+            10.0
+          ],
+          "evidence": [
+            "e2",
+            "e1"
+          ]
+        },
+        {
+          "pid": "ca.load",
+          "type": "float",
+          "unit": "kW",
+          "n_exec": 1,
+          "n_obs": 1,
+          "vmin": 40.0,
+          "vmax": 40.0,
+          "seen": [
+            40.0
+          ],
+          "evidence": [
+            "e7"
+          ]
+        },
+        {
+          "pid": "cb.mode",
+          "type": "category",
+          "unit": null,
+          "n_exec": 4,
+          "n_obs": 4,
+          "vmin": "auto",
+          "vmax": "eco",
+          "seen": [
+            "eco",
+            "auto"
+          ],
+          "evidence": [
+            "e4",
+            "e3",
+            "e2",
+            "e1"
+          ]
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.00102
+    },
+    {
+      "name": "history_stats_pv2",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_EXECUTION]->(e:Execution {outcome: 'SUCCESS'})\n      -[:HAS_OBSERVATION]->(o:Observation)-[:OF_PROPERTY]->(p:Property)\nWHERE p.id IN $pids AND o.value IS NOT NULL\nWITH e, p, count(DISTINCT o.value) AS nv, collect(DISTINCT o.value) AS vals,\n     collect(DISTINCT o.type) AS types, collect(DISTINCT o.unit) AS units\nWHERE nv = 1 AND size(types) = 1 AND size(units) <= 1\nWITH p.id AS pid, types[0] AS type, units[0] AS unit, e, vals[0] AS v\nRETURN pid, type, unit, count(DISTINCT e) AS n_exec, count(v) AS n_obs,\n       min(v) AS vmin, max(v) AS vmax, collect(DISTINCT v) AS seen, collect(DISTINCT e.id) AS evidence\nORDER BY pid, type, unit",
+      "params": {
+        "pv": "pv2",
+        "pids": [
+          "ca.load",
+          "cb.mode",
+          "cc.temp",
+          "cd.state"
+        ]
+      },
+      "rows": [
+        {
+          "pid": "ca.load",
+          "type": "float",
+          "unit": "W",
+          "n_exec": 1,
+          "n_obs": 1,
+          "vmin": 95.0,
+          "vmax": 95.0,
+          "seen": [
+            95.0
+          ],
+          "evidence": [
+            "e6"
+          ]
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000466
+    },
+    {
+      "name": "conflict_count_pv1",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_EXECUTION]->(e:Execution {outcome: 'SUCCESS'})\n      -[:HAS_OBSERVATION]->(o:Observation)-[:OF_PROPERTY]->(p:Property)\nWHERE p.id IN $pids AND o.value IS NOT NULL\nWITH e, p, count(DISTINCT o.value) AS nv\nWHERE nv > 1\nRETURN p.id AS pid, count(e) AS n_conflict\nORDER BY pid",
+      "params": {
+        "pv": "pv1",
+        "pids": [
+          "ca.load",
+          "cb.mode",
+          "cc.temp",
+          "cd.state"
+        ]
+      },
+      "rows": [
+        {
+          "pid": "ca.load",
+          "n_conflict": 1
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000798
+    },
+    {
+      "name": "contract_reads_pv1",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(:ContractVersion)-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "pv": "pv1"
+      },
+      "rows": [
+        {
+          "pid": "ca.load"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000495
+    },
+    {
+      "name": "c_with_where_after_agg",
+      "note": "",
+      "query": "MATCH (e:Execution)-[:HAS_OBSERVATION]->(o:Observation) WITH e, count(o) AS n WHERE n > 1 RETURN e.id AS id, n ORDER BY id",
+      "params": null,
+      "rows": [
+        {
+          "id": "e1",
+          "n": 3
+        },
+        {
+          "id": "e2",
+          "n": 2
+        },
+        {
+          "id": "e3",
+          "n": 3
+        },
+        {
+          "id": "e4",
+          "n": 2
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000578
+    },
+    {
+      "name": "c_size",
+      "note": "",
+      "query": "MATCH (e:Execution) WITH collect(e.id) AS ids RETURN size(ids) AS n",
+      "params": null,
+      "rows": [
+        {
+          "n": 7
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000258
+    },
+    {
+      "name": "c_list_index",
+      "note": "collect order not guaranteed; checks syntax only",
+      "query": "MATCH (e:Execution) WITH collect(e.id) AS ids RETURN ids[0] AS first_id, size(ids) AS n",
+      "params": null,
+      "rows": [
+        {
+          "first_id": "e1",
+          "n": 7
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000169
+    },
+    {
+      "name": "c_list_index_empty",
+      "note": "",
+      "query": "MATCH (e:Execution {id: 'none'}) WITH collect(e.id) AS ids RETURN ids[0] AS first_id",
+      "params": null,
+      "rows": [
+        {
+          "first_id": null
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000148
+    },
+    {
+      "name": "c_not_in",
+      "note": "",
+      "query": "MATCH (e:Execution) WHERE NOT e.id IN $xs RETURN e.id AS id ORDER BY id",
+      "params": {
+        "xs": [
+          "e1",
+          "e2"
+        ]
+      },
+      "rows": [
+        {
+          "id": "e3"
+        },
+        {
+          "id": "e4"
+        },
+        {
+          "id": "e5"
+        },
+        {
+          "id": "e6"
+        },
+        {
+          "id": "e7"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000191
+    },
+    {
+      "name": "c_count_distinct",
+      "note": "",
+      "query": "MATCH (o:Observation) RETURN count(DISTINCT o.value) AS n, count(o) AS m",
+      "params": null,
+      "rows": [
+        {
+          "n": 9,
+          "m": 13
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000155
+    },
+    {
+      "name": "c_min_max_num",
+      "note": "",
+      "query": "MATCH (o:Observation {type: 'float'}) WHERE o.value IS NOT NULL RETURN min(o.value) AS lo, max(o.value) AS hi",
+      "params": null,
+      "rows": [
+        {
+          "lo": 10.0,
+          "hi": 99.0
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000314
+    },
+    {
+      "name": "c_min_max_str",
+      "note": "",
+      "query": "MATCH (o:Observation {type: 'category'}) RETURN min(o.value) AS lo, max(o.value) AS hi",
+      "params": null,
+      "rows": [
+        {
+          "lo": "auto",
+          "hi": "eco"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000182
+    },
+    {
+      "name": "c_collect_distinct",
+      "note": "",
+      "query": "MATCH (o:Observation {type: 'category'}) RETURN collect(DISTINCT o.value) AS vals",
+      "params": null,
+      "rows": [
+        {
+          "vals": [
+            "auto",
+            "eco"
+          ]
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000475
+    },
+    {
+      "name": "c_unwind_create",
+      "note": "",
+      "query": "UNWIND $rows AS r CREATE (:Tmp {id: r.id, v: r.v})",
+      "params": {
+        "rows": [
+          {
+            "id": "t1",
+            "v": 1
+          },
+          {
+            "id": "t2",
+            "v": null
+          }
+        ]
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.002242
+    },
+    {
+      "name": "c_unwind_readback",
+      "note": "",
+      "query": "MATCH (t:Tmp) RETURN t.id AS id, t.v AS v ORDER BY id",
+      "params": null,
+      "rows": [
+        {
+          "id": "t1",
+          "v": 1
+        },
+        {
+          "id": "t2",
+          "v": null
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000476
+    },
+    {
+      "name": "c_null_unit_group",
+      "note": "null unit as grouping key",
+      "query": "MATCH (o:Observation) WHERE o.value IS NOT NULL RETURN o.type AS type, o.unit AS unit, count(o) AS n ORDER BY type, unit",
+      "params": null,
+      "rows": [
+        {
+          "type": "category",
+          "unit": null,
+          "n": 4
+        },
+        {
+          "type": "float",
+          "unit": "W",
+          "n": 7
+        },
+        {
+          "type": "float",
+          "unit": "kW",
+          "n": 1
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000497
+    },
+    {
+      "name": "c_collect_distinct_null_unit",
+      "note": "",
+      "query": "MATCH (o:Observation {type: 'category'}) WITH collect(DISTINCT o.unit) AS u RETURN u, size(u) AS n",
+      "params": null,
+      "rows": [
+        {
+          "u": [],
+          "n": 0
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000843
+    },
+    {
+      "name": "c_bool_vs_int_distinct",
+      "note": "mixed-kind distinctness",
+      "query": "UNWIND [true, 1, 1.0, 'x'] AS v RETURN collect(DISTINCT v) AS vals, count(DISTINCT v) AS n",
+      "params": null,
+      "rows": [
+        {
+          "vals": [
+            true,
+            1,
+            "x"
+          ],
+          "n": 3
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000342
+    },
+    {
+      "name": "c_mixed_minmax",
+      "note": "",
+      "query": "UNWIND [1, 2.5, 10] AS v RETURN min(v) AS lo, max(v) AS hi",
+      "params": null,
+      "rows": [
+        {
+          "lo": 1,
+          "hi": 10
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000259
+    },
+    {
+      "name": "c_closure_order_tiebreak",
+      "note": "diamond: expect ca,cb,cd first",
+      "query": "MATCH p=(:Component {id:'ca'})-[:DEPENDS_ON*0..50]->(c:Component {id:'cd'}) WITH p ORDER BY length(p), [n IN nodes(p) | n.id] RETURN [n IN nodes(p) | n.id] AS ids",
+      "params": null,
+      "rows": [
+        {
+          "ids": [
+            "ca",
+            "cb",
+            "cd"
+          ]
+        },
+        {
+          "ids": [
+            "ca",
+            "cc",
+            "cd"
+          ]
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000438
+    },
+    {
+      "name": "c_unread_scoped_ok",
+      "note": "pv2 has no contract: expect empty",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(:ContractVersion)-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "pv": "pv2"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.00021
+    },
+    {
+      "name": "fb_conflict_pairs",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_EXECUTION]->(e:Execution {outcome:'SUCCESS'})-[:HAS_OBSERVATION]->(o:Observation)-[:OF_PROPERTY]->(p:Property) WHERE p.id IN $pids AND o.value IS NOT NULL WITH e, p, count(DISTINCT o.value) AS nv WHERE nv > 1 RETURN e.id + '|' + p.id AS pair ORDER BY pair",
+      "params": {
+        "pv": "pv1",
+        "pids": [
+          "ca.load",
+          "cb.mode",
+          "cc.temp",
+          "cd.state"
+        ]
+      },
+      "rows": [
+        {
+          "pair": "e3|ca.load"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000502
+    },
+    {
+      "name": "mem_create",
+      "note": "",
+      "query": "CREATE (:A {id: 'x'})",
+      "params": null,
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000397
+    },
+    {
+      "name": "mem_read",
+      "note": "",
+      "query": "MATCH (a:A) RETURN a.id AS id",
+      "params": null,
+      "rows": [
+        {
+          "id": "x"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.0002
+    },
+    {
+      "name": "mem_second_instance_isolated",
+      "note": "expect 0: separate in-memory stores",
+      "query": "MATCH (a:A) RETURN count(a) AS n",
+      "params": null,
+      "rows": [
+        {
+          "n": 0
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000273
+    }
+  ]
+}
