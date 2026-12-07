@@ -1,0 +1,11 @@
+Fixture hash comparison: previous manifest (a5eef67 export, results/m1/superseded_pre_freeze/manifest_reproducible.json) vs new (6e8a5b9 freezing commit, results/m1/manifest_reproducible.json)
+Method: hashes from manifests only; no label or private file was opened.
+file_hashes: old 134, new 147
+Sampling content identical: attempt_counts, corruption, evaluation_state_counts, failure_counts, shortfall_flags, success_counts, stream_seeds
+Other reproducible keys differing: input_commit, prereg_hash, source_hashes, file_categories; naming_projection is new (absent in old)
+CHANGED (expected, id projection): 12 t*/evaluation.json, 24 t*/history_procedure_N.json, 24 t*/history_procedure_N_sparse.json, 24 t*/topology_view_N.json
+CHANGED private counterexample files (4): private/counterexamples/{duplicates_conflicts,mixed_regime,unknown_version}/expectation.json, private/counterexamples/holdouts/labels.json
+IDENTICAL: 12 private/t*/labels.json, 12 private/t*/true_topology.json, 12 private/t*/corruption.json; private/counterexamples/{empty_closure,missing_edge,zero_relevant_property}/expectation.json
+ADDED (20): counterexamples/cx01/evaluation.json, cx02/evaluation.json, cx03/evaluation.json, cx03/history.json, cx04/topology.json, cx06/history.json, cx07/topology.json; private/counterexamples/cx_map.json; private/t4101..t4112/id_map.json (12)
+REMOVED (7): counterexamples/{duplicates_conflicts/history,empty_closure/topology,holdouts/evaluation,missing_edge/topology,mixed_regime/evaluation,mixed_regime/history,unknown_version/evaluation}.json
+FLAG: the private counterexample expectation/labels files above changed content although private labels were expected identical; likely id projection of counterexample ids, not verified (label files were not opened).

@@ -244,7 +244,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - Do not edit `docs/PREREG.md` or `docs/EXPERIMENT_PROTOCOL.md` after this task and before 11.1 completes. If either changes later, rerun 11.1 and 11.2
     - _Requirements: 2.12, 2.14, 3.8, 3.15, 5.9, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.12, 9.13, 9.14, 9.15, 9.16, 9.17, 9.18, 9.19, 9.20, 9.21, 9.22, 9.23, 9.27, 9.28, 9.29_
 
-  - [x] 11.1 Run generation and the full test suite with raw output
+  - [-] 11.1 Run generation and the full test suite with raw output
     - Run `python -m opsmem.fixtures generate --out fixtures/m1` then `verify --out fixtures/m1`, and `python -m pytest tests/ -v`. Save raw output and exit codes to `results/m1/generate_output.txt`, `results/m1/verify_output.txt`, `results/m1/pytest_output.txt`, `results/m1/pytest_exit_code.txt`
     - Do not open the Label_File for any purpose other than validation and hashing. If a test fails, fix the code, not the test, and log the failure and fix
     - If any source, schema or PREREG file changes after this run, rerun this task so the manifest hashes are current
@@ -257,7 +257,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - _Requirements: 7.8, 7.9, 7.10, 8.16_
 
 - [x] 12. Documents, review package and report
-  - [-] 12.1 Confirm PREREG draft state and manifest hash currency
+  - [x] 12.1 Confirm PREREG draft state and manifest hash currency
     - Confirm `docs/PREREG.md` still reads DRAFT and unfrozen, and that its hash in `results/m1/manifest_reproducible.json` equals the current file hash. Record the result in `results/m1/prereg_hash_check.txt`. If it differs, rerun 11.1 and 11.2
     - _Requirements: 7.7, 9.27_
 

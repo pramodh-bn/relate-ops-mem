@@ -1,15 +1,14 @@
-PREREG hash check (post-Codex-fix, hash refresh), HEAD a5eef6749690eaa519d5d88638010e249bae1b61, branch feature/m1-codex-fixes
+PREREG hash check (final evidence run), HEAD 6e8a5b9d1bba220b9031f8fa1df8fef0faa17173, branch feature/m1-naming-leaks
 Hash rule: opsmem.fixtures.manifest.hash_source_file (sha256, CRLF normalized to LF)
-DRAFT confirmation (docs/PREREG.md):
-- Line 1: '# Preregistration — DRAFT, NOT YET FROZEN'
-- Line 3 starts: '**Status: DRAFT.** N'
-- Freeze checklist: 7 items, 0 checked, 7 unchecked (lines [229, 230, 231, 232, 233, 234, 235])
-- 'Status: FROZEN' claims: []
-results/m1/manifest_reproducible.json prereg_hash: manifest=6e3a2396c46568c201993117d5eeaa4523e712ccbe9c3d5b43ee7dcdbd26d3cb current=6e3a2396c46568c201993117d5eeaa4523e712ccbe9c3d5b43ee7dcdbd26d3cb MATCH
+FROZEN confirmation (docs/PREREG.md):
+- Line 1: '# Preregistration — FROZEN'
+- Line 3 starts: '**Status: FROZEN.** '
+- Freeze checklist: 7 items, 7 checked (lines [242, 243, 244, 245, 246, 247, 248]), 0 unchecked (lines [])
+results/m1/manifest_reproducible.json prereg_hash: manifest=42a74a722c8d153c95988a98dc455a2b2521ce1a791eb38f354a8f866292ef84 current=42a74a722c8d153c95988a98dc455a2b2521ce1a791eb38f354a8f866292ef84 MATCH
 results/m1/manifest_reproducible.json protocol_hash: manifest=d35a3a05cbc0415d6c52e213a9306a28550b3450a59ea05d71bead1c9a3e1a12 current=d35a3a05cbc0415d6c52e213a9306a28550b3450a59ea05d71bead1c9a3e1a12 MATCH
-results/m1/manifest_reproducible.json: 25 source hashes checked, mismatches=[]
-fixtures/m1/private/manifest.json prereg_hash: manifest=6e3a2396c46568c201993117d5eeaa4523e712ccbe9c3d5b43ee7dcdbd26d3cb current=6e3a2396c46568c201993117d5eeaa4523e712ccbe9c3d5b43ee7dcdbd26d3cb MATCH
+results/m1/manifest_reproducible.json: 27 source hashes checked, mismatches=[]; projection.py in source hashes: True
+fixtures/m1/private/manifest.json prereg_hash: manifest=42a74a722c8d153c95988a98dc455a2b2521ce1a791eb38f354a8f866292ef84 current=42a74a722c8d153c95988a98dc455a2b2521ce1a791eb38f354a8f866292ef84 MATCH
 fixtures/m1/private/manifest.json protocol_hash: manifest=d35a3a05cbc0415d6c52e213a9306a28550b3450a59ea05d71bead1c9a3e1a12 current=d35a3a05cbc0415d6c52e213a9306a28550b3450a59ea05d71bead1c9a3e1a12 MATCH
-fixtures/m1/private/manifest.json: 25 source hashes checked, mismatches=[]
+fixtures/m1/private/manifest.json: 27 source hashes checked, mismatches=[]; projection.py in source hashes: True
 OVERALL ALL MATCH
-RESULT: PREREG is DRAFT with 7 unchecked checklist items; prereg, protocol and all source hashes match current files.
+RESULT: PREREG is FROZEN with all 7 checklist items ticked; prereg, protocol and all source hashes match current files.
