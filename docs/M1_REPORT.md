@@ -5,15 +5,15 @@ Spec: `.kiro/specs/m1-simulator-fixtures`. Branch: `feature/m1-codex-fixes` (pos
 ## 1. Status and recommendation
 
 - **Implementation status:** complete and verified after the Codex fixes, regenerated at `a5eef67` (hash refresh after the PREREG section 15 edit). Fixtures generated (135 files, 29,535,631 bytes), `verify` exit 0, full suite 691 passed (exit code 0), regeneration identical at `f72f02f` (18/18 reproducible keys, digest match, all 134 file hashes match); at `a5eef67` all 134 file hashes are identical to the `f72f02f` run.
-- **Independent review:** performed by Codex (2026-12-06, commit `b32b41d`). Two findings, both fixed (section 7.1). **Owner acceptance of the review is still pending, and Codex has not re-checked the fixes.**
-- **M1 is not accepted.** Acceptance, the review acceptance, the PREREG freeze, the merge to `main` and the M2 decision belong to the Owner.
-- **Recommendation: CONDITIONAL GO for M2** (details in section 12). Conditions: (a) Owner accepts the Codex review, optionally after Codex re-checks the fixes, (b) Owner-approved PREREG freeze followed by a manifest refresh and hash re-verification, (c) Owner review of the naming-leak limitations in section 9.
-- **Not done:** PREREG freeze. `docs/PREREG.md` is DRAFT and not frozen (freeze checklist 0 of 7 checked, `results/m1/prereg_hash_check.txt`).
+- **Status (owner decisions, ADR-004, 2026-12-06):** PREREG frozen (`docs/PREREG.md`, freeze checklist 7 of 7; the freezing commit id is in `results/m1/freezing_commit.txt`). Codex review accepted by the owner. Naming leaks fixed in `0e48838` and reviewed by Antigravity (`results/m1/agy_review_naming_leaks.md`: MERGE-READY, 4 minor fixes applied); Codex did not re-review the id projection. Residual metadata leak accepted as a documented limitation (section 9). M1 -> M2: **GO**, decided by the owner.
+- **Numeric evidence tables (sections 1.1, 4 to 7) are to be refreshed from the freezing commit.** The figures date from `a5eef67` and predate the naming-leak fix and the freeze; the orchestrator refreshes them next.
+- **Independent review:** performed by Codex (2026-12-06, commit `b32b41d`). Two findings, both fixed (section 7.1). Owner accepted the review (ADR-004). Codex did not re-check the fixes or the id projection.
+- **Merge to `main`:** not delegated to agents; owner-controlled.
 - **Timebox:** the four-hour timebox was far exceeded in wall-clock terms (section 3).
 
 ## 1.1 Superseded pre-Codex-fix values
 
-The tables below use the regenerated values from `a5eef67` (hash refresh; fixture file hashes identical to `f72f02f`). The earlier values, from the generation at `c35cbcd` (committed in `4972dbc`), are kept only as history. Their raw files are in `results/m1/superseded_pre_codex_fixes/`.
+**To be refreshed from the freezing commit.** The tables below use the regenerated values from `a5eef67` (hash refresh; fixture file hashes identical to `f72f02f`). The earlier values, from the generation at `c35cbcd` (committed in `4972dbc`), are kept only as history. Their raw files are in `results/m1/superseded_pre_codex_fixes/`.
 
 | Item | Superseded (pre-Codex-fix) | Current (`a5eef67`) |
 |---|---|---|
@@ -75,7 +75,7 @@ Run durations that are recorded for the current state: generate 99.216 s (`gener
 | `python -m opsmem.fixtures generate --demo --out fixtures/m1_demo` | 0 | 8 files, 2,141,940 bytes, 8.704 s; no file under `fixtures/m1_demo` differs from HEAD | `demo_output.txt` |
 | `python -m opsmem.fixtures verify --out fixtures/m1_demo` | 0 | `verify OK (demo manifest)` | `demo_output.txt` |
 | Regeneration into a temp directory, compared with `fixtures/m1` | 0 (generation) | 135 files, 29,535,631 bytes, 98.047 s; IDENTICAL, 18/18 reproducible keys, digest match; see section 6 | `regeneration_check.txt` |
-| PREREG hash check | verify exit 0 | all hashes match, PREREG DRAFT | `prereg_hash_check.txt` |
+| PREREG hash check | verify exit 0 | all hashes match, PREREG DRAFT at that time (to be refreshed) | `prereg_hash_check.txt` |
 | History byte-identity check, seeds 4101 to 4112 | n/a | IDENTICAL for all 12 seeds | `history_byte_identity.txt` |
 
 The earlier 690-passed run had an inferred exit code. The 691-passed run records `EXIT_CODE=0`, so that limitation does not apply to the final suite.
@@ -97,7 +97,7 @@ Tests (`tests/`):
 
 Documents and evidence:
 
-- `docs/PREREG.md` (DRAFT), `docs/M1_REVIEW_CHECKLIST.md`, `docs/M1_REPORT.md`, `docs/JOURNAL.md` entries, `docs/DECISION_RECORD.md` ADR-002 and ADR-003
+- `docs/PREREG.md` (FROZEN), `docs/M1_REVIEW_CHECKLIST.md`, `docs/M1_REPORT.md`, `docs/JOURNAL.md` entries, `docs/DECISION_RECORD.md` ADR-002 and ADR-003
 - `results/m1/*` (including `review_bundle/`, 28 files: 27 hashed (23 source/schema files, `docs/PREREG.md`, `docs/M1_REVIEW_CHECKLIST.md`, `docs/JOURNAL.md`, `tests/unit/test_import_isolation.py`) plus README)
 - `fixtures/m1_demo/` (committed demo, 8 files, detector-visible only)
 - `fixtures/m1/` (135 files, git-ignored; full set including `private/`)
@@ -189,7 +189,7 @@ Reviewer: Codex. Date: 2026-12-06. Commit reviewed: `b32b41d`. Findings and verd
 
 B7: the reviewer found no detector-driven selection in the code, but states that the claim that no distribution was ever tuned to detector behavior is **not independently verifiable** historically from the snapshot.
 
-Status: **Owner acceptance of the review is pending. Codex has not verified the fixes** (it reviewed `b32b41d`; the fixes are in `f72f02f`). The mixed-regime change is recorded in `results/m1/deviations.txt` (2026-12-06, "owner requested") and PREREG section 17, item 7.
+Status: **Owner accepted the review (ADR-004). Codex has not verified the fixes or the id projection** (it reviewed `b32b41d`; the fixes are in `f72f02f`). The mixed-regime change is recorded in `results/m1/deviations.txt` (2026-12-06, "owner requested") and PREREG section 17, item 7.
 
 ## 8. Deviations
 
@@ -253,10 +253,9 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 - **Synthetic laws.** The oracle laws (OVERLOAD, THERMAL_FAILURE, VERSION_INCOMPATIBLE) are synthetic and not equipment specifications.
 - **Small graphs, coarse corruption.** Topologies have E = 4 to 8 edges. Achieved rates (0.25 to 0.40 removal, 0.0 to 0.20 addition) differ from the nominal 30% and 10%, and three topologies have no added edges.
 - **THERMAL_FAILURE never occurs in history.** History temperature is drawn from `TEMPERATURE_RANGE_C = (18, 35)` in `src/opsmem/fixtures/generator.py`, and the failure law is `temperature_c > 40`, so generated history never exercises it. Drift states (`DRIFT_TEMPERATURE_RANGE_C = (18, 45)`) do.
-- **Possible naming leak in property ids.** Property ids carry role-like suffixes. This was flagged in the 4.7 work and not fixed. Requires Owner review.
-- **Counterexample fixture_ids contain category words.** The counterexample fixtures are detector-visible and their fixture_ids and directory names (for example `duplicates_conflicts`, `empty_closure`, `holdouts`, `mixed_regime`, `unknown_version`, `missing_edge`) name the category.
+- **Residual metadata leak (accepted by the owner, ADR-004).** Units W and C appear only on relevant properties, type `category` only on the component version property, and the Shared PSU owns only relevant properties. Rationale: the registered detector applies one uniform rule to every reachable property and never selects or weights by unit, type or ownership. PREREG rule: M2 detector code must not select, filter or weight properties by unit, type or ownership.
 - **Historical tuning claim.** Codex could not independently verify that no distribution was tuned to detector behavior (B7, section 7.1).
-- **Codex has not re-checked the fixes.** The review covers `b32b41d`, not `f72f02f`.
+- **Codex did not re-review the id projection.** The naming-leak fix (`0e48838`) was reviewed by Antigravity only. Codex's review covers `b32b41d`, not the fixes in `f72f02f` or the projection.
 - **Mixed-regime FAMILIAR verdict is an expectation.** It is to be verified against the real detector in M2.
 - **Earlier pytest exit code was inferred.** This applies only to the superseded 690-passed run (section 4); the final 691-passed run has `EXIT_CODE=0`.
 - **Owner-run suite not captured.** The Owner's native-terminal pass has no raw output and no confirmed count.
@@ -264,7 +263,7 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 - **Selection bias not quantified.** Only counts are recorded (section 6).
 - **Observed mask rate not recorded.**
 - **`design.md` is stale** in several places listed in section 8.2 (items 1, 3, 5, 6, 8).
-- **Manifest dependence on commit.** `input_commit` is `a5eef67`; it was refreshed from `f72f02f` to `a5eef67` after the PREREG section 15 edit was committed. Any later edit to a hashed input, including `docs/PREREG.md`, requires regeneration and a hash re-check.
+- **Manifest dependence on commit.** The manifest is to be refreshed from the freezing commit (the `a5eef67` values in this report are superseded). Any later edit to a hashed input, including `docs/PREREG.md`, requires regeneration and a hash re-check.
 - **Generator strictness.** `generate` refuses a target directory that is non-empty and has no manifest, including one holding only an empty directory. The journal raised, and did not act on, whether to relax this.
 - **Platform.** Windows only; Linux reproducibility is deferred (ADR-002).
 
@@ -272,34 +271,29 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 
 | Item | Status |
 |---|---|
-| Independent Codex review of the oracle and generator | **Performed** (Codex, 2026-12-06, commit `b32b41d`); findings in `docs/M1_CODEX_REVIEW.md`; both fixed in `f72f02f`. **Owner acceptance pending.** Optional Codex re-check of the fixes: not done. |
-| `docs/PREREG.md` freeze | **DRAFT, not frozen.** Freeze checklist 0 of 7 checked. Needs Owner approval. |
-| Manifest refresh after review and freeze | After the independent review and an Owner-approved freeze (outside M1), the manifest must be refreshed and all hashes re-verified. Done once at `a5eef67`, after the PREREG section 15 edit was committed: `prereg_hash` is now `6e3a2396...` (was `a2c8a299...`), `protocol_hash` is unchanged (`d35a3a05...`), and all hashes match the current files (`prereg_hash_check.txt`). The same refresh is needed after any freeze. |
-| Naming-leak limitations (section 9) | Open; Owner decision. |
-| Merge to `main` | Not delegated; open. |
-| M1 acceptance and M2 go/no-go | Open. No M2 work has started. |
+| Independent Codex review of the oracle and generator | Performed (Codex, 2026-12-06, `b32b41d`); owner accepted (ADR-004). Codex did not re-review the fixes in `f72f02f` or the id projection. |
+| `docs/PREREG.md` freeze | **FROZEN** (owner approved, ADR-004; checklist 7 of 7). Freezing commit id: `results/m1/freezing_commit.txt`. |
+| Manifest refresh and numeric tables | To be refreshed from the freezing commit (orchestrator, next). |
+| Merge to `main` | Not delegated; owner-controlled. |
+| M1 -> M2 go/no-go | **GO**, decided by the owner. |
 | Approval record for the label-schema regime move and for deviations marked "orchestrator approved" | Open. |
-| Commit state | Codex review in `f778cd4`, fixes in `f72f02f` on `feature/m1-codex-fixes`; the PREREG section 15 edit is committed in `a5eef67`. The hash-refreshed `results/m1/` files and this report update are committed in `930409e`, following `a5eef67`. |
 
 ## 11. Cost, hardware and secrets
 
 No network cost, paid service, hardware or real infrastructure was used. No secrets were recorded in this report or in `results/m1`. Antigravity quota use (PR reviews under ADR-003) counts as free-tier usage within the Owner's account.
 
-## 12. Recommendation for M2: CONDITIONAL GO
+## 12. Recommendation for M2: GO (owner decision)
 
-Evidence for GO:
+The owner decided GO (ADR-004). Evidence figures below are from `a5eef67` and are to be refreshed from the freezing commit.
+
+Evidence:
 
 - 12 topologies generated with 30 successes per procedure each and no shortfall; 2,400 evaluation states.
-- `verify` exit 0 at `a5eef67`; regeneration at `f72f02f` was identical (18/18 reproducible keys, digest match, all 134 file hashes), and the `a5eef67` file hashes equal those of `f72f02f`.
-- Full suite 691 passed, `EXIT_CODE=0` (the earlier 44 errors were sandbox permission errors).
-- Independent Codex review performed; both findings fixed.
+- `verify` exit 0 at `a5eef67`; regeneration at `f72f02f` was identical (18/18 reproducible keys, digest match, all 134 file hashes).
+- Full suite 691 passed, `EXIT_CODE=0` at that commit.
+- Independent Codex review performed and accepted; both findings fixed.
+- Naming leaks fixed (`0e48838`) and reviewed by Antigravity; Codex did not re-review. Residual metadata leak accepted (section 9).
 - Oracle and detector are separate; leakage, isolation and import-isolation tests pass.
-- PREREG hashes in both manifests matched the draft at the post-Codex-fix check; PREREG status is honestly DRAFT.
+- PREREG is FROZEN.
 
-Conditions that keep this from being an unconditional GO:
-
-1. **(a) Codex review acceptance.** The Owner must accept the review and its fixes. Optionally Codex re-checks the fixes at `f72f02f` (not done). The mixed-regime FAMILIAR expectation must be verified in M2.
-2. **(b) PREREG freeze.** PREREG is DRAFT. After the Owner approves a freeze, refresh the manifest and re-verify all hashes.
-3. **(c) Naming-leak limitations.** Owner review is needed of the role-like property-id suffixes and category words in counterexample fixture_ids (section 9).
-
-Not a condition but noted: the wall-clock span far exceeded the timebox, the B7 tuning claim is not independently verifiable, and several `design.md` sections are stale. Stop here for the Owner. Do not start M2.
+Not a condition but noted: the wall-clock span far exceeded the timebox, the B7 tuning claim is not independently verifiable, and several `design.md` sections are stale. M2 may start under the owner's GO.

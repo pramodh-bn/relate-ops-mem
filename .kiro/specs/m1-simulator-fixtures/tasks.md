@@ -209,7 +209,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - Support a `--demo` option that generates only one Topology and only the detector-visible files (no `private/` directory) for `fixtures/m1_demo/`
     - _Requirements: 7.3, 7.9, 7.10, 7.12_
 
-  - [-] 9.3 Write detector isolation and leakage tests
+  - [x] 9.3 Write detector isolation and leakage tests
     - Create `tests/unit/test_detector_isolation.py` (passes vacuously while `src/opsmem/detector` is absent; include a negative self-test) and `tests/unit/test_leakage.py`
     - Allowed in detector-visible History_Fixtures: historical Execution outcomes, because history is what a detector learns from. Test that every history record has its outcome and that it equals the Oracle's judgment
     - Prohibited in every detector-visible file: held-out evaluation outcomes and labels, Oracle_Records, Private_Mapping entries, relevance flags, relevant-property closures, removed or added corruption edges, corruption references, and original values of masked observations. Test each prohibition against the evaluation fixtures, topology files and counterexample files (outcome keys are checked only in evaluation and topology files, not history)
@@ -257,7 +257,7 @@ Test sub-tasks are required (not marked `*`) because the Owner requires the Test
     - _Requirements: 7.8, 7.9, 7.10, 8.16_
 
 - [x] 12. Documents, review package and report
-  - [x] 12.1 Confirm PREREG draft state and manifest hash currency
+  - [-] 12.1 Confirm PREREG draft state and manifest hash currency
     - Confirm `docs/PREREG.md` still reads DRAFT and unfrozen, and that its hash in `results/m1/manifest_reproducible.json` equals the current file hash. Record the result in `results/m1/prereg_hash_check.txt`. If it differs, rerun 11.1 and 11.2
     - _Requirements: 7.7, 9.27_
 

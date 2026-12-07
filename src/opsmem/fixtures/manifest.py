@@ -94,6 +94,7 @@ SOURCE_MODULES_HASHED = (
     "src/opsmem/fixtures/counterexamples.py",
     "src/opsmem/fixtures/streams.py",
     "src/opsmem/fixtures/io.py",
+    "src/opsmem/fixtures/projection.py",
     "src/opsmem/fixtures/cli.py",
     "src/opsmem/fixtures/__main__.py",
 )

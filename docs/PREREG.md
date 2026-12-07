@@ -1,6 +1,8 @@
-# Preregistration — DRAFT, NOT YET FROZEN
+# Preregistration — FROZEN
 
-**Status: DRAFT.** Nothing in this document is FROZEN. No M1 document may mark it FROZEN until the generator and Oracle are complete, the integrity checks pass, the Independent_Reviewer's written findings exist in the repository, and the Owner has approved in writing (Requirement 9.23). If the Owner has not approved the freeze, this file stays DRAFT and M1 is recorded as not complete (Requirement 9.27).
+**Status: FROZEN.** The conditions for freezing are met: the generator and Oracle are complete, the integrity checks pass, the Independent_Reviewer's written findings exist in the repository, and the Owner has approved in writing (Requirement 9.23).
+
+**Freeze record.** Date: 2026-12-06. Approval: owner approved (ADR-004). The freezing commit id is recorded separately in `results/m1/freezing_commit.txt`, never inside this file or the manifest. After the freeze, any deviation is reported separately as exploratory (see section 13).
 
 After M0, before the production detector: owner and implementer review and commit this file plus the generator, the Oracle and the fixture manifest hashes. Record the freezing commit ID externally in `results/m1/` and in the M1 report; it is never embedded in the Fixture_Manifest. Values below are taken from the implemented M1 source (`src/opsmem/fixtures/streams.py`, `generator.py`, `corruption.py`, `masking.py`, `h0.py`, `counterexamples.py`, `src/opsmem/simulator/*`). They are proposed, not executed against any detector, and not optimized.
 
@@ -205,10 +207,11 @@ n_min = 20; freshness = 60 simulated seconds; exact version partition; numeric i
   - Every property that is not a contract input gets the opaque id `<topology_id>-pNN` (`t4101-p01`..`t4101-p22`). Numbers are assigned in ascending order of `sha256(internal_property_id)` (hex of the UTF-8 bytes), so the number reveals neither role nor generation order.
   - Contract inputs (availability, maintenance, permission) keep their readable internal ids `<target_component_id>-<name>`: the contract declares what it reads, and the component in the id is the procedure target, which `procedure_targets` already shows. They are not renumbered, so each Topology has 22 opaque ids and 6 readable contract-input ids.
   - Lists keyed by `property_id` (`property_ownership`, observations) are sorted by the visible id, so list order does not follow internal (role) order. The same id is used in the topology, history and evaluation files of one Topology, so H0 matching by identical id and Relate loading work unchanged.
-  - The internal-to-visible map is private (`private/<topology_id>/id_map.json`, schema `id_map.schema.json`) and is recorded in the manifest (`naming_projection`: scheme, id map files, counterexample map file).
+  - The internal-to-visible map is private (`private/<topology_id>/id_map.json`, schema `id_map.schema.json`) and is recorded in the manifest (`naming_projection`: scheme, id map files, counterexample map file, counterexample ids).
   - Counterexample visible parts use `cx01`..`cx07`, numbered by ascending `sha256(fixture name)` (a fixed order that encodes neither category nor definition order). Fixture ids are `<topology_id>-cxNN-<kind>` (`-evaluation`, `-history`, `-topology`); state ids `<topology_id>-procedure_1-cxNN-sMMM`; execution ids `<topology_id>-procedure_1-cxNN-xMM`. Component ids, procedure ids and procedure version ids are unchanged. File names `evaluation.json`, `history.json` and `topology.json` name the data kind, not the category.
   - No detector-visible id, fixture_id, path or file name contains a role suffix, relevance word or category word (load, capacity, temperature, version, vibration, unrelated, holdout, mixed, regime, missing, edge, empty, closure, unknown, duplicate, conflict, corrupt); `tests/unit/test_leakage.py` checks this.
-  - Known residual structural cues (not names; reported to the Owner, not changed): property `type` and `unit` (only the relevant properties use unit W or C or type category), and ownership (only the Shared PSU owns properties, and all of them are relevant; each target owns 13 properties). Units were not changed.
+  - Accepted limitation (d), residual metadata leak (not names; owner accepted as a documented limitation, ADR-004 closing decisions): units W and C appear only on relevant properties, type `category` appears only on the component version property, and the Shared PSU owns only relevant properties. Units were not changed. Rationale: the registered detector applies one uniform rule to every reachable property and never selects or weights by unit, type or ownership. Units are realistic observed metadata, and ownership and reachability are the graph structure Relate legitimately traverses.
+  - Rule: M2 detector code must not select, filter or weight properties by unit, type or ownership.
 - Neutral topology names. The two detector-visible topology files per Topology are named `topology_view_1.json` and `topology_view_2.json`, with fixture_id suffixes `-topology-view-1` and `-topology-view-2`. One holds the true edges and one holds the Corrupted_Observed_Graph; neither name reveals which. The slot of the true-edge file is fixed per Topology by seed parity (even seed: view 1; odd seed: view 2), so the assignment is deterministic and alternates across Topologies. The assignment is recorded only in the private corruption specification (`clean_view_file`, `corrupted_view_file`). No detector-visible file name or fixture_id contains "corrupt". Private files may keep descriptive names.
 - The Private_Mapping binds simulator inputs to the True_Topology: it maps each procedure target and the true dependency edges to the identified load, capacity, temperature and component-version properties the Oracle consumes. Both procedures resolve to the same identifiers for the Shared_PSU_Property. Changing only the Observed_Graph or the Corrupted_Observed_Graph cannot change an Oracle outcome.
 - Evaluation observations are later than every history observation and action timestamp in the same Topology.
@@ -216,11 +219,11 @@ n_min = 20; freshness = 60 simulated seconds; exact version partition; numeric i
 
 ## 15. Independent review
 
-Codex is named as the Independent_Reviewer of the Oracle and the generator. **The independent review was performed by Codex (2026-12-06, commit `b32b41d`); its written findings are in `docs/M1_CODEX_REVIEW.md`** (two findings, both fixed in the repository; Codex has not re-checked the fixes). Owner acceptance of the review is pending, and the PREREG freeze still requires Owner approval. This document remains DRAFT. The review package covers the failure laws, strict and inclusive boundaries, precedence, draw values, version rules, stream independence and the absence of detector imports.
+Codex is named as the Independent_Reviewer of the Oracle and the generator. **The independent review was performed by Codex (2026-12-06, commit `b32b41d`); its written findings are in `docs/M1_CODEX_REVIEW.md`** (two findings, both fixed in the repository; Codex has not re-checked the fixes). The Owner accepted the review (ADR-004). The later id projection (section 14) was reviewed by Antigravity, not Codex; Codex did not re-review it. The review package covers the failure laws, strict and inclusive boundaries, precedence, draw values, version rules, stream independence and the absence of detector imports.
 
 ## 16. Freeze procedure and hash refresh
 
-Status remains DRAFT until every checklist item is complete. After the independent review and an Owner-approved freeze (neither is part of M1), the Fixture_Manifest must be refreshed and every hash re-verified, so that no stale preregistration hash remains: the manifest records the hashes of this file and of `docs/EXPERIMENT_PROTOCOL.md`, so any edit to either after generation, including the status change from DRAFT to FROZEN, requires regenerating the fixtures and re-running verification. The freezing commit identifier is recorded in `results/m1/` and in the M1 report in a later commit, never inside the manifest. This file is committed together with the generator, the Oracle and the Fixture_Manifest in a commit that precedes any commit under `src/opsmem/detector`.
+Status is FROZEN; every checklist item is complete. After the independent review and the Owner-approved freeze, the Fixture_Manifest must be refreshed and every hash re-verified, so that no stale preregistration hash remains: the manifest records the hashes of this file and of `docs/EXPERIMENT_PROTOCOL.md`, so any edit to either after generation, including the status change from DRAFT to FROZEN, requires regenerating the fixtures and re-running verification. The freezing commit identifier is recorded in `results/m1/` and in the M1 report in a later commit, never inside the manifest. This file is committed together with the generator, the Oracle and the Fixture_Manifest in a commit that precedes any commit under `src/opsmem/detector`.
 
 ## 17. Known deviations between spec text and implementation
 
@@ -231,16 +234,17 @@ Status remains DRAFT until every checklist item is complete. After the independe
 5. Detector-visible topology file names are `topology_view_1.json` and `topology_view_2.json` (section 14); earlier drafts of the spec text used `topology.json` plus a second, descriptive name. The single-topology counterexample fixtures (`missing_edge`, `empty_closure`) still use the detector-visible key `topology.json`, because each carries one topology file with no clean/corrupted pair.
 6. H0 matching coverage counts only shared properties with n > 0 (`h0.py`, `matched_properties`); the earlier definition counted all shared properties. Recorded in `results/m1/deviations.txt` (2026-12-04, orchestrator approved). Section 10.1 uses the n > 0 definition.
 7. The `mixed_regime` counterexample was rebuilt after the Codex review (2026-12-06, see `results/m1/deviations.txt` and section 8): 24 successful two-regime history executions replace the earlier three-execution history. `generate_history` now raises `HistoryLabelError` (topology seed, procedure role, attempt index) when a history label cannot be computed; sampling and history output are unchanged (`results/m1/history_byte_identity.txt`).
-8. Naming projection (ADR-004, 2026-12-06, owner approved): detector-visible property ids are opaque (`<topology_id>-pNN`) except contract inputs, and counterexample fixtures use neutral `cx01`..`cx07` ids and paths (section 14). Internal ids, sampling, labels and the true topologies are byte-identical to the fixtures generated before this change (`results/m1/naming_leak_identity.txt`). Detector-visible files, the counterexample files and the manifest change. Text elsewhere that names ids such as `t4101-psu02-load_w` or fixture names such as `holdouts` refers to internal or private names. Status stays DRAFT; the freeze and the regeneration of `fixtures/m1` are later steps.
+8. Naming projection (ADR-004, 2026-12-06, owner approved): detector-visible property ids are opaque (`<topology_id>-pNN`) except contract inputs, and counterexample fixtures use neutral `cx01`..`cx07` ids and paths (section 14). Internal ids, sampling, labels and the true topologies are byte-identical to the fixtures generated before this change (`results/m1/naming_leak_identity.txt`). Detector-visible files, the counterexample files and the manifest change. Text elsewhere that names ids such as `t4101-psu02-load_w` or fixture names such as `holdouts` refers to internal or private names.
+9. Accepted limitation (d), residual metadata leak (owner accepted, ADR-004 closing decisions): units W and C appear only on relevant properties, type `category` only on the component version property, and the Shared PSU owns only relevant properties. Rationale: the registered detector applies one uniform rule to every reachable property and never selects or weights by unit, type or ownership; units are realistic observed metadata, and ownership and reachability are the graph structure Relate legitimately traverses. Rule: M2 detector code must not select, filter or weight properties by unit, type or ownership.
 
 ## Freeze checklist
 
-- [ ] M0 accepted
-- [ ] distributions and topology exact
-- [ ] oracle independently reviewed
-- [ ] fixture hashes
-- [ ] H0 coverage
-- [ ] metrics/gate
-- [ ] owner approval
+- [x] M0 accepted: ADR-002.
+- [x] distributions and topology exact: sections 1-3 match code; see `results/m1/prereg_hash_check.txt`.
+- [x] oracle independently reviewed: `docs/M1_CODEX_REVIEW.md`, owner accepted (ADR-004). The later id projection was reviewed by Antigravity, not Codex.
+- [x] fixture hashes: Fixture_Manifest generated from the freezing commit; see `results/m1/manifest_reproducible.json`.
+- [x] H0 coverage: section 10.
+- [x] metrics/gate: sections 11-13.
+- [x] owner approval: ADR-004.
 
-Status remains DRAFT until all items are complete.
+Status is FROZEN: all items are complete.

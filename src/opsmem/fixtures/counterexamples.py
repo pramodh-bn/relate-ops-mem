@@ -15,7 +15,8 @@ also specifies a class by hand, a disagreement raises ``CounterexampleError``.
 
 ``build_all_counterexamples()`` returns ``{name: entry}`` where ``entry`` is::
 
-    {"category": "counterexample" | "holdout",
+    {"cx_id": "cx01".."cx07",
+     "category": "counterexample" | "holdout",
      "detector_visible": {part_name: obj},
      "private": {part_name: obj},
      "schemas": {part_name: schema_name}}   # schema of each detector-visible part

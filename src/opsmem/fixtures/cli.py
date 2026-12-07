@@ -75,7 +75,7 @@ from .counterexamples import (
 )
 from .generator import OracleLabelError, generate_evaluation, generate_history
 from .io import SchemaValidationError, load_schema, write_fixture
-from .projection import SCHEME as ID_SCHEME, build_id_map, id_map_file, project_visible
+from .projection import SCHEME as ID_SCHEME, ProjectionError, build_id_map, id_map_file, project_visible
 from .manifest import (
     MANIFEST_RELPATH,
     ManifestError,
@@ -516,7 +516,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return EXIT_FAIL
     except (
         DuplicateStreamSeedError, OracleLabelError, SchemaValidationError, CorruptionError,
-        CounterexampleError, ManifestError, OSError, ValueError,
+        CounterexampleError, ManifestError, ProjectionError, OSError, ValueError,
     ) as exc:
         print(f"ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
         return EXIT_FAIL
