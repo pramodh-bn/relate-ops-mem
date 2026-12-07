@@ -487,6 +487,16 @@
         "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796661083859
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796666126728
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796666306141
       }
     ],
     "12.2 Record the journal line and the evidence index": [
@@ -494,6 +504,11 @@
         "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796661084008
+      },
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796666307661
       }
     ],
     "13. Final checkpoint - stop for the Owner's M3 result gate (about 0.1 h)": [
@@ -564,6 +579,13 @@
         "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796666126208
+      }
+    ],
+    "12. Report (about 0.5 h)": [
+      {
+        "executionId": "6067f7b5-77d1-4684-bcd3-0105c86bc71a",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796666307732
       }
     ]
   }

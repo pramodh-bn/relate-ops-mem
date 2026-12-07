@@ -168,12 +168,12 @@ Rules that apply to every task (AGENTS.md, ADR-006):
     - Commit `results/m3/scores/` and `results/m3/score_run.txt` with specific paths
     - _Requirements: 10.1, 10.2, 10.3, 10.5, 10.6, 13.7, 13.8, 14.5, 15.2, 15.4_
 
-- [ ] 12. Report (about 0.5 h)
-  - [~] 12.1 Write `docs/M3_REPORT.md`
+- [x] 12. Report (about 0.5 h)
+  - [x] 12.1 Write `docs/M3_REPORT.md`
     - Sections: status and advisory recommendation; environment and versions; commands, exit codes and elapsed times; files created or changed; test counts; gate outcome with all inputs and reasons; results tables copied from `results/m3/scores/tables.md` with raw numerators and denominators, nulls included, per Arm, Condition, seed, procedure, Regime and pooled; C-prime result; H0 coverage in both directions (observed and Oracle-relative); C_matched versus H0 on identical cases; contract verdict breakdown for Arm A; deviations and assumptions A1 to A19 as exploratory; limitations (synthetic only, no significance or generalization claim, residual metadata leak, single M2 holdout-label exposure and that holdout labels were not read in M3, Windows-only, corrupt and sparse gates descriptive); wall-clock time against the 5-hour estimate; advisory recommendation and a statement that the M3 result gate belongs to the Owner
     - Quote numbers only from files under `results/m3/`; do not interpret beyond the frozen gate; no safety, superiority or significance claim
     - _Requirements: 15.4, 15.6, 17.1, 17.2, 17.3, 17.4, 17.5, 17.6_
-  - [~] 12.2 Record the journal line and the evidence index
+  - [x] 12.2 Record the journal line and the evidence index
     - Add one line to `docs/JOURNAL.md`; list the evidence files in the report appendix; confirm the report's table values equal `metrics.json` by a small script whose output is saved to `results/m3/report_check.txt`
     - _Requirements: 17.3_
 
