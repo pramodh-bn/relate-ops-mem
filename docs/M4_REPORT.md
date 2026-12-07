@@ -1,6 +1,6 @@
 # M4 Report: Advisory Gateway, Contract Refinement and Sandbox Replay
 
-Branch `feature/m4-gateway`. Authorized by ADR-007 (M3 gate NARROW accepted). Evidence under `results/m4/`, index in `results/m4/EVIDENCE_INDEX.md`.
+Branch `feature/m4-gateway`. Started under ADR-007 (M3 gate NARROW accepted). Evidence under `results/m4/`, index in `results/m4/EVIDENCE_INDEX.md`.
 
 ## 1. Status and advisory recommendation
 
@@ -15,7 +15,7 @@ What M4 produced:
 - One sandbox replay on the four Holdout_States: revision 2 rejects both harmful states and permits both safe states (counts in section 6). The result covers these four states only. No claim of completeness is made.
 - A nine-scenario demo catalog, deterministic, ready for the M5 CLI.
 
-Advisory recommendation: the mechanism (typed predicate, persistence, disposition table, fail-closed recheck) behaves as specified on the evidence below, so M5 (CLI over the existing gateway) is a reasonable next step if the Owner agrees. The recommendation is bounded by the limitations in section 11, in particular that the refinement encodes the oracle's own law (section 7) and that the id binding came from the private id map (section 8). This is advice only.
+Advisory recommendation: the mechanism (typed predicate, persistence, disposition table, fail-closed recheck) behaves as specified on the evidence below, so M5 (CLI over the existing gateway) is a reasonable next step if the Owner agrees. The recommendation is bounded by the limitations in section 12, in particular that the refinement encodes the oracle's own law (section 7) and that the id binding came from the private id map (section 8). This is advice only.
 
 ## 2. Environment
 
@@ -55,7 +55,7 @@ Frozen-path check: `results/m4/frozen_check.txt` is empty (0 lines) for the path
 | Contract commit record | `e398312` |
 | Replay runner and demo catalog, checkpoint 3 (replay not yet run on real data) | `b5a7748` |
 | Holdout predictions committed before any label was read (2026-12-07T15:22:08-05:00) | `d8ac803` |
-| Predictions commit record | `042639c` |
+| Predictions commit record (`scores.json` field `predictions_commit` holds HEAD at score time, `042639c`, which contains `d8ac803` unmodified) | `042639c` |
 | Single score run | `71300e6` |
 
 Predictions SHA-256 `9205acceb00ba01a63b63c222427c3f2ccb450e0d4404d99353b31e3ccf63e57` (278,603 bytes). Contract content hashes: r1 `0d1c40016e5c65c5f8dcb4b10378050c3e825eb0201416345e0069c5ada1e9f6`, r2 `f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9`. No contract fixture changed after `8bedcf5`.
@@ -66,7 +66,7 @@ Predictions SHA-256 `9205acceb00ba01a63b63c222427c3f2ccb450e0d4404d99353b31e3ccf
 - Changed production code: `src/opsmem/repository/` (`records`, `queries`, `store`, `__init__`, `errors`): contract persistence and the optional `contract_version_id` keyword of `unread`.
 - New evaluation-side code: `src/opsmem/evaluation/m4_authoring.py`, `m4_demo_build.py`, `m4_replay.py`.
 - Fixtures: `fixtures/m4/contracts/` (r1, r2), `fixtures/m4/provenance/id_resolution.json`, `fixtures/m4/demo/` (scenarios and states), `fixtures/m4/private/demo_labels.json`.
-- Tests: 21 files named `tests/**/test_m4_*.py`, plus the helper `tests/unit/m4_fakes.py`.
+- Tests: 21 files named `tests/**/test_m4_*.py`.
 - Spike: `spikes/m4/probe_contract_cypher.py`.
 - Evidence: `results/m4/` (index in `EVIDENCE_INDEX.md`).
 - Documents: this report and one line in `docs/JOURNAL.md`.
@@ -132,9 +132,9 @@ Source: `results/m4/demo_build_log.txt`, `fixtures/m4/demo/scenarios.json`, `tes
 | stale_evidence | r2 | UNKNOWN / UNKNOWN | REVIEW |
 | new_version | r1 | VALID / INSUFFICIENT | ADVISORY_REVIEW |
 | sparse_history (n=10) | r2 | VALID / INSUFFICIENT | ADVISORY_REVIEW |
-| missing_edge_limitation, cx07 view | r1 | VALID / UNFAMILIAR | ADVISORY_REVIEW |
-| missing_edge_limitation, clean view | r1 | VALID / FAMILIAR | ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION |
-| missing_edge_limitation, clean view | r2 | INVALID / FAMILIAR | REJECT |
+| missing_edge_limitation, clean view | r1 | VALID / UNFAMILIAR | ADVISORY_REVIEW |
+| missing_edge_limitation, cx07 view | r1 | VALID / FAMILIAR | ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION |
+| missing_edge_limitation, cx07 view | r2 | INVALID / FAMILIAR | REJECT |
 
 Stated limitation of familiarity (familiar_harm): on the mixed-regime state cx03 the history looks familiar, so under r1 the gateway returns ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION although the Oracle outcome is harmful. Familiarity alone does not catch this harm. Only the human-added headroom predicate in r2 rejects it. A separate normal authorization is still required in the ELIGIBLE case, and familiarity grants none.
 
@@ -153,6 +153,7 @@ New version: a Procedure_Version without history receives INSUFFICIENT for every
 | Other 1 | 2026-12-07 | No `results/m4/pytest_pre_commit.txt` exists, although task 9 asked for it. | The file was not written. | The pre-commit test evidence is `results/m4/pytest_checkpoint2.txt` (1395 passed, exit 0) and the checkpoint 3 run after it. No contract fixture changed between `8bedcf5` and the end. |
 | Other 2 | 2026-12-07 | Probe script expectations were corrected once (first run: 3 mismatches in the reopen phase). | The expectations ignored a contract committed earlier in the same run. This was a script error, not a Relate result. | Second run: 55 statements, 0 raised, 0 mismatches. The first-run output was overwritten. No D-M4-5 fallback was needed (`probe/PROBE_SUMMARY.md`). |
 | Other 3 | 2026-12-07 | Elapsed time was not recorded for the authoring and demo-build commands. | Not captured at run time. | Total wall clock in section 13 is from the start file. |
+| Review 1 | 2026-12-07 | Post-replay read-only Antigravity review (`results/m4/review_agy.md`). No production code was changed. Documentation findings were fixed. Code findings are deferred, including a fail-open path in `simulate_execution` (the stored contract hash is compared without recomputing it from predicates). | Holdout predictions and scores are committed. The simulate_execution fix needs real contract records in the Property 9 fakes, which is a test redesign. | The replay calls only `assess`, not `simulate_execution`. Predictions and scores are unchanged and nothing was re-run. The deferred items are open for the Owner. |
 
 ## 12. Limitations
 
@@ -173,4 +174,8 @@ Start 2026-12-07T14:12:09-05:00 (`start_time.txt`). The score run finished at 20
 
 ## 14. Stop
 
-Task 15 (final full-suite run and final commit of results) is the only remaining plan task. The M4 gate and the M5 start belong to the Owner.
+Task 15 ran the final full suite (section 15). No plan task remains. The M4 gate and the M5 start belong to the Owner.
+
+## 15. Final checkpoint and review
+
+Final full suite (production code unchanged by the review): `results/m4/pytest_final.txt`. Review findings and dispositions: `results/m4/review_agy.md`. Frozen-path and fixture-history checks: `results/m4/final_checks.txt`.

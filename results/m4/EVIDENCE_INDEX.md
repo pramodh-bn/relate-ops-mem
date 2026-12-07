@@ -13,6 +13,9 @@ Advisory procedure-specific familiarity, synthetic evidence, not authorization. 
 | `results/m4/pytest_checkpoint1.txt` | 1340 passed, exit 0 |
 | `results/m4/pytest_checkpoint2.txt` | 1395 passed, exit 0 |
 | `results/m4/pytest_checkpoint3.txt` | Full suite, 1462 passed, exit 0 (`pytest_checkpoint3.err.txt` is an empty stderr capture and is not committed) |
+| `results/m4/pytest_final.txt` | Final full suite, 1462 passed, exit 0, 573 s (`pytest_final.err.txt` is empty and not committed) |
+| `results/m4/final_checks.txt` | Frozen-path, unchanged-file and contract-fixture history checks |
+| `results/m4/review_agy.md` | Read-only Antigravity review, findings and dispositions |
 | `results/m4/authoring_transcript.txt` | Authoring script output: id resolution, cross-checks, contract hashes |
 | `results/m4/contract_commit.txt` | Contract commit `8bedcf5`, timestamp and hashes |
 | `results/m4/demo_build_log.txt` | Demo builder: 9 scenarios, 13 runs, 0 adjustments, holdout-pair check |
