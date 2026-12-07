@@ -81,43 +81,43 @@ Rules that apply to every task (AGENTS.md, ADR-007):
 - [x] 4. Checkpoint 1 - Ensure all tests pass
   - Run `tests/unit tests/integration` (excluding long M2 integration if needed for speed, but run the M2 closure/unread tests); save output to `results/m4/pytest_checkpoint1.txt`. Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 5. Gateway (about 0.7 h)
-  - [~] 5.1 Implement `gateway/types.py` and `gateway/disposition.py`
+- [x] 5. Gateway (about 0.7 h)
+  - [x] 5.1 Implement `gateway/types.py` and `gateway/disposition.py`
     - `Disposition` (four values), `decide`, `CLAIM_NOTICE`, `GatewayRepository` and detector protocols, `Assessment`, `SimulatedAuthorization`, `ExecStatus`, `ExecutionAttempt`
     - `tests/unit/test_m4_prop_disposition.py` with the three Property 6 checks plus an example test that the enum has exactly four members and none is named approve, authorize, allow or safe
     - **Property 6: The disposition table is total and dominated by the contract**
     - **Validates: Requirements 6.1, 6.2, 6.3, 6.4, 6.6**
-  - [~] 5.2 Implement `gateway/snapshot.py`
+  - [x] 5.2 Implement `gateway/snapshot.py`
     - `closure_fingerprint`, `request_hash`, `Snapshot`, `build_snapshot` (id is SHA-256 of the canonical JSON of the fields)
     - `tests/unit/test_m4_prop_snapshot.py`
     - **Property 8: Closure fingerprint and snapshot id change with their inputs**
     - **Validates: Requirements 8.1, 8.4**
-  - [~] 5.3 Implement `gateway/render.py`
+  - [x] 5.3 Implement `gateway/render.py`
     - `render_text`, `to_dict`, the forbidden-phrase constant; fixed section order; text for ELIGIBLE (separate authorization still required) and for REJECT (FALSE predicates and inputs)
     - `tests/unit/test_m4_render_claims.py`: scan the module source and a rendered sample of each Disposition for the forbidden phrases of Requirement 7.5; check the notice content (advisory, not certification or authorization, synthetic, ADR-007 claim, high review burden, mode TEST)
     - _Requirements: 7.2, 7.3, 7.4, 7.5, 7.6, 7.7_
-  - [~] 5.4 Implement `gateway/assess.py`
+  - [x] 5.4 Implement `gateway/assess.py`
     - `Gateway.assess` (algorithm of the design: contract choice, `from_record`, `evaluate_contract` independent of the detector, `detector.check`, `unread(pv, contract_version_id=...)`, `decide`, snapshot) and `Gateway.simulate_execution` (REFUSED, FAILED_CLOSED, SIMULATED_RAN; recompute active contract id, hash, closure fingerprint, procedure version; any exception fails closed). `MODE = "TEST"`; no write methods in the repository protocol
     - Unknown procedure version or no contract gives REVIEW with `NO_CONTRACT`; any internal error gives an error Assessment with REVIEW and never ELIGIBLE
     - _Requirements: 6.5, 6.8, 6.9, 7.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8_
-  - [~] 5.5 Write property test for assessment determinism and completeness
+  - [x] 5.5 Write property test for assessment determinism and completeness
     - `tests/unit/test_m4_prop_assessment.py` with an in-memory fake repository and stub detector (helper `tests/unit/m4_fakes.py`)
     - **Property 7: Assessments are deterministic, complete and JSON-serializable**
     - **Validates: Requirements 6.7, 6.8, 7.1, 7.2, 7.4**
-  - [~] 5.6 Write property test for the fail-closed recheck
+  - [x] 5.6 Write property test for the fail-closed recheck
     - `tests/unit/test_m4_prop_execution.py` with the same fakes, mutations: none, new active revision, changed closure, changed contract hash, raised error
     - **Property 9: Simulated execution succeeds only for an eligible, unchanged state**
     - **Validates: Requirements 8.2, 8.3, 8.4, 8.5, 8.6, 8.8**
-  - [~] 5.7 Write integration tests for the gateway on Relate
+  - [x] 5.7 Write integration tests for the gateway on Relate
     - `tests/integration/test_m4_gateway_relate.py` on a `t4101` store with a hand-built revision 1 loaded: one evaluation-state request per disposition class reachable with that contract, assessment writes nothing (`counts()` equal before and after), the output shows evidence ids, paths and the unread ids of the Contract_Version used, unknown procedure version gives REVIEW `NO_CONTRACT`, a revision added after an eligible assessment makes `simulate_execution` return FAILED_CLOSED with `contract_version_id`, a tampered predicate text gives an error Assessment that is not ELIGIBLE
     - _Requirements: 5.4, 5.5, 6.5, 6.8, 6.9, 7.1, 8.4, 8.5, 8.8, 14.2_
 
-- [~] 6. Static isolation guards (about 0.1 h)
+- [x] 6. Static isolation guards (about 0.1 h)
   - Write `tests/unit/test_m4_isolation.py` reusing the scanning approach of `tests/unit/test_detector_isolation.py` (do not modify that file): `contracts` and `gateway` import nothing from `opsmem.evaluation|simulator|fixtures`; `repository` and `detector` import nothing from `opsmem.contracts|gateway`; none of the four packages contains a private-path marker (`fixtures/m1/private`, `fixtures/m4/private`, `labels.json`, `id_map`, `expectation.json`, `cx_map`); negative self-tests for each rule
   - Run `tests/unit/test_detector_isolation.py` unmodified
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 14.4_
 
-- [~] 7. Checkpoint 2 - Ensure all tests pass
+- [x] 7. Checkpoint 2 - Ensure all tests pass
   - Run all unit tests and the M4 integration tests; save output to `results/m4/pytest_checkpoint2.txt`; check `git diff --name-only 6e8a5b9 HEAD --` over the frozen paths is empty. Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 8. Human refinement authoring (about 0.4 h)

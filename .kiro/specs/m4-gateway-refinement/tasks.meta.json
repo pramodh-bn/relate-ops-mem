@@ -15,6 +15,14 @@
     "3.6 Write property test for the verdict rule": {
       "status": "passed",
       "lastRunTimestamp": 1796671276718
+    },
+    "5.5 Write property test for assessment determinism and completeness": {
+      "status": "passed",
+      "lastRunTimestamp": 1796672030490
+    },
+    "5.6 Write property test for the fail-closed recheck": {
+      "status": "passed",
+      "lastRunTimestamp": 1796672159854
     }
   },
   "executionHistory": {
@@ -261,6 +269,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670705713
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671792322
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671854378
       }
     ],
     "5.2 Implement `gateway/snapshot.py`": [
@@ -268,6 +286,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670705926
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671793324
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671855340
       }
     ],
     "5.3 Implement `gateway/render.py`": [
@@ -275,6 +303,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670706267
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671861714
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671960012
       }
     ],
     "5.4 Implement `gateway/assess.py`": [
@@ -282,6 +320,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670706460
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671860746
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671961012
       }
     ],
     "5.5 Write property test for assessment determinism and completeness": [
@@ -289,6 +337,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670706652
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671965469
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796672156588
       }
     ],
     "5.6 Write property test for the fail-closed recheck": [
@@ -296,6 +354,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670706783
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671966460
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796672157580
       }
     ],
     "5.7 Write integration tests for the gateway on Relate": [
@@ -303,6 +371,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670706921
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671967453
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796672158554
       }
     ],
     "6. Static isolation guards (about 0.1 h)": [
@@ -310,6 +388,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670707074
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796671968010
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796672159602
       }
     ],
     "7. Checkpoint 2 - Ensure all tests pass": [
@@ -317,6 +405,16 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796670707225
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796672164078
+      },
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796673218217
       }
     ],
     "8.1 Implement the Base_Contract builder and the parity test": [
@@ -436,6 +534,13 @@
         "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796671270946
+      }
+    ],
+    "5. Gateway (about 0.7 h)": [
+      {
+        "executionId": "d1b84c37-3e08-49f7-bac9-18c842c01376",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796672158621
       }
     ]
   }
