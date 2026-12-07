@@ -1,0 +1,1469 @@
+{
+  "summary": {
+    "relate_version": "1.5.0",
+    "statements": 55,
+    "raised": 0,
+    "mismatches": 0,
+    "failed_names": [],
+    "mismatch_names": []
+  },
+  "results": [
+    {
+      "name": "persistent:contract_versions pv1 (inserted r3,r1,r2)",
+      "note": "ORDER BY integer alias; revision 1 supersedes null; expect 1,2,3",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "pv1"
+      },
+      "rows": [
+        {
+          "id": "pv1-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "h1",
+          "prov": "{\"a\":\"1\"}"
+        },
+        {
+          "id": "pv1-contract-r2",
+          "revision": 2,
+          "supersedes": "pv1-contract-r1",
+          "hash": "h2",
+          "prov": "{\"a\":\"2\"}"
+        },
+        {
+          "id": "pv1-contract-r3",
+          "revision": 3,
+          "supersedes": "pv1-contract-r2",
+          "hash": "h3",
+          "prov": "{\"a\":\"3\"}"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000907,
+      "expected": [
+        {
+          "id": "pv1-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "h1",
+          "prov": "{\"a\":\"1\"}"
+        },
+        {
+          "id": "pv1-contract-r2",
+          "revision": 2,
+          "supersedes": "pv1-contract-r1",
+          "hash": "h2",
+          "prov": "{\"a\":\"2\"}"
+        },
+        {
+          "id": "pv1-contract-r3",
+          "revision": 3,
+          "supersedes": "pv1-contract-r2",
+          "hash": "h3",
+          "prov": "{\"a\":\"3\"}"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:contract_versions unknown pv",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "nope"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000157,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:contract_versions pv2",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "pv2"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000107,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:contract_predicates r2 (inserted ordinal 2,1)",
+      "note": "ORDER BY integer ordinal; spec_json string round trip incl. quotes, brackets, negative number",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)\nRETURN p.id AS id, p.kind AS kind, p.spec_json AS spec, p.ordinal AS ordinal ORDER BY ordinal",
+      "params": {
+        "cv": "pv1-contract-r2"
+      },
+      "rows": [
+        {
+          "id": "pv1-contract-r2-pr01",
+          "kind": "bool_equals",
+          "spec": "{\"kind\":\"bool_equals\",\"predicate_id\":\"pv1-contract-r2-pr01\",\"property_id\":\"ca.avail\",\"required\":true}",
+          "ordinal": 1
+        },
+        {
+          "id": "pv1-contract-r2-pr02",
+          "kind": "linear_ge",
+          "spec": "{\"kind\":\"linear_ge\",\"predicate_id\":\"pv1-contract-r2-pr02\",\"terms\":[[\"ca.cap\",1],[\"cb.load\",-1]],\"threshold\":45,\"unit\":\"W\"}",
+          "ordinal": 2
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.00041,
+      "expected": [
+        {
+          "id": "pv1-contract-r2-pr01",
+          "kind": "bool_equals",
+          "spec": "{\"kind\":\"bool_equals\",\"predicate_id\":\"pv1-contract-r2-pr01\",\"property_id\":\"ca.avail\",\"required\":true}",
+          "ordinal": 1
+        },
+        {
+          "id": "pv1-contract-r2-pr02",
+          "kind": "linear_ge",
+          "spec": "{\"kind\":\"linear_ge\",\"predicate_id\":\"pv1-contract-r2-pr02\",\"terms\":[[\"ca.cap\",1],[\"cb.load\",-1]],\"threshold\":45,\"unit\":\"W\"}",
+          "ordinal": 2
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:contract_predicates unknown",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)\nRETURN p.id AS id, p.kind AS kind, p.spec_json AS spec, p.ordinal AS ordinal ORDER BY ordinal",
+      "params": {
+        "cv": "nope"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000174,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:predicate_reads r2",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)-[:READS]->(prop:Property)\nRETURN p.id AS pid, prop.id AS prop ORDER BY pid, prop",
+      "params": {
+        "cv": "pv1-contract-r2"
+      },
+      "rows": [
+        {
+          "pid": "pv1-contract-r2-pr01",
+          "prop": "ca.avail"
+        },
+        {
+          "pid": "pv1-contract-r2-pr02",
+          "prop": "ca.cap"
+        },
+        {
+          "pid": "pv1-contract-r2-pr02",
+          "prop": "cb.load"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000344,
+      "expected": [
+        {
+          "pid": "pv1-contract-r2-pr01",
+          "prop": "ca.avail"
+        },
+        {
+          "pid": "pv1-contract-r2-pr02",
+          "prop": "ca.cap"
+        },
+        {
+          "pid": "pv1-contract-r2-pr02",
+          "prop": "cb.load"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:contract_reads_one r2",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "cv": "pv1-contract-r2"
+      },
+      "rows": [
+        {
+          "pid": "ca.avail"
+        },
+        {
+          "pid": "ca.cap"
+        },
+        {
+          "pid": "cb.load"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000325,
+      "expected": [
+        {
+          "pid": "ca.avail"
+        },
+        {
+          "pid": "ca.cap"
+        },
+        {
+          "pid": "cb.load"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:contract_reads_one r1",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "cv": "pv1-contract-r1"
+      },
+      "rows": [
+        {
+          "pid": "ca.avail"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000221,
+      "expected": [
+        {
+          "pid": "ca.avail"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:contract_reads_one r3 (no predicates)",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "cv": "pv1-contract-r3"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000144,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:contract_reads_one unknown",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "cv": "nope"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000135,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:existing M2 CONTRACT_READS pv1 (all revisions)",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(:ContractVersion)-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "pv": "pv1"
+      },
+      "rows": [
+        {
+          "pid": "ca.avail"
+        },
+        {
+          "pid": "ca.cap"
+        },
+        {
+          "pid": "cb.load"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000394,
+      "expected": [
+        {
+          "pid": "ca.avail"
+        },
+        {
+          "pid": "ca.cap"
+        },
+        {
+          "pid": "cb.load"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:existing M2 CONTRACT_READS pv2",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(:ContractVersion)-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "pv": "pv2"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.0002,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:type check",
+      "note": "IS NULL on stored null property",
+      "query": "MATCH (c:ContractVersion) RETURN c.id AS id, c.revision AS rev, c.supersedes IS NULL AS sup_null ORDER BY rev",
+      "params": null,
+      "rows": [
+        {
+          "id": "pv1-contract-r1",
+          "rev": 1,
+          "sup_null": true
+        },
+        {
+          "id": "pv1-contract-r2",
+          "rev": 2,
+          "sup_null": false
+        },
+        {
+          "id": "pv1-contract-r3",
+          "rev": 3,
+          "sup_null": false
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000354,
+      "expected": [
+        {
+          "id": "pv1-contract-r1",
+          "rev": 1,
+          "sup_null": true
+        },
+        {
+          "id": "pv1-contract-r2",
+          "rev": 2,
+          "sup_null": false
+        },
+        {
+          "id": "pv1-contract-r3",
+          "rev": 3,
+          "sup_null": false
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:revision python type",
+      "note": "",
+      "query": "MATCH (c:ContractVersion {id: 'pv1-contract-r2'}) RETURN c.revision AS rev",
+      "params": null,
+      "rows": [
+        {
+          "rev": 2
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000504,
+      "expected": [
+        {
+          "rev": 2
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:existing ContractVersion ids",
+      "note": "",
+      "query": "MATCH (n:ContractVersion) WHERE n.id IN $ids RETURN n.id AS id ORDER BY id",
+      "params": {
+        "ids": [
+          "pv1-contract-r1",
+          "zzz"
+        ]
+      },
+      "rows": [
+        {
+          "id": "pv1-contract-r1"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.001001,
+      "expected": [
+        {
+          "id": "pv1-contract-r1"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:existing Predicate ids",
+      "note": "",
+      "query": "MATCH (n:Predicate) WHERE n.id IN $ids RETURN n.id AS id ORDER BY id",
+      "params": {
+        "ids": [
+          "pv1-contract-r2-pr01",
+          "zzz"
+        ]
+      },
+      "rows": [
+        {
+          "id": "pv1-contract-r2-pr01"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000451,
+      "expected": [
+        {
+          "id": "pv1-contract-r2-pr01"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:count rels HAS_CONTRACT/REQUIRES/READS",
+      "note": "",
+      "query": "MATCH ()-[r]->() WHERE type(r) IN ['HAS_CONTRACT','REQUIRES','READS'] RETURN type(r) AS t, count(r) AS n ORDER BY t",
+      "params": null,
+      "rows": [
+        {
+          "t": "HAS_CONTRACT",
+          "n": 3
+        },
+        {
+          "t": "READS",
+          "n": 4
+        },
+        {
+          "t": "REQUIRES",
+          "n": 3
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000674,
+      "expected": [
+        {
+          "t": "HAS_CONTRACT",
+          "n": 3
+        },
+        {
+          "t": "READS",
+          "n": 4
+        },
+        {
+          "t": "REQUIRES",
+          "n": 3
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:in-txn visible before rollback",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "pv2"
+      },
+      "rows": [
+        {
+          "id": "pv2-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "x",
+          "prov": "{}"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000274
+    },
+    {
+      "name": "persistent:after rollback",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "pv2"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000125,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "persistent:after commit",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "pv2"
+      },
+      "rows": [
+        {
+          "id": "pv2-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "x",
+          "prov": "{}"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000225,
+      "expected": [
+        {
+          "id": "pv2-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "x",
+          "prov": "{}"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:contract_versions pv1 (inserted r3,r1,r2)",
+      "note": "ORDER BY integer alias; revision 1 supersedes null; expect 1,2,3",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "pv1"
+      },
+      "rows": [
+        {
+          "id": "pv1-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "h1",
+          "prov": "{\"a\":\"1\"}"
+        },
+        {
+          "id": "pv1-contract-r2",
+          "revision": 2,
+          "supersedes": "pv1-contract-r1",
+          "hash": "h2",
+          "prov": "{\"a\":\"2\"}"
+        },
+        {
+          "id": "pv1-contract-r3",
+          "revision": 3,
+          "supersedes": "pv1-contract-r2",
+          "hash": "h3",
+          "prov": "{\"a\":\"3\"}"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000928,
+      "expected": [
+        {
+          "id": "pv1-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "h1",
+          "prov": "{\"a\":\"1\"}"
+        },
+        {
+          "id": "pv1-contract-r2",
+          "revision": 2,
+          "supersedes": "pv1-contract-r1",
+          "hash": "h2",
+          "prov": "{\"a\":\"2\"}"
+        },
+        {
+          "id": "pv1-contract-r3",
+          "revision": 3,
+          "supersedes": "pv1-contract-r2",
+          "hash": "h3",
+          "prov": "{\"a\":\"3\"}"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:contract_versions unknown pv",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "nope"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.00022,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:contract_versions pv2",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "pv2"
+      },
+      "rows": [
+        {
+          "id": "pv2-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "x",
+          "prov": "{}"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000147,
+      "expected": [
+        {
+          "id": "pv2-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "x",
+          "prov": "{}"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:contract_predicates r2 (inserted ordinal 2,1)",
+      "note": "ORDER BY integer ordinal; spec_json string round trip incl. quotes, brackets, negative number",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)\nRETURN p.id AS id, p.kind AS kind, p.spec_json AS spec, p.ordinal AS ordinal ORDER BY ordinal",
+      "params": {
+        "cv": "pv1-contract-r2"
+      },
+      "rows": [
+        {
+          "id": "pv1-contract-r2-pr01",
+          "kind": "bool_equals",
+          "spec": "{\"kind\":\"bool_equals\",\"predicate_id\":\"pv1-contract-r2-pr01\",\"property_id\":\"ca.avail\",\"required\":true}",
+          "ordinal": 1
+        },
+        {
+          "id": "pv1-contract-r2-pr02",
+          "kind": "linear_ge",
+          "spec": "{\"kind\":\"linear_ge\",\"predicate_id\":\"pv1-contract-r2-pr02\",\"terms\":[[\"ca.cap\",1],[\"cb.load\",-1]],\"threshold\":45,\"unit\":\"W\"}",
+          "ordinal": 2
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000454,
+      "expected": [
+        {
+          "id": "pv1-contract-r2-pr01",
+          "kind": "bool_equals",
+          "spec": "{\"kind\":\"bool_equals\",\"predicate_id\":\"pv1-contract-r2-pr01\",\"property_id\":\"ca.avail\",\"required\":true}",
+          "ordinal": 1
+        },
+        {
+          "id": "pv1-contract-r2-pr02",
+          "kind": "linear_ge",
+          "spec": "{\"kind\":\"linear_ge\",\"predicate_id\":\"pv1-contract-r2-pr02\",\"terms\":[[\"ca.cap\",1],[\"cb.load\",-1]],\"threshold\":45,\"unit\":\"W\"}",
+          "ordinal": 2
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:contract_predicates unknown",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)\nRETURN p.id AS id, p.kind AS kind, p.spec_json AS spec, p.ordinal AS ordinal ORDER BY ordinal",
+      "params": {
+        "cv": "nope"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000207,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:predicate_reads r2",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)-[:READS]->(prop:Property)\nRETURN p.id AS pid, prop.id AS prop ORDER BY pid, prop",
+      "params": {
+        "cv": "pv1-contract-r2"
+      },
+      "rows": [
+        {
+          "pid": "pv1-contract-r2-pr01",
+          "prop": "ca.avail"
+        },
+        {
+          "pid": "pv1-contract-r2-pr02",
+          "prop": "ca.cap"
+        },
+        {
+          "pid": "pv1-contract-r2-pr02",
+          "prop": "cb.load"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000354,
+      "expected": [
+        {
+          "pid": "pv1-contract-r2-pr01",
+          "prop": "ca.avail"
+        },
+        {
+          "pid": "pv1-contract-r2-pr02",
+          "prop": "ca.cap"
+        },
+        {
+          "pid": "pv1-contract-r2-pr02",
+          "prop": "cb.load"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:contract_reads_one r2",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "cv": "pv1-contract-r2"
+      },
+      "rows": [
+        {
+          "pid": "ca.avail"
+        },
+        {
+          "pid": "ca.cap"
+        },
+        {
+          "pid": "cb.load"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000297,
+      "expected": [
+        {
+          "pid": "ca.avail"
+        },
+        {
+          "pid": "ca.cap"
+        },
+        {
+          "pid": "cb.load"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:contract_reads_one r1",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "cv": "pv1-contract-r1"
+      },
+      "rows": [
+        {
+          "pid": "ca.avail"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000152,
+      "expected": [
+        {
+          "pid": "ca.avail"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:contract_reads_one r3 (no predicates)",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "cv": "pv1-contract-r3"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000335,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:contract_reads_one unknown",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "cv": "nope"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000715,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:existing M2 CONTRACT_READS pv1 (all revisions)",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(:ContractVersion)-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "pv": "pv1"
+      },
+      "rows": [
+        {
+          "pid": "ca.avail"
+        },
+        {
+          "pid": "ca.cap"
+        },
+        {
+          "pid": "cb.load"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000517,
+      "expected": [
+        {
+          "pid": "ca.avail"
+        },
+        {
+          "pid": "ca.cap"
+        },
+        {
+          "pid": "cb.load"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:existing M2 CONTRACT_READS pv2",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(:ContractVersion)-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "pv": "pv2"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000451,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:type check",
+      "note": "IS NULL on stored null property",
+      "query": "MATCH (c:ContractVersion) RETURN c.id AS id, c.revision AS rev, c.supersedes IS NULL AS sup_null ORDER BY rev",
+      "params": null,
+      "rows": [
+        {
+          "id": "pv1-contract-r1",
+          "rev": 1,
+          "sup_null": true
+        },
+        {
+          "id": "pv2-contract-r1",
+          "rev": 1,
+          "sup_null": true
+        },
+        {
+          "id": "pv1-contract-r2",
+          "rev": 2,
+          "sup_null": false
+        },
+        {
+          "id": "pv1-contract-r3",
+          "rev": 3,
+          "sup_null": false
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.00063,
+      "expected": [
+        {
+          "id": "pv1-contract-r1",
+          "rev": 1,
+          "sup_null": true
+        },
+        {
+          "id": "pv2-contract-r1",
+          "rev": 1,
+          "sup_null": true
+        },
+        {
+          "id": "pv1-contract-r2",
+          "rev": 2,
+          "sup_null": false
+        },
+        {
+          "id": "pv1-contract-r3",
+          "rev": 3,
+          "sup_null": false
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:revision python type",
+      "note": "",
+      "query": "MATCH (c:ContractVersion {id: 'pv1-contract-r2'}) RETURN c.revision AS rev",
+      "params": null,
+      "rows": [
+        {
+          "rev": 2
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000333,
+      "expected": [
+        {
+          "rev": 2
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:existing ContractVersion ids",
+      "note": "",
+      "query": "MATCH (n:ContractVersion) WHERE n.id IN $ids RETURN n.id AS id ORDER BY id",
+      "params": {
+        "ids": [
+          "pv1-contract-r1",
+          "zzz"
+        ]
+      },
+      "rows": [
+        {
+          "id": "pv1-contract-r1"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.00038,
+      "expected": [
+        {
+          "id": "pv1-contract-r1"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:existing Predicate ids",
+      "note": "",
+      "query": "MATCH (n:Predicate) WHERE n.id IN $ids RETURN n.id AS id ORDER BY id",
+      "params": {
+        "ids": [
+          "pv1-contract-r2-pr01",
+          "zzz"
+        ]
+      },
+      "rows": [
+        {
+          "id": "pv1-contract-r2-pr01"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000616,
+      "expected": [
+        {
+          "id": "pv1-contract-r2-pr01"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:count rels HAS_CONTRACT/REQUIRES/READS",
+      "note": "",
+      "query": "MATCH ()-[r]->() WHERE type(r) IN ['HAS_CONTRACT','REQUIRES','READS'] RETURN type(r) AS t, count(r) AS n ORDER BY t",
+      "params": null,
+      "rows": [
+        {
+          "t": "HAS_CONTRACT",
+          "n": 4
+        },
+        {
+          "t": "READS",
+          "n": 4
+        },
+        {
+          "t": "REQUIRES",
+          "n": 3
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000625,
+      "expected": [
+        {
+          "t": "HAS_CONTRACT",
+          "n": 4
+        },
+        {
+          "t": "READS",
+          "n": 4
+        },
+        {
+          "t": "REQUIRES",
+          "n": 3
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "reopened:pv2 contract persisted",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "pv2"
+      },
+      "rows": [
+        {
+          "id": "pv2-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "x",
+          "prov": "{}"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000407,
+      "expected": [
+        {
+          "id": "pv2-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "x",
+          "prov": "{}"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:contract_versions pv1 (inserted r3,r1,r2)",
+      "note": "ORDER BY integer alias; revision 1 supersedes null; expect 1,2,3",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "pv1"
+      },
+      "rows": [
+        {
+          "id": "pv1-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "h1",
+          "prov": "{\"a\":\"1\"}"
+        },
+        {
+          "id": "pv1-contract-r2",
+          "revision": 2,
+          "supersedes": "pv1-contract-r1",
+          "hash": "h2",
+          "prov": "{\"a\":\"2\"}"
+        },
+        {
+          "id": "pv1-contract-r3",
+          "revision": 3,
+          "supersedes": "pv1-contract-r2",
+          "hash": "h3",
+          "prov": "{\"a\":\"3\"}"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000379,
+      "expected": [
+        {
+          "id": "pv1-contract-r1",
+          "revision": 1,
+          "supersedes": null,
+          "hash": "h1",
+          "prov": "{\"a\":\"1\"}"
+        },
+        {
+          "id": "pv1-contract-r2",
+          "revision": 2,
+          "supersedes": "pv1-contract-r1",
+          "hash": "h2",
+          "prov": "{\"a\":\"2\"}"
+        },
+        {
+          "id": "pv1-contract-r3",
+          "revision": 3,
+          "supersedes": "pv1-contract-r2",
+          "hash": "h3",
+          "prov": "{\"a\":\"3\"}"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:contract_versions unknown pv",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "nope"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000124,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:contract_versions pv2",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)\nRETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,\n       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision",
+      "params": {
+        "pv": "pv2"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000105,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:contract_predicates r2 (inserted ordinal 2,1)",
+      "note": "ORDER BY integer ordinal; spec_json string round trip incl. quotes, brackets, negative number",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)\nRETURN p.id AS id, p.kind AS kind, p.spec_json AS spec, p.ordinal AS ordinal ORDER BY ordinal",
+      "params": {
+        "cv": "pv1-contract-r2"
+      },
+      "rows": [
+        {
+          "id": "pv1-contract-r2-pr01",
+          "kind": "bool_equals",
+          "spec": "{\"kind\":\"bool_equals\",\"predicate_id\":\"pv1-contract-r2-pr01\",\"property_id\":\"ca.avail\",\"required\":true}",
+          "ordinal": 1
+        },
+        {
+          "id": "pv1-contract-r2-pr02",
+          "kind": "linear_ge",
+          "spec": "{\"kind\":\"linear_ge\",\"predicate_id\":\"pv1-contract-r2-pr02\",\"terms\":[[\"ca.cap\",1],[\"cb.load\",-1]],\"threshold\":45,\"unit\":\"W\"}",
+          "ordinal": 2
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000368,
+      "expected": [
+        {
+          "id": "pv1-contract-r2-pr01",
+          "kind": "bool_equals",
+          "spec": "{\"kind\":\"bool_equals\",\"predicate_id\":\"pv1-contract-r2-pr01\",\"property_id\":\"ca.avail\",\"required\":true}",
+          "ordinal": 1
+        },
+        {
+          "id": "pv1-contract-r2-pr02",
+          "kind": "linear_ge",
+          "spec": "{\"kind\":\"linear_ge\",\"predicate_id\":\"pv1-contract-r2-pr02\",\"terms\":[[\"ca.cap\",1],[\"cb.load\",-1]],\"threshold\":45,\"unit\":\"W\"}",
+          "ordinal": 2
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:contract_predicates unknown",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)\nRETURN p.id AS id, p.kind AS kind, p.spec_json AS spec, p.ordinal AS ordinal ORDER BY ordinal",
+      "params": {
+        "cv": "nope"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000158,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:predicate_reads r2",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)-[:READS]->(prop:Property)\nRETURN p.id AS pid, prop.id AS prop ORDER BY pid, prop",
+      "params": {
+        "cv": "pv1-contract-r2"
+      },
+      "rows": [
+        {
+          "pid": "pv1-contract-r2-pr01",
+          "prop": "ca.avail"
+        },
+        {
+          "pid": "pv1-contract-r2-pr02",
+          "prop": "ca.cap"
+        },
+        {
+          "pid": "pv1-contract-r2-pr02",
+          "prop": "cb.load"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000508,
+      "expected": [
+        {
+          "pid": "pv1-contract-r2-pr01",
+          "prop": "ca.avail"
+        },
+        {
+          "pid": "pv1-contract-r2-pr02",
+          "prop": "ca.cap"
+        },
+        {
+          "pid": "pv1-contract-r2-pr02",
+          "prop": "cb.load"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:contract_reads_one r2",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "cv": "pv1-contract-r2"
+      },
+      "rows": [
+        {
+          "pid": "ca.avail"
+        },
+        {
+          "pid": "ca.cap"
+        },
+        {
+          "pid": "cb.load"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000417,
+      "expected": [
+        {
+          "pid": "ca.avail"
+        },
+        {
+          "pid": "ca.cap"
+        },
+        {
+          "pid": "cb.load"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:contract_reads_one r1",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "cv": "pv1-contract-r1"
+      },
+      "rows": [
+        {
+          "pid": "ca.avail"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000202,
+      "expected": [
+        {
+          "pid": "ca.avail"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:contract_reads_one r3 (no predicates)",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "cv": "pv1-contract-r3"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000248,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:contract_reads_one unknown",
+      "note": "",
+      "query": "MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "cv": "nope"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000469,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:existing M2 CONTRACT_READS pv1 (all revisions)",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(:ContractVersion)-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "pv": "pv1"
+      },
+      "rows": [
+        {
+          "pid": "ca.avail"
+        },
+        {
+          "pid": "ca.cap"
+        },
+        {
+          "pid": "cb.load"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000456,
+      "expected": [
+        {
+          "pid": "ca.avail"
+        },
+        {
+          "pid": "ca.cap"
+        },
+        {
+          "pid": "cb.load"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:existing M2 CONTRACT_READS pv2",
+      "note": "",
+      "query": "MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(:ContractVersion)-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)\nRETURN DISTINCT prop.id AS pid ORDER BY pid",
+      "params": {
+        "pv": "pv2"
+      },
+      "rows": [],
+      "ok": true,
+      "elapsed_s": 0.000185,
+      "expected": [],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:type check",
+      "note": "IS NULL on stored null property",
+      "query": "MATCH (c:ContractVersion) RETURN c.id AS id, c.revision AS rev, c.supersedes IS NULL AS sup_null ORDER BY rev",
+      "params": null,
+      "rows": [
+        {
+          "id": "pv1-contract-r1",
+          "rev": 1,
+          "sup_null": true
+        },
+        {
+          "id": "pv1-contract-r2",
+          "rev": 2,
+          "sup_null": false
+        },
+        {
+          "id": "pv1-contract-r3",
+          "rev": 3,
+          "sup_null": false
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000297,
+      "expected": [
+        {
+          "id": "pv1-contract-r1",
+          "rev": 1,
+          "sup_null": true
+        },
+        {
+          "id": "pv1-contract-r2",
+          "rev": 2,
+          "sup_null": false
+        },
+        {
+          "id": "pv1-contract-r3",
+          "rev": 3,
+          "sup_null": false
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:revision python type",
+      "note": "",
+      "query": "MATCH (c:ContractVersion {id: 'pv1-contract-r2'}) RETURN c.revision AS rev",
+      "params": null,
+      "rows": [
+        {
+          "rev": 2
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000369,
+      "expected": [
+        {
+          "rev": 2
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:existing ContractVersion ids",
+      "note": "",
+      "query": "MATCH (n:ContractVersion) WHERE n.id IN $ids RETURN n.id AS id ORDER BY id",
+      "params": {
+        "ids": [
+          "pv1-contract-r1",
+          "zzz"
+        ]
+      },
+      "rows": [
+        {
+          "id": "pv1-contract-r1"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000362,
+      "expected": [
+        {
+          "id": "pv1-contract-r1"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:existing Predicate ids",
+      "note": "",
+      "query": "MATCH (n:Predicate) WHERE n.id IN $ids RETURN n.id AS id ORDER BY id",
+      "params": {
+        "ids": [
+          "pv1-contract-r2-pr01",
+          "zzz"
+        ]
+      },
+      "rows": [
+        {
+          "id": "pv1-contract-r2-pr01"
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.000351,
+      "expected": [
+        {
+          "id": "pv1-contract-r2-pr01"
+        }
+      ],
+      "matches_expected": true
+    },
+    {
+      "name": "memory:count rels HAS_CONTRACT/REQUIRES/READS",
+      "note": "",
+      "query": "MATCH ()-[r]->() WHERE type(r) IN ['HAS_CONTRACT','REQUIRES','READS'] RETURN type(r) AS t, count(r) AS n ORDER BY t",
+      "params": null,
+      "rows": [
+        {
+          "t": "HAS_CONTRACT",
+          "n": 3
+        },
+        {
+          "t": "READS",
+          "n": 4
+        },
+        {
+          "t": "REQUIRES",
+          "n": 3
+        }
+      ],
+      "ok": true,
+      "elapsed_s": 0.00053,
+      "expected": [
+        {
+          "t": "HAS_CONTRACT",
+          "n": 3
+        },
+        {
+          "t": "READS",
+          "n": 4
+        },
+        {
+          "t": "REQUIRES",
+          "n": 3
+        }
+      ],
+      "matches_expected": true
+    }
+  ]
+}

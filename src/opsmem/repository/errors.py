@@ -36,3 +36,7 @@ class UnknownIdError(RepositoryError):
 
 class DuplicateIdError(RepositoryError):
     """An id (or a whole file) is already present in the store."""
+
+
+class ContractChainError(RepositoryError):
+    """A contract revision does not extend its procedure version's chain correctly."""

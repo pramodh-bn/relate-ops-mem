@@ -61,3 +61,31 @@ CONTRACT_READS = """
 MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(:ContractVersion)-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)
 RETURN DISTINCT prop.id AS pid ORDER BY pid
 """
+
+# M4 contract persistence. Each query ran correctly against relate-db 1.5.0 in the Task 2.1
+# probe (spikes/m4/probe_contract_cypher.py, results/m4/probe/PROBE_SUMMARY.md).
+
+# Params: pv. Rows: id, revision, supersedes, hash, prov. Ordered by revision (integer alias).
+CONTRACT_VERSIONS = """
+MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)
+RETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,
+       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision
+"""
+
+# Params: cv. Rows: id, kind, spec, ordinal. Ordered by ordinal.
+CONTRACT_PREDICATES = """
+MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)
+RETURN p.id AS id, p.kind AS kind, p.spec_json AS spec, p.ordinal AS ordinal ORDER BY ordinal
+"""
+
+# Params: cv. Rows: pid, prop.
+CONTRACT_PREDICATE_READS = """
+MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)-[:READS]->(prop:Property)
+RETURN p.id AS pid, prop.id AS prop ORDER BY pid, prop
+"""
+
+# Params: cv. Rows: pid (property ids read by one contract revision).
+CONTRACT_READS_ONE = """
+MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)
+RETURN DISTINCT prop.id AS pid ORDER BY pid
+"""

@@ -94,3 +94,27 @@ class TopologyData:
 class LoadSummary:
     source: str
     counts: dict[str, int] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class PredicateRecord:
+    """One stored predicate: canonical JSON text, order, and the property ids it reads."""
+
+    predicate_id: str
+    kind: str
+    spec_json: str
+    ordinal: int
+    reads: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class ContractRecord:
+    """One stored contract revision (generic; contract semantics live outside the repository)."""
+
+    contract_version_id: str
+    procedure_version_id: str
+    revision: int
+    supersedes: str | None
+    content_hash: str
+    provenance_json: str
+    predicates: tuple[PredicateRecord, ...] = ()
