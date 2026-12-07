@@ -1,0 +1,3 @@
+command: python -m opsmem.evaluation.m4_replay predict (PYTHONPATH=src, .venv312)
+exit_code: 0
+elapsed: 00:00:01.0422635 (runner-reported 0.739 s)
