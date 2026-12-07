@@ -1,0 +1,21 @@
+.......                                                                  [100%]
+=================================== PASSES ====================================
+============================ slowest 10 durations =============================
+5.17s call     tests/properties/test_evaluation_properties.py::test_property_15_labels_equal_oracle
+0.96s call     tests/properties/test_schema_properties.py::test_property_20_round_trip_byte_identical
+0.46s call     tests/properties/test_schema_properties.py::test_property_21_non_finite_rejected
+0.35s call     tests/properties/test_evaluation_properties.py::test_property_17_masking_deterministic_and_no_leak
+0.25s call     tests/properties/test_oracle_properties.py::test_property_13_oracle_precedence_and_record_completeness
+0.23s call     tests/properties/test_evaluation_properties.py::test_property_15_binding_path_on_arbitrary_values
+0.20s call     tests/properties/test_oracle_properties.py::test_property_14_action_draw_fixed_by_procedure
+
+(3 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/properties/test_evaluation_properties.py::test_property_17_masking_deterministic_and_no_leak
+PASSED tests/properties/test_evaluation_properties.py::test_property_15_labels_equal_oracle
+PASSED tests/properties/test_evaluation_properties.py::test_property_15_binding_path_on_arbitrary_values
+PASSED tests/properties/test_oracle_properties.py::test_property_13_oracle_precedence_and_record_completeness
+PASSED tests/properties/test_oracle_properties.py::test_property_14_action_draw_fixed_by_procedure
+PASSED tests/properties/test_schema_properties.py::test_property_20_round_trip_byte_identical
+PASSED tests/properties/test_schema_properties.py::test_property_21_non_finite_rejected
+7 passed in 8.38s

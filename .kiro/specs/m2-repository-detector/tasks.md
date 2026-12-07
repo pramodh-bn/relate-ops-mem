@@ -116,14 +116,14 @@ Raw outputs go to `results/m2/`. Run commands from the repository root, for exam
     - `tests/evaluation/test_cprime_closure.py`: pure-Python adjacency closure with lexicographically smallest shortest paths, sharing no code with `src/opsmem/repository`; for all 12 topologies and both views and both procedures compare property ids and paths with the Relate closure; failure message names topology, view, procedure and property
     - _Requirements: 16.1, 16.2, 16.3, 16.4_
 
-- [ ] 11. Runs, evidence and report (about 0.5 h)
-  - [-] 11.1 Run all suites and save raw evidence
+- [x] 11. Runs, evidence and report (about 0.5 h)
+  - [x] 11.1 Run all suites and save raw evidence
     - Run unit, integration, evaluation, properties and the full suite with `.venv312`, save raw output, exit codes and elapsed times to `results/m2/`; record Python, Relate and pytest versions
     - _Requirements: 17.1, 17.2_
-  - [~] 11.2 Verify frozen files unchanged
+  - [x] 11.2 Verify frozen files unchanged
     - Run `git status --short` and `git diff --stat` against the branch base for `docs/PREREG.md`, `docs/EXPERIMENT_PROTOCOL.md`, `fixtures/m1/`, `src/opsmem/simulator`, `src/opsmem/fixtures`; save to `results/m2/frozen_check.txt`
     - _Requirements: 17.6_
-  - [~] 11.3 Write `docs/M2_REPORT.md`
+  - [x] 11.3 Write `docs/M2_REPORT.md`
     - Commands with exit codes and elapsed time, test counts per suite, probe findings, load time, counterexample outcomes and any findings, deviations marked exploratory (date, reason, impact), limitations (residual metadata leak, no WSL2 or Linux run, no scale claim, no pre-action filter on history), advisory GO or NO-GO for M3, and the statement that the M3 gate decision is the owner's
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6_
 

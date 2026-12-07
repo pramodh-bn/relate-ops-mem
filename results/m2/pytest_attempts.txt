@@ -1,0 +1,1 @@
+First attempt failed at collection with exit 2 because of the duplicate test basename (test_counterexamples.py); fixed by renaming to test_counterexamples_detector.py.

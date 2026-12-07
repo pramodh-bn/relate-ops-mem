@@ -334,6 +334,11 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796620041682
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796621214392
       }
     ],
     "11.2 Verify frozen files unchanged": [
@@ -341,6 +346,16 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796616994995
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796620050077
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796620466337
       }
     ],
     "11.3 Write `docs/M2_REPORT.md`": [
@@ -348,6 +363,16 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796616995157
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796621215315
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796621315348
       }
     ],
     "12. Final checkpoint - stop for the owner's M3 gate": [
@@ -411,6 +436,13 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796620040269
+      }
+    ],
+    "11. Runs, evidence and report (about 0.5 h)": [
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796621315402
       }
     ]
   }

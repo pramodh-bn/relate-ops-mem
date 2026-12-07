@@ -1,0 +1,22 @@
+﻿M2 frozen-file check; branch feature/m2-detector; HEAD b092655; date 2026-12-07T00:07:44.8513712-05:00
+
+== 1. git diff --name-only 6e8a5b9 HEAD -- (PREREG, PROTOCOL, simulator, domain, fixtures pkg) ==
+exit=0
+output lines: 0
+
+== git diff --stat 6e8a5b9 HEAD -- all frozen paths incl. fixtures/m1 ==
+(empty above = no changes)
+
+== git status --short -- frozen paths (working tree) ==
+(empty above = clean)
+
+== 2. opsmem.fixtures verify (PYTHONPATH=src) ==
+verify OK (full manifest): fixtures\m1
+exit=0
+
+== 3. PREREG status ==
+1: # Preregistration — FROZEN
+3: **Status: FROZEN.** The conditions for freezing are met: the generator and Oracl
+DRAFT mention 127: All are deterministic, use no random numbers, are based on Topology seed 4101 and are kept outside t
+DRAFT mention 226: Status is FROZEN; every checklist item is complete. After the independent review and the Owner-appro
+DRAFT mention 234: 5. Detector-visible topology file names are `topology_view_1.json` and `topology_view_2.json` (secti
