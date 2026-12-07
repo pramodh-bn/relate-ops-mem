@@ -103,21 +103,21 @@ Raw outputs go to `results/m2/`. Run commands from the repository root, for exam
     - **Property 7: Determinism**
     - **Validates: Requirements 9.10, 10.1, 11.2, 11.4**
 
-- [-] 9. Checkpoint - detector complete
+- [x] 9. Checkpoint - detector complete
   - Run `pytest tests/unit tests/integration`, save the log to `results/m2/`, ensure all tests pass, ask the user if questions arise.
 
-- [ ] 10. Evaluation-side checks (about 0.6 h)
-  - [~] 10.1 Write counterexample tests against the real detector
+- [x] 10. Evaluation-side checks (about 0.6 h)
+  - [x] 10.1 Write counterexample tests against the real detector
     - `tests/evaluation/test_counterexamples.py` (evaluation-side, may read private files; never imported by `src/`): map `cx01`..`cx07` via `fixtures/m1/private/counterexamples/cx_map.json`; choose the clean t4101 view from the private corruption spec
     - `empty_closure`: UNKNOWN, `EMPTY_CLOSURE`; `unknown_version`: UNKNOWN, `UNKNOWN_PROCEDURE_VERSION`; `mixed_regime`: FAMILIAR on every closure property, private expectation Oracle outcome OVERLOAD (read from the file, no Oracle call); `missing_edge`: omitted-edge property absent and closure equals the private projection; `duplicates_conflicts`: 14 raw, 13 distinct, one conflict group, conflicting pair excluded, identical duplicate counted once
     - On any mismatch, record it as a finding and do not change expectation, rule or fixture (use `pytest.fail` with the diff and note it in the report)
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8_
-  - [~] 10.2 Write the C-prime closure equivalence test
+  - [x] 10.2 Write the C-prime closure equivalence test
     - `tests/evaluation/test_cprime_closure.py`: pure-Python adjacency closure with lexicographically smallest shortest paths, sharing no code with `src/opsmem/repository`; for all 12 topologies and both views and both procedures compare property ids and paths with the Relate closure; failure message names topology, view, procedure and property
     - _Requirements: 16.1, 16.2, 16.3, 16.4_
 
 - [ ] 11. Runs, evidence and report (about 0.5 h)
-  - [~] 11.1 Run all suites and save raw evidence
+  - [-] 11.1 Run all suites and save raw evidence
     - Run unit, integration, evaluation, properties and the full suite with `.venv312`, save raw output, exit codes and elapsed times to `results/m2/`; record Python, Relate and pytest versions
     - _Requirements: 17.1, 17.2_
   - [~] 11.2 Verify frozen files unchanged

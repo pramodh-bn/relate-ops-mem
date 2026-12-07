@@ -283,6 +283,11 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796619262439
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619957742
       }
     ],
     "10.1 Write counterexample tests against the real detector": [
@@ -290,6 +295,16 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796616994394
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619959710
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796620039857
       }
     ],
     "10.2 Write the C-prime closure equivalence test": [
@@ -297,6 +312,16 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796616994615
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796619958714
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796620040165
       }
     ],
     "11.1 Run all suites and save raw evidence": [
@@ -304,6 +329,11 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796616994793
+      },
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796620041682
       }
     ],
     "11.2 Verify frozen files unchanged": [
@@ -374,6 +404,13 @@
         "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796619261485
+      }
+    ],
+    "10. Evaluation-side checks (about 0.6 h)": [
+      {
+        "executionId": "8a72c39b-ebae-414f-914c-f370b4be857f",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796620040269
       }
     ]
   }

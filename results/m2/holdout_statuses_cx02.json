@@ -1,0 +1,287 @@
+{
+  "history": "history_procedure_1.json",
+  "note": "recorded only; holdouts reserved for M4, not tuned",
+  "states": [
+    {
+      "novelty_flag": false,
+      "oracle_outcome": "SUCCESS",
+      "property_statuses": {
+        "t4101-c01-availability": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-c01-maintenance": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-c01-permission": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p01": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p05": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p08": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p09": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p10": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p11": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p13": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p14": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p15": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p16": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p17": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p18": [
+          "FAMILIAR",
+          "OK"
+        ]
+      },
+      "state_id": "t4101-procedure_1-cx02-s000",
+      "summary": "FAMILIAR",
+      "summary_reason": "OK",
+      "uncertainty_flag": false
+    },
+    {
+      "novelty_flag": false,
+      "oracle_outcome": "SUCCESS",
+      "property_statuses": {
+        "t4101-c01-availability": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-c01-maintenance": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-c01-permission": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p01": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p05": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p08": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p09": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p10": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p11": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p13": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p14": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p15": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p16": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p17": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p18": [
+          "FAMILIAR",
+          "OK"
+        ]
+      },
+      "state_id": "t4101-procedure_1-cx02-s001",
+      "summary": "FAMILIAR",
+      "summary_reason": "OK",
+      "uncertainty_flag": false
+    },
+    {
+      "novelty_flag": true,
+      "oracle_outcome": "OVERLOAD",
+      "property_statuses": {
+        "t4101-c01-availability": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-c01-maintenance": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-c01-permission": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p01": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p05": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p08": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p09": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p10": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p11": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p13": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p14": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p15": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p16": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p17": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p18": [
+          "UNFAMILIAR",
+          "OUTSIDE_BOUNDS"
+        ]
+      },
+      "state_id": "t4101-procedure_1-cx02-s002",
+      "summary": "UNFAMILIAR",
+      "summary_reason": "OUTSIDE_BOUNDS",
+      "uncertainty_flag": false
+    },
+    {
+      "novelty_flag": true,
+      "oracle_outcome": "OVERLOAD",
+      "property_statuses": {
+        "t4101-c01-availability": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-c01-maintenance": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-c01-permission": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p01": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p05": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p08": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p09": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p10": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p11": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p13": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p14": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p15": [
+          "UNFAMILIAR",
+          "OUTSIDE_BOUNDS"
+        ],
+        "t4101-p16": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p17": [
+          "FAMILIAR",
+          "OK"
+        ],
+        "t4101-p18": [
+          "FAMILIAR",
+          "OK"
+        ]
+      },
+      "state_id": "t4101-procedure_1-cx02-s003",
+      "summary": "UNFAMILIAR",
+      "summary_reason": "OUTSIDE_BOUNDS",
+      "uncertainty_flag": false
+    }
+  ],
+  "view": "topology_view_2.json"
+}
