@@ -89,7 +89,7 @@ Source (`src/opsmem/`; the manifest hashes 27 source files):
 - `domain/__init__.py`
 - `simulator/`: `clock.py`, `oracle.py`, `topology.py`, `binding.py`
 - `fixtures/`: `streams.py`, `canonical_json.py`, `io.py`, `corruption.py`, `masking.py`, `projection.py`, `counterexamples.py`, `h0.py`, `generator.py`, `manifest.py`, `cli.py`, `__main__.py`
-- `fixtures/schemas/`: `corruption`, `detector_topology`, `evaluation`, `history`, `label`, `manifest`, `true_topology` (`.schema.json`)
+- `fixtures/schemas/`: `corruption`, `detector_topology`, `evaluation`, `history`, `id_map`, `label`, `manifest`, `true_topology` (`.schema.json`; 8 schemas)
 
 Tests (`tests/`):
 
@@ -99,7 +99,7 @@ Tests (`tests/`):
 
 Documents and evidence:
 
-- `docs/PREREG.md` (FROZEN), `docs/M1_REVIEW_CHECKLIST.md`, `docs/M1_REPORT.md`, `docs/JOURNAL.md` entries, `docs/DECISION_RECORD.md` ADR-002 and ADR-003
+- `docs/PREREG.md` (FROZEN), `docs/M1_REVIEW_CHECKLIST.md`, `docs/M1_REPORT.md`, `docs/JOURNAL.md` entries, `docs/DECISION_RECORD.md` ADR-002, ADR-003 and ADR-004
 - `results/m1/*` (including `review_bundle/`, 28 files: 27 hashed (23 source/schema files, `docs/PREREG.md`, `docs/M1_REVIEW_CHECKLIST.md`, `docs/JOURNAL.md`, `tests/unit/test_import_isolation.py`) plus README)
 - `fixtures/m1_demo/` (committed demo, 8 files, detector-visible only)
 - `fixtures/m1/` (148 files, git-ignored; full set including `private/`)
@@ -179,7 +179,7 @@ The 44 errors in the 11.0 run were environmental. Every one is a fixture-setup `
 
 The journal also notes an earlier stray log, `results_full_tmp.txt`, ending `690 passed in 3802.55s (1:03:22)` (deleted; not in the evidence set).
 
-**Test changes (Requirement 8.18):** two. The H0 coverage rule on 2026-12-04 updated tests in `tests/unit/test_h0.py` (section 8, item D2). On 2026-12-06 `test_mixed_regime_in_range_but_harmful` became the stricter `test_mixed_regime_in_successful_envelope_but_harmful` (`results/m1/deviations.txt`). No test was skipped, deleted or weakened.
+**Test changes (Requirement 8.18):** four. (1) The H0 coverage rule on 2026-12-04 updated tests in `tests/unit/test_h0.py` (section 8, item D2). (2) On 2026-12-06 `test_mixed_regime_in_range_but_harmful` became the stricter `test_mixed_regime_in_successful_envelope_but_harmful`, and a `HistoryLabelError` test was added to `tests/unit/test_history.py` (D3; collected 690 -> 691). (3) The schema count assertion in `tests/unit/test_canonical_json.py` (`test_schema_files_present`) changed from 7 to 8 for `id_map.schema.json` (D4). (4) The naming-leak work (D4, ADR-004) added 8 test functions to `tests/unit/test_leakage.py` and 1 to `tests/integration/test_pipeline.py`, and adjusted expectations in `tests/unit/test_counterexamples.py` for the neutral ids. Collected count 691 -> 712, net +21 (parametrized cases make this exceed the 9 new functions; `results/m1/deviations.txt`). No test was skipped, deleted or weakened.
 
 ### 7.1 Independent review by Codex
 
@@ -205,6 +205,7 @@ Approval column: "Owner" means recorded Owner approval; "orchestrator" means app
 | D1 | 2026-12-03 | Application Control blocked Hypothesis 6.170.28 native extension | Hypothesis 6.155.7 (pure Python) used | Owner approved |
 | D2 | 2026-12-04 | Task 7.11 H0 coverage counted shared properties with `n_per_property == 0`, overstating comparable coverage | coverage = shared properties with n > 0 / target observed closure size; new field `matched_properties`; `shared_properties` unchanged; `tests/unit/test_h0.py` updated (definition change, not a weakened test) | Orchestrator approved. **Not recorded as Owner-approved.** |
 | D3 | 2026-12-06 | Codex review finding 1: the old `mixed_regime` fixture had 2 successes and checked the sampling range, not the successful-history envelope | `mixed_regime` rebuilt with 24 successful two-regime executions; test renamed to `test_mixed_regime_in_successful_envelope_but_harmful` and strengthened; `generate_history` raises `HistoryLabelError` (topology seed, procedure role, attempt index); sampling and history output unchanged. Regeneration completed at `f72f02f`; manifest refreshed at `a5eef67` | Owner requested |
+| D4 | 2026-12-06 | ADR-004 item 4: detector-visible property ids carried role-like suffixes and counterexample ids and paths carried category words | Naming projection: opaque `<topology_id>-pNN` property ids (sha256 order) and neutral `cx01`-`cx07` counterexample ids and paths when detector-visible files are written; new private `id_map.json` / `cx_map.json`; schema count 7 -> 8; manifest gains `naming_projection`. Labels, true topologies and corruption specs byte-identical (`naming_leak_identity.txt`). Suite 712 passed (`pytest_naming_leaks.txt`). Regenerated at freezing commit `6e8a5b9`, evidence in `bad25f1`. | owner approved (ADR-004) |
 
 ### 8.2 Requirements "Deviations From the Previous Version" (`requirements.md`)
 
@@ -235,6 +236,8 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 | P5 | Detector-visible names `topology_view_1.json` / `topology_view_2.json`; single-topology counterexamples (`missing_edge`, `empty_closure`) keep `topology.json` | naming | see 8.4 |
 | P6 | H0 coverage counts only shared properties with n > 0 | same as D2 | orchestrator approved (2026-12-04) |
 | P7 | `mixed_regime` counterexample rebuilt and `HistoryLabelError` added after the Codex review (2026-12-06; PREREG section 17 item 7) | fixture content of `mixed_regime` only; history output byte-identical (`history_byte_identity.txt`) | owner requested |
+| P8 | Naming projection (PREREG section 17 item 8): detector-visible property ids opaque, counterexamples use neutral `cx` ids (same change as D4) | detector-visible fixture files and manifest change; private labels, true topologies and corruption specs byte-identical | owner approved (ADR-004) |
+| P9 | Accepted metadata limitation (PREREG section 17 item 9): units, type and ownership still differ between relevant and unrelated properties (section 9) | detector must not select, filter or weight by unit, type or ownership | owner approved (ADR-004) |
 
 ### 8.4 Other changes made during M1
 
@@ -276,7 +279,7 @@ Requirement 10.8 requires listing items that affect the protocol, PREREG or appr
 |---|---|
 | Independent Codex review of the oracle and generator | Performed (Codex, 2026-12-06, `b32b41d`); owner accepted (ADR-004). Codex did not re-review the fixes in `f72f02f` or the id projection. |
 | `docs/PREREG.md` freeze | **FROZEN** (owner approved, ADR-004; checklist 7 of 7). Freezing commit id: `results/m1/freezing_commit.txt`. |
-| Manifest refresh and numeric tables | Refreshed from the freezing commit `6e8a5b9` (`results/m1/`). The regenerated `fixtures/m1_demo/` differs from the committed demo and is uncommitted; the owner decides whether to commit it. |
+| Manifest refresh and numeric tables | Refreshed from the freezing commit `6e8a5b9` (`results/m1/`). The regenerated `fixtures/m1_demo/` (projected ids) is committed in `bad25f1`; the earlier "uncommitted" note in `results/m1/demo_output.txt` is superseded by a dated note there. |
 | Merge to `main` | Not delegated; owner-controlled. |
 | M1 -> M2 go/no-go | **GO**, decided by the owner. |
 | Approval record for the label-schema regime move and for deviations marked "orchestrator approved" | Open. |

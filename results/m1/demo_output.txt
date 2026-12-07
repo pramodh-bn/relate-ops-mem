@@ -16,3 +16,4 @@ DEMO FILES DIFFERING FROM GIT HEAD 6e8a5b9 (git status --porcelain -- fixtures/m
  M fixtures/m1_demo/t4101/topology_view_2.json
 
 NOTE: 8 of 8 demo files differ from the committed demo at HEAD 6e8a5b9 (all 7 t4101 files plus demo_manifest.json are modified; the committed demo predates the id projection). The regenerated demo is uncommitted and awaits the owner's commit.
+NOTE (2026-12-06, added later): the regenerated demo described in the NOTE above was committed in bad25f1; the 'uncommitted' statement is superseded.
