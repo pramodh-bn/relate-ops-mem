@@ -36,3 +36,5 @@ Not delegated (remain with the owner): merges into main; the PREREG.md freeze; a
 4. Owner required the naming leaks to be fixed before the freeze: detector-visible property ids must not reveal relevance roles, and counterexample identifiers and paths must not reveal categories.
 5. Owner authorized M1 -> M2 (GO) and a PR merging dev into main.
 Order of execution: fix naming leaks and regenerate first, then freeze PREREG and refresh the manifest, then record the freezing commit separately, then open the dev -> main PR. The naming-leak change is made after Codex's review; whether Codex re-checks it is the owner's decision and is recorded in docs/M1_REPORT.md.
+# ADR-005 - Release M1 + M2 to main (2026-12-07, owner approved)
+Owner chose to release M1 (PR #7) and M2 (PR #8) together to main via PR #9 (Option B), accepting docs/M2_REPORT.md including its exploratory deviations D1-D10 and the recorded single holdout-label exposure (no detector change followed; artifact removed). The M3 gate remains a separate owner decision.
