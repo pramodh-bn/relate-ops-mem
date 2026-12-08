@@ -4,9 +4,9 @@ OpsMem is advisory procedure-specific familiarity computed from connected histor
 
 ## 1. Status and recommendation
 
-Status at this report (task 11 of 13): packaging, the two scanners, README, install guide, validation guide, video script, submission text, checkpoint 1 and the clean-install acceptance run are done and committed on `feature/m6-release`. Still to do after this report: the final full suite (task 12.1), the Antigravity read-only review and its dispositions (12.2, 12.3), and the pull request into `dev` (13). Those results are not in this version of the report and will be added to `results/m6/` and the pull request body.
+Status at this report (task 12.1 of 13): packaging, the two scanners, README, install guide, validation guide, video script, submission text, checkpoint 1, the clean-install acceptance run and the final full suite are done and committed on `feature/m6-release`. Still to do: the Antigravity read-only review and its dispositions (12.2, 12.3), and the pull request into `dev` (13). Those results are not in this version of the report and will be added to `results/m6/` and the pull request body.
 
-Advisory recommendation: the evidence so far supports accepting M6 once tasks 12 and 13 are complete. The clean install worked on a fresh clone and a fresh Python 3.12.10 environment with exit codes as expected, 13 of 13 demo runs matched, and no Frozen_Path changed. This is advisory. The M6 gate belongs to the Owner.
+Advisory recommendation: the evidence so far supports accepting M6 once the review and the pull request (tasks 12.2 to 13) are complete. The clean install worked on a fresh clone and a fresh Python 3.12.10 environment with exit codes as expected, 13 of 13 demo runs matched, and no Frozen_Path changed. This is advisory. The M6 gate belongs to the Owner.
 
 ## 2. Environment
 
@@ -67,7 +67,7 @@ Compared with `27fd620` (`git diff --name-status 27fd620 HEAD`, excluding `.kiro
 | Checkpoint 1 full suite | 1704 passed, 0 skipped, exit 0, 770.45 s | `results/m6/pytest_checkpoint1.txt` |
 | Clean clone, six test files | 60 passed, 3 skipped (`fixtures/m1 not present (clean clone)`), exit 0 | `results/m6/clean_install/p2_pytest.stdout.txt` |
 
-Breakdown of 1704: 1665 in the Codex review rerun (`results/codex_review/pytest_full_rerun.txt`, commit `1f820be`) plus 39 M6 tests. The final full suite of task 12.1 will replace the latest-run citation in README and HOW_TO_VALIDATE if it differs.
+Breakdown of 1704: 1665 in the Codex review rerun (`results/codex_review/pytest_full_rerun.txt`, commit `1f820be`) plus 39 M6 tests. Final full suite (task 12.1, `results/m6/pytest_final.txt`): 1704 passed, 0 failed, 0 skipped (`-rs` listed no skip), exit code 0, elapsed 13 min 7 s (pytest reports 785.40 s), run at commit `d996d91` (the code is identical to `e3897bf`; `d996d91` only adds the task status files). The count equals checkpoint 1, so the README and HOW_TO_VALIDATE citations stay unchanged. Frozen-path check (`results/m6/frozen_check_final.txt`): 0 changed files against `27fd620`, tracked and untracked.
 
 ## 7. Clean_Install_Check result
 
@@ -114,7 +114,7 @@ Evidence: `results/m6/clean_install/` and its `README.md`. Run on 2026-12-08, na
 - The Application Control result is for one machine and one policy. The earlier block of Hypothesis 6.170.28 was not reproduced.
 - The three M6 scan tests check wording, commands and numbers against the committed files; they do not prove that a reader understands the documents.
 - The rules page could not be fetched (deviation 7).
-- Tasks 12 and 13 (final suite, independent review, pull request) are not yet done; this report is a snapshot before them.
+- Tasks 12.2, 12.3 and 13 (independent review, dispositions, pull request) are not yet done; this report is a snapshot before them.
 
 ## 11. Open Owner actions
 
@@ -127,4 +127,4 @@ Evidence: `results/m6/clean_install/` and its `README.md`. Run on 2026-12-08, na
 
 ## 12. Wall-clock time against the estimate
 
-Start: 2026-12-07 22:12:01 -05:00 (`results/m6/start_time.txt`). At the end of task 11 (about 2026-12-08 00:35) about 2 h 23 min had passed, including two background full-suite waits (checkpoint 1 about 13 min) and the clean-install run, against the 3.0 h estimate (2.95 h of attention). Tasks 12 and 13 remain: a full-suite run of about 13 to 15 minutes, a review wait of about 10 minutes and the pull request. The final time will be given in the pull request body.
+Start: 2026-12-07 22:12:01 -05:00 (`results/m6/start_time.txt`). At the end of task 11 (about 2026-12-08 00:35) about 2 h 23 min had passed, including two background full-suite waits (checkpoint 1 about 13 min) and the clean-install run, against the 3.0 h estimate (2.95 h of attention). The final full suite took about 13 minutes. Tasks 12.2 to 13 remain: a review wait of about 10 minutes and the pull request. The final time will be given in the pull request body.
