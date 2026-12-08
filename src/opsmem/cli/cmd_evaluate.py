@@ -18,6 +18,7 @@ from opsmem.cli.common import (
     EXIT_OK,
     JSON_HELP,
     ROOT_HELP,
+    IntegrityFailure,
     InputError,
     check_templates,
     dump_json,
@@ -53,6 +54,12 @@ FIELD_TABLE_M4: tuple[tuple[str, str], ...] = (
 )
 
 M3_OFFICIAL = "main"
+# The defined M3 gate outcomes (docs/PREREG.md, evaluation/gate.py OUTCOMES). Copied here
+# because the CLI must not import opsmem.evaluation. Codex review F2: a stored outcome
+# outside this set, or an official outcome other than the frozen ADR-007 result, is an
+# integrity failure (exit 3), not a number to print.
+M3_OUTCOMES = frozenset({"INCONCLUSIVE", "STOP", "NARROW", "GO"})
+M3_OFFICIAL_OUTCOME = "NARROW"
 M3_DESCRIPTIVE = ("corrupt", "sparse")
 M4_REVISIONS = ("r1", "r2")
 
@@ -158,13 +165,14 @@ def _m3(doc: Mapping[str, Any]) -> dict[str, Any]:
         _row(label, _count(inputs.get(nk), f"m3.inputs.{nk}"), _count(inputs.get(dk), f"m3.inputs.{dk}"))
         for label, nk, dk in FIELD_TABLE_M3
     ]
+    outcomes = {c: outcome(c) for c in (M3_OFFICIAL, *M3_DESCRIPTIVE)}
     return {
         "official_condition": M3_OFFICIAL,
-        "official_outcome": outcome(M3_OFFICIAL),
+        "official_outcome": outcomes[M3_OFFICIAL],
         "experiment_valid": valid,
         "invalid_reasons_recorded": reasons,
         "rows": rows,
-        "descriptive": [{"condition": c, "outcome": outcome(c)} for c in M3_DESCRIPTIVE],
+        "descriptive": [{"condition": c, "outcome": outcomes[c]} for c in M3_DESCRIPTIVE],
     }
 
 
@@ -194,15 +202,33 @@ def _m4(doc: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def _check_consistent(m3: Mapping[str, Any], m4: Mapping[str, Any]) -> None:
+    """Raise IntegrityFailure when the parsed results contradict each other or the frozen result."""
+    if m3["official_outcome"] != M3_OFFICIAL_OUTCOME:
+        raise IntegrityFailure("results are inconsistent: official M3 outcome")
+    if any(d["outcome"] not in M3_OUTCOMES for d in m3["descriptive"]) or (
+        m3["official_outcome"] not in M3_OUTCOMES
+    ):
+        raise IntegrityFailure("results are inconsistent: M3 outcome is not a defined gate value")
+    rows = list(m3["rows"])
+    for rev in M4_REVISIONS:
+        rows += m4["revisions"][rev]
+    for row in rows:
+        if row["numerator"] > row["denominator"]:
+            raise IntegrityFailure(f"results are inconsistent: count above total ({row['label']})")
+
+
 def load_results(root: Path) -> dict[str, Any]:
     """Read and validate both committed result files; return ``{"m3": ..., "m4": ...}``.
 
-    Raises InputError (exit 4) on a missing file or a missing or mistyped table field,
-    before any output exists.
+    Raises InputError (exit 4) on a missing file or a missing or mistyped table field, and
+    IntegrityFailure (exit 3) on a value that is well formed but inconsistent (an undefined
+    or non-official M3 outcome, a numerator above its denominator), before any output exists.
     """
     root = Path(root)
     m3 = _m3(_read_json(root / M3_REL, M3_REL))
     m4 = _m4(_read_json(root / M4_REL, M4_REL))
+    _check_consistent(m3, m4)
     return {"m3": m3, "m4": m4}
 
 

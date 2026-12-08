@@ -230,4 +230,20 @@ def test_exit_5_unexpected_exception() -> None:
         code, out, err = run_main(["seed", "--out", "unused"])
     assert code == 5
     assert out == ""
-    assert err == "error: RuntimeError: kaboom\n"
+    assert err == "error: RuntimeError\n"
+    assert "kaboom" not in err + out
+
+
+@pytest.mark.parametrize(
+    "message",
+    [r"C:\Users\someone\secret\file.txt", "/home/someone/secret/file.txt"],
+)
+def test_exit_5_message_with_path_is_not_printed(message: str) -> None:
+    with mock.patch.object(cmd_seed, "run", side_effect=RuntimeError(message)):
+        code, out, err = run_main(["seed", "--out", "unused"])
+    assert code == 5
+    assert out == ""
+    assert "RuntimeError" in err
+    assert "secret" not in err and "someone" not in err
+    assert "C:" not in err and "/home" not in err
+    assert err == "error: RuntimeError\n"

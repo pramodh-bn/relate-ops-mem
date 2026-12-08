@@ -197,6 +197,35 @@ class Gateway:
                 ("state changed since assessment",),
                 tuple(changed),
             )
+        # The supplied disposition is not trusted: recompute the assessment from the
+        # store and the detector and require it to equal the supplied one.
+        try:
+            fresh = self.assess(
+                assessment.request, contract_version_id=snap.contract_version_id
+            )
+        except Exception as exc:
+            return ExecutionAttempt(
+                ExecStatus.FAILED_CLOSED,
+                (f"recheck error: {type(exc).__name__}",),
+                ("recheck_error",),
+            )
+        if fresh.error is not None:
+            return ExecutionAttempt(
+                ExecStatus.FAILED_CLOSED,
+                (f"recheck error: {fresh.error[0]}",),
+                ("recheck_error",),
+            )
+        if (
+            fresh.disposition is not Disposition.ELIGIBLE
+            or fresh.snapshot is None
+            or fresh.snapshot.snapshot_id != snap.snapshot_id
+            or fresh != assessment
+        ):
+            return ExecutionAttempt(
+                ExecStatus.FAILED_CLOSED,
+                ("supplied assessment differs from a fresh assessment",),
+                ("assessment_mismatch",),
+            )
         return ExecutionAttempt(
             ExecStatus.SIMULATED_RAN, ("simulated run in TEST mode; nothing executed",), ()
         )

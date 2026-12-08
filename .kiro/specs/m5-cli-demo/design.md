@@ -377,10 +377,11 @@ For any manifest over a set of file contents, `check_entries` returns no problem
 | `seed --out` path exists | `cmd_seed` | `InputError`, exit 4, path untouched |
 | `seed` fails after the store was created | `cmd_seed` | `InputError`, exit 4, partial store left in place and named as such (the CLI never deletes) |
 | Committed_Results missing, unreadable or field absent | `load_results` | `InputError`, exit 4, no partial output |
+| Committed_Results inconsistent (official M3 outcome not NARROW, outcome outside the gate set, numerator above denominator) | `load_results` (`_check_consistent`) | `IntegrityFailure`, one line on standard error, standard output empty, exit 3 (owner decision 2026-12-08, Codex review F2) |
 | Results flag `experiment_valid` or `valid` false | `cmd_evaluate` | output printed, exit 3 |
 | Assessment error (tampered contract record, non-finite value, internal gateway error) | `cmd_check`, `cmd_demo` | REVIEW assessment printed with its error, exit 3 |
 | Demo run differs from expected Disposition | `cmd_demo` | all runs printed, summary shows `no`, exit 3 |
-| Unexpected exception | `main` | one line `error: <Type>: <message>`, exit 5 |
+| Unexpected exception | `main` | one line `error: <Type>` (no message; owner decision 2026-12-08), exit 5 |
 | Write to a closed pipe or console encoding error | `emit` | bytes are written to the buffer; if the buffer write raises `OSError`, exit 5 |
 
 The Gateway keeps its M4 rule: any error during assessment gives REVIEW and never ELIGIBLE. The recheck fails closed on any difference or error.

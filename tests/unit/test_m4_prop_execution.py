@@ -6,6 +6,12 @@ Simulated execution succeeds only for an eligible, unchanged state. The fake
 repository serves real, hash-consistent contract records built with
 ``ContractRevision.build`` and ``opsmem.contracts.io.to_record``. Self-contained
 fakes (no shared helper) so this file does not depend on other tasks.
+
+Codex review F1: ``simulate_execution`` re-runs ``assess`` and requires the
+supplied assessment to equal it. ELIGIBLE assessments here therefore come from a
+real ``Gateway.assess`` call (real contract evaluation, stub detector returning
+FAMILIAR). A hand-built ELIGIBLE assessment (``fabricated``) or a real one with a
+replaced field (``altered``) gives FAILED_CLOSED with ``assessment_mismatch``.
 """
 
 from __future__ import annotations
@@ -18,6 +24,7 @@ from datetime import datetime, timezone
 from hypothesis import Phase, given, settings
 from hypothesis import strategies as st
 
+from opsmem.contracts.evaluate import ContractVerdict
 from opsmem.contracts.io import to_record
 from opsmem.contracts.types import (
     BoolPredicate,
@@ -27,7 +34,14 @@ from opsmem.contracts.types import (
     canonical_json,
 )
 from opsmem.detector.config import DETECTOR_VERSION, DetectorConfig
-from opsmem.detector.types import CurrentObservation, DetectionRequest
+from opsmem.detector.types import (
+    CurrentObservation,
+    DetectionRequest,
+    DetectionResult,
+    PropertyResult,
+    ReasonCode,
+    Status,
+)
 from opsmem.gateway.assess import Gateway
 from opsmem.gateway.disposition import Disposition
 from opsmem.gateway.snapshot import build_snapshot
@@ -99,8 +113,19 @@ class FakeRepo:
 
 
 class StubDetector:
-    def check(self, request):  # never used by simulate_execution
-        raise AssertionError("detector must not be called during simulate_execution")
+    """Deterministic FAMILIAR result with one property (the real detector is not needed)."""
+
+    def check(self, request):
+        return DetectionResult(
+            procedure_version_id=request.procedure_version_id,
+            decision_time=request.decision_time,
+            summary=Status.FAMILIAR,
+            summary_reason=ReasonCode.OK,
+            novelty_flag=False,
+            uncertainty_flag=False,
+            properties=(PropertyResult("p1", Status.FAMILIAR, ReasonCode.OK, n=5),),
+            detector_version="stub",
+        )
 
 
 def _revision(rev: int, predicates, supersedes: str | None) -> ContractRevision:
@@ -115,11 +140,35 @@ def _record(rev: int, predicates, supersedes: str | None = None) -> ContractReco
 REQUEST = DetectionRequest(
     procedure_version_id=PV,
     decision_time=T0,
-    observations=(CurrentObservation("p1", 1.0, "float", "W", T0),),
+    observations=(
+        CurrentObservation("p1", 1.0, "float", "W", T0),
+        CurrentObservation("b1", True, "bool", None, T0),
+    ),
 )
+# Same request without observations: the contract is UNKNOWN, so the real
+# assessment is REVIEW, never ELIGIBLE.
+EMPTY_REQUEST = DetectionRequest(procedure_version_id=PV, decision_time=T0, observations=())
+
+
+def _gateway(repo: FakeRepo) -> Gateway:
+    return Gateway(repo, StubDetector(), CFG)
 
 
 def _assessment(repo: FakeRepo, disposition=Disposition.ELIGIBLE, error=None) -> Assessment:
+    """A real assessment from ``Gateway.assess``. A ``disposition`` or ``error``
+    other than the real values replaces that field on the real assessment."""
+    active = max(repo.records, key=lambda r: r.revision)
+    real = _gateway(repo).assess(REQUEST, contract_version_id=active.contract_version_id)
+    assert real.error is None and real.disposition is Disposition.ELIGIBLE
+    if disposition is not Disposition.ELIGIBLE:
+        real = dataclasses.replace(real, disposition=disposition)
+    if error is not None:
+        real = dataclasses.replace(real, error=error)
+    return real
+
+
+def _fabricated(repo: FakeRepo) -> Assessment:
+    """The shape the old helper built: ELIGIBLE with no contract and no detector result."""
     active = max(repo.records, key=lambda r: r.revision)
     snap = build_snapshot(
         REQUEST,
@@ -134,47 +183,42 @@ def _assessment(repo: FakeRepo, disposition=Disposition.ELIGIBLE, error=None) ->
         contract=None,
         detector=None,
         unread=(),
-        disposition=disposition,
+        disposition=Disposition.ELIGIBLE,
         reasons=("test",),
         snapshot=snap,
-        error=error,
     )
 
 
 AUTH = SimulatedAuthorization(granted_by="tester", test_mode=True)
 
 
-def _gateway(repo: FakeRepo) -> Gateway:
-    return Gateway(repo, StubDetector(), CFG)
-
-
 @st.composite
 def predicate_lists(draw, closure):
-    """1 to 3 Bool and Linear predicates over closure property ids, unique ids."""
-    pids = [e.property_id for e in closure]
+    """1 to 3 predicates the REQUEST satisfies (p1 = 1.0 W, b1 = True), unique ids."""
     n = draw(st.integers(1, 3))
     preds = []
     for i in range(n):
         if draw(st.booleans()):
-            preds.append(
-                BoolPredicate(f"b{i}", draw(st.sampled_from(pids)), draw(st.booleans()))
-            )
+            preds.append(BoolPredicate(f"b{i}", "b1", True))
         else:
-            chosen = draw(st.lists(st.sampled_from(pids), min_size=1, max_size=3, unique=True))
-            terms = tuple((p, draw(st.sampled_from([-3, -2, -1, 1, 2, 3]))) for p in chosen)
             threshold = draw(
                 st.one_of(
-                    st.integers(-5, 5),
-                    st.floats(-1000, 1000, allow_nan=False, allow_infinity=False),
+                    st.integers(-5, 1),
+                    st.floats(-1000, 1, allow_nan=False, allow_infinity=False),
                 )
             )
-            preds.append(LinearPredicate(f"l{i}", terms, threshold, "W"))
+            preds.append(LinearPredicate(f"l{i}", (("p1", 1),), threshold, "W"))
     return preds
 
 
 @st.composite
 def worlds(draw):
     closure = draw(closures)
+    closure = [e for e in closure if e.property_id not in ("p1", "b1")]
+    closure += [
+        ClosureEntry("p1", ("n1",), (), "float", "W"),
+        ClosureEntry("b1", ("n2",), (), "bool", None),
+    ]
     n_rev = draw(st.integers(1, 3))
     records = []
     for i in range(1, n_rev + 1):
@@ -341,18 +385,79 @@ def test_error_assessment_or_missing_snapshot_is_refused(repo):
     gw = _gateway(repo)
     with_error = _assessment(repo, error=("RuntimeError", "x"))
     assert gw.simulate_execution(with_error, AUTH).status is ExecStatus.REFUSED
-    no_snapshot = Assessment(
-        request=REQUEST,
-        contract=None,
-        detector=None,
-        unread=(),
-        disposition=Disposition.ELIGIBLE,
-        reasons=(),
-        snapshot=None,
-    )
+    no_snapshot = dataclasses.replace(_assessment(repo), snapshot=None)
     assert gw.simulate_execution(no_snapshot, AUTH).status is ExecStatus.REFUSED
 
 
 def test_fake_repository_has_no_write_methods():
     public = {n for n in dir(FakeRepo) if not n.startswith("_")}
     assert not any(w in n for n in public for w in ("add", "write", "delete", "update", "put"))
+
+
+# ---- Codex review F1: a supplied ELIGIBLE assessment is not trusted ----------
+
+
+def _altered(repo: FakeRepo, how: str) -> Assessment:
+    real = _assessment(repo)
+    if how == "review_made_eligible":
+        review = _gateway(repo).assess(
+            EMPTY_REQUEST, contract_version_id=real.snapshot.contract_version_id
+        )
+        assert review.disposition is Disposition.REVIEW
+        return dataclasses.replace(review, disposition=Disposition.ELIGIBLE)
+    if how == "contract_replaced":
+        other = dataclasses.replace(real.contract, verdict=ContractVerdict.INVALID)
+        return dataclasses.replace(real, contract=other)
+    if how == "contract_dropped":
+        return dataclasses.replace(real, contract=None)
+    if how == "detector_replaced":
+        other = dataclasses.replace(real.detector, detector_version="other")
+        return dataclasses.replace(real, detector=other)
+    if how == "unread_added":
+        return dataclasses.replace(real, unread=("x",))
+    raise AssertionError(how)
+
+
+ALTERATIONS = [
+    "review_made_eligible",
+    "contract_replaced",
+    "contract_dropped",
+    "detector_replaced",
+    "unread_added",
+]
+
+
+@SETTINGS
+@given(repo=worlds())
+def test_fabricated_eligible_assessment_never_runs(repo):
+    before = repo.state()
+    attempt = _gateway(repo).simulate_execution(_fabricated(repo), AUTH)
+    assert attempt.status is ExecStatus.FAILED_CLOSED
+    assert attempt.status is not ExecStatus.SIMULATED_RAN
+    assert attempt.changed_fields == ("assessment_mismatch",)
+    assert repo.state() == before
+
+
+@SETTINGS
+@given(repo=worlds(), how=st.sampled_from(ALTERATIONS))
+def test_altered_assessment_never_runs(repo, how):
+    altered = _altered(repo, how)
+    before = repo.state()
+    attempt = _gateway(repo).simulate_execution(altered, AUTH)
+    assert attempt.status is ExecStatus.FAILED_CLOSED
+    assert attempt.changed_fields == ("assessment_mismatch",)
+    assert repo.state() == before
+
+
+@SETTINGS
+@given(repo=worlds())
+def test_detector_error_in_fresh_assessment_fails_closed(repo):
+    assessment = _assessment(repo)
+
+    class Boom:
+        def check(self, request):
+            raise RuntimeError("detector down")
+
+    attempt = Gateway(repo, Boom(), CFG).simulate_execution(assessment, AUTH)
+    assert attempt.status is ExecStatus.FAILED_CLOSED
+    assert attempt.changed_fields == ("recheck_error",)

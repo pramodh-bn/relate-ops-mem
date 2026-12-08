@@ -79,11 +79,14 @@ Out of scope: any UI, dashboard or web server; any LLM; real infrastructure or r
 2. WHEN a Subcommand succeeds, THE CLI SHALL exit with code 0.
 3. IF the arguments are invalid or a required argument is missing, THEN THE CLI SHALL print one line to standard error and exit with code 2.
 4. IF an input file, a store, a Committed_Results file or a fixture file named by the Demo_Catalog is missing or malformed, THEN THE CLI SHALL print one line naming the problem to standard error and exit with code 4.
-5. IF an assessment carries an error, a demo run differs from its expected Disposition, or a Committed_Results file is inconsistent, THEN THE CLI SHALL still print the result and exit with code 3.
-6. IF an unexpected exception occurs, THEN THE CLI SHALL print one line with the exception type and message to standard error and exit with code 5.
+5. IF an assessment carries an error or a demo run differs from its expected Disposition, THEN THE CLI SHALL still print the result and exit with code 3. IF a Committed_Results file is inconsistent (the official M3 outcome is not NARROW, an outcome is outside the gate set, or a numerator is above its denominator), THEN `evaluate` SHALL print nothing to standard output, SHALL print one line to standard error and SHALL exit with code 3.
+   - Amendment (owner decision 2026-12-08, Codex review F2): the inconsistent-results case is a narrow exception to the print-then-exit-3 rule. The stored validity flags `experiment_valid` and `valid` being false are not inconsistency under this amendment: `evaluate` still prints the result and exits with code 3 for them.
+6. IF an unexpected exception occurs, THEN THE CLI SHALL print one line with the exception type only (for example `error: RuntimeError`) to standard error, SHALL print no exception message, and SHALL exit with code 5.
+   - Amendment (owner decision 2026-12-08): the message is withheld because it can carry absolute paths or other local text.
 7. WHEN an assessment is returned, THE CLI SHALL exit with code 0 for each of the four Dispositions.
 8. WHERE the option `--json` is given, THE CLI SHALL print exactly one JSON document with sorted keys, two-space indent, ASCII escapes and a single trailing LF to standard output.
 9. THE CLI SHALL write standard output as UTF-8 with LF line endings and SHALL include no timestamp, elapsed time, absolute path or temporary directory name in any output.
+   - Clarification (2026-12-08, from the Codex review, finding F3): no runtime-generated timestamp. Synthetic evidence times read from the committed fixtures (decision time and observation times) are shown.
 10. THE CLI SHALL print the Claim_Notice at the start of the text output and in the `claim_notice` field of the JSON document of every Subcommand except `--help` and error lines.
 11. WHEN a JSON document is produced, THE CLI SHALL include `schema_version`, `command`, `mode` (value `TEST`) and `claim_notice`.
 12. WHEN the same Subcommand with the same arguments runs twice on unchanged inputs, THE CLI SHALL produce byte-identical standard output, in text mode and in `--json` mode.
