@@ -1,0 +1,5 @@
+name: p1_console_help
+command: <redacted>\venv\Scripts\opsmem.exe --help
+cwd: <redacted>
+exit_code: 0
+elapsed_s: 0.91

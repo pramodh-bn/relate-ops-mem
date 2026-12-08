@@ -1,0 +1,5 @@
+name: p1_usage_error
+command: <redacted>\venv\Scripts\python.exe -m opsmem demo --nope
+cwd: <redacted>\clone
+exit_code: 2
+elapsed_s: 0.34

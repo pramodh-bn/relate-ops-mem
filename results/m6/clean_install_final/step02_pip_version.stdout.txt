@@ -1,0 +1,1 @@
+pip 25.0.1 from <redacted>\venv\Lib\site-packages\pip (python 3.12)

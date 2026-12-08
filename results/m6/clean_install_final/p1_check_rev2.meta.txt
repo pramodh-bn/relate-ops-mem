@@ -1,0 +1,5 @@
+name: p1_check_rev2
+command: <redacted>\venv\Scripts\python.exe -m opsmem check --store <redacted>\store --state fixtures/m4/demo/states/unfamiliar_harm.json --procedure-version t4101-procedure_1-v1 --contract-revision 2
+cwd: <redacted>\clone
+exit_code: 0
+elapsed_s: 0.53

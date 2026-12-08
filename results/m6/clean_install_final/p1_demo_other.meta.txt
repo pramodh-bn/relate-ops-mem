@@ -1,0 +1,5 @@
+name: p1_demo_other
+command: <redacted>\venv\Scripts\python.exe -m opsmem demo
+cwd: <redacted>
+exit_code: 0
+elapsed_s: 3.92

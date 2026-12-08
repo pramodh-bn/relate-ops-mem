@@ -1,0 +1,5 @@
+name: p2_pytest_m4_unguarded
+command: <redacted>\venv\Scripts\python.exe -m pytest -q --continue-on-collection-errors -p no:cacheprovider tests/integration/test_m4_contract_store.py tests/integration/test_m4_contract_fixtures.py tests/integration/test_m4_contracts_relate.py tests/integration/test_m4_gateway_relate.py tests/integration/test_m4_demo_scenarios.py tests/evaluation/test_m4_base_parity.py tests/evaluation/test_m4_authoring_isolation.py tests/evaluation/test_m4_replay_synthetic.py
+cwd: <redacted>\clone
+exit_code: 1
+elapsed_s: 26.45

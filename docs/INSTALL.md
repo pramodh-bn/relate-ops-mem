@@ -59,7 +59,7 @@ opsmem demo --scenario familiar_success
 python -m pip install -e ".[dev]"
 ```
 
-**The full suite needs `fixtures/m1`.** That directory (about 28 MB, 148 files) is generated locally and ignored by Git, so a fresh clone does not have it. Several M4 test files read it without a skip guard and fail on a clean clone: `test_m4_contract_store.py`, `test_m4_contract_fixtures.py`, `test_m4_contracts_relate.py`, `test_m4_gateway_relate.py`, `test_m4_demo_scenarios.py`, `test_m4_base_parity.py`, `test_m4_authoring_isolation.py` and `test_m4_replay_synthetic.py`. Only the M5 bundle tests (three tests) skip cleanly.
+**The full suite needs `fixtures/m1`.** That directory (about 28 MB, 148 files) is generated locally and ignored by Git, so a fresh clone does not have it. Several M4 test files read it without a skip guard and fail on a clean clone (44 failed and 39 errors in the recorded run, `results/m6/clean_install_final/p2_pytest_m4_unguarded.stdout.txt`): `test_m4_contract_store.py`, `test_m4_contract_fixtures.py`, `test_m4_contracts_relate.py`, `test_m4_gateway_relate.py`, `test_m4_demo_scenarios.py`, `test_m4_base_parity.py`, `test_m4_authoring_isolation.py` and `test_m4_replay_synthetic.py`. Three M5 bundle tests skip with a stated reason; the files above fail instead of skipping.
 
 (a) Clean-clone subset, without `fixtures/m1` (the M5 bundle, demo and CLI tests and the M6 tests; about 1 to 2 minutes; three tests skip with the reason `fixtures/m1 not present (clean clone)`):
 
@@ -158,15 +158,15 @@ python -m opsmem demo --root <clone-dir>
 | `error: the following arguments are required: ...` (exit 2) | A required option is missing, for example `--store` or `--out`. | Add the named options. `python -m opsmem <command> --help` lists them. |
 | `error: output path already exists; nothing was changed` (exit 4) | The `--out` directory of `seed` already exists. `seed` never writes into an existing path. | Choose a path that does not exist, or remove the old store directory. |
 | `error: demo bundle does not match its manifest: ...` (exit 3) | A committed demo file was edited, or line endings were converted by Git on checkout. | Restore the files (`git checkout -- fixtures`) and keep the repository's `.gitattributes`. A listed missing file gives exit 4 instead. |
-| The test suite seems to hang | The full suite takes about 13 minutes (1704 tests in the latest recorded run, `results/m6/pytest_final.txt`, commit d996d91). | Wait, or run the clean-clone subset from step 7. |
+| The test suite seems to hang | The full suite takes about 13 minutes (1708 tests in the latest recorded run, `results/m6/pytest_final_rerun.txt`, commit 186cb73). | Wait, or run the clean-clone subset from step 7. |
 | Many M4 tests fail with a missing-file error for `fixtures/m1/...` | `fixtures/m1` is not in the clone (it is generated locally and ignored by Git). | Generate it (step 7, part b) or run the clean-clone subset (step 7, part a). |
 | `ModuleNotFoundError: No module named 'relate'` | OpsMem was installed without its dependency (for example with `--no-deps`). | Run `python -m pip install -e .` without `--no-deps`. |
 
 ## Recorded clean install
 
-Date: 2026-12-08. Native Windows 11 only. Linux and WSL2 were not run. Raw files: `results/m6/clean_install/` (summary: `results/m6/clean_install/README.md`).
+Date: 2026-12-08. Native Windows 11 only. Linux and WSL2 were not run. Raw files: `results/m6/clean_install_final/` (summary: `results/m6/clean_install_final/README.md`). This is a rerun made after the install instructions changed (the `fixtures/m1` statement and the clean-clone subset command). The first run, kept as history, is in `results/m6/clean_install/` (commit `9d47f9b`, 60 passed and 3 skipped in the same six files before the command-scan tests were strengthened).
 
-Method: a local clone of branch `feature/m6-release` at commit `9d47f9b`, outside the repository and without `fixtures/m1`, and a new virtual environment made with `py -3.12` (Python 3.12.10, pip 25.0.1).
+Method: a local clone of branch `feature/m6-release` at commit `186cb73`, outside the repository and without `fixtures/m1`, and a new virtual environment made with `py -3.12` (Python 3.12.10, pip 25.0.1).
 
 | Step | Exit code | Result |
 |---|---|---|
@@ -178,8 +178,9 @@ Method: a local clone of branch `feature/m6-release` at commit `9d47f9b`, outsid
 | `python -m opsmem evaluate`, both directories | 0 | gate outcome NARROW |
 | `seed`, `inspect`, `check` (revision 1 and 2) | 0 | ADVISORY_REVIEW and REJECT |
 | `pip install -e ".[dev]"` | 0 | pytest 9.2.0, hypothesis 6.155.7, jsonschema 4.26.0 and their dependencies |
-| the six test files of the clean-install check | 0 | 60 passed, 3 skipped (reason `fixtures/m1 not present (clean clone)`) |
+| the clean-clone subset command of step 7 (a), exactly as written there | 0 | 64 passed, 3 skipped (reason `fixtures/m1 not present (clean clone)`), 63.77 s in the recorded run |
+| eight M4 test files that read `fixtures/m1` without a skip guard | 1 (expected) | 15 passed, 44 failed, 39 errors, all `FileNotFoundError` for `fixtures/m1/...` |
 
-Installed versions (`pip freeze` after phase 2, `results/m6/clean_install/pip_freeze_phase2.txt`): attrs 26.1.0, colorama 0.4.6, hypothesis 6.155.7, iniconfig 2.3.1, jsonschema 4.26.0, jsonschema-specifications 2025.9.1, opsmem 0.1.0 (editable), packaging 26.4, pluggy 1.7.0, Pygments 2.21.0, pytest 9.2.0, referencing 0.37.0, relate-db 1.5.0, rpds-py 2026.9.1, sortedcontainers 2.4.0, typing_extensions 4.16.0. Phase 1 (`pip_freeze_phase1.txt`) holds opsmem and relate-db 1.5.0 only.
+Installed versions (`pip freeze` after phase 2, `results/m6/clean_install_final/pip_freeze_phase2.txt`; identical package list in the first run): attrs 26.1.0, colorama 0.4.6, hypothesis 6.155.7, iniconfig 2.3.1, jsonschema 4.26.0, jsonschema-specifications 2025.9.1, opsmem 0.1.0 (editable), packaging 26.4, pluggy 1.7.0, Pygments 2.21.0, pytest 9.2.0, referencing 0.37.0, relate-db 1.5.0, rpds-py 2026.9.1, sortedcontainers 2.4.0, typing_extensions 4.16.0. Phase 1 (`results/m6/clean_install_final/pip_freeze_phase1.txt`) holds opsmem and relate-db 1.5.0 only.
 
-Application Control: no block. Windows Application Control was active, and no pip error, import error or blocked-file message occurred. Two native extensions were installed and loaded: `relate\_native.pyd` (relate-db, phase 1) and `rpds\rpds.cp312-win_amd64.pyd` (rpds-py, phase 2). Hypothesis 6.155.7 contains no `.pyd`. No `.dll` file was installed. Every dependency imported without error: `relate` (the module installed by relate-db 1.5.0), `pytest`, `hypothesis`, `jsonschema`, `attrs`, `referencing`, `rpds` and `opsmem`. The block of the native extension in Hypothesis 6.170.28 was seen earlier (`docs/M1_REPORT.md`, deviation D1) and was not retested. Details: `results/m6/clean_install/application_control.txt`.
+Application Control: no block. Windows Application Control was active, and no pip error, import error or blocked-file message occurred. Two native extensions were installed and loaded: `relate\_native.pyd` (relate-db, phase 1) and `rpds\rpds.cp312-win_amd64.pyd` (rpds-py, phase 2). Hypothesis 6.155.7 contains no `.pyd`. No `.dll` file was installed. Every dependency imported without error: `relate` (the module installed by relate-db 1.5.0), `pytest`, `hypothesis`, `jsonschema`, `attrs`, `referencing`, `rpds` and `opsmem`. The block of the native extension in Hypothesis 6.170.28 was seen earlier (`docs/M1_REPORT.md`, deviation D1) and was not retested. Details of the first run: `results/m6/clean_install/application_control.txt`; the rerun lists the same two native extensions in `results/m6/clean_install_final/native_extensions_phase1.txt` and `native_extensions_phase2.txt` and imported every dependency (`p2_imports.stdout.txt`).

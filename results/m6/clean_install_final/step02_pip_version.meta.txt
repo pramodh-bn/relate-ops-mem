@@ -1,0 +1,5 @@
+name: step02_pip_version
+command: <redacted>\venv\Scripts\python.exe -m pip --version
+cwd: <redacted>
+exit_code: 0
+elapsed_s: 0.66
