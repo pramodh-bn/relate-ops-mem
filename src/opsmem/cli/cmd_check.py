@@ -1,4 +1,4 @@
-"""`check` subcommand: argument definition; the body is added by a later task."""
+"""`check` subcommand: assess one state file against a store, read-only and advisory."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from opsmem.cli.common import (
     IntegrityFailure,
     UsageError,
     check_templates,
+    check_user_path,
     dump_json,
     envelope,
 )
@@ -21,6 +22,7 @@ from opsmem.detector.detector import FamiliarityDetector
 from opsmem.gateway.assess import Gateway
 from opsmem.gateway.demo import request_from_state
 from opsmem.gateway.render import render_text, to_dict
+from opsmem.repository.errors import RepositoryError
 from opsmem.repository.store import OpsMemRepository
 
 NAME = "check"
@@ -40,7 +42,7 @@ def add_arguments(sub: argparse.ArgumentParser) -> None:
 def _read_state(path: str, index: int) -> dict:
     """Return the state at ``index`` of the file's ``states`` list (InputError on any problem)."""
     try:
-        doc = json.loads(Path(path).read_bytes().decode("utf-8"))
+        doc = json.loads(check_user_path(path).read_bytes().decode("utf-8"))
     except (OSError, ValueError) as exc:
         raise InputError("state file missing or not valid JSON") from exc
     states = doc.get("states") if isinstance(doc, dict) else None
@@ -55,10 +57,11 @@ def _read_state(path: str, index: int) -> dict:
 
 
 def _open_store(path: str) -> OpsMemRepository:
-    if not Path(path).is_dir():
+    store = check_user_path(path)
+    if not store.is_dir():
         raise InputError("store directory not found")
     try:
-        return OpsMemRepository(Path(path), read_only=True)
+        return OpsMemRepository(store, read_only=True)
     except Exception as exc:
         raise InputError(f"cannot open store read-only: {type(exc).__name__}") from exc
 
@@ -73,18 +76,21 @@ def run(args: argparse.Namespace) -> tuple[str, int]:
     except (KeyError, TypeError, ValueError) as exc:
         raise InputError("state entry malformed") from exc
 
-    with _open_store(args.store) as repo:
-        before = repo.counts()
-        if not repo.has_procedure_version(pv):
-            raise InputError("procedure version unknown in this store")
-        rec = next((r for r in repo.contract_versions(pv) if r.revision == args.contract_revision), None)
-        if rec is None:
-            raise InputError(f"no contract with revision {args.contract_revision} for this procedure version")
-        assessment = Gateway(repo, FamiliarityDetector(repo)).assess(
-            request, contract_version_id=rec.contract_version_id
-        )
-        if repo.counts() != before:  # pragma: no cover - read-only handle
-            raise IntegrityFailure("store counts changed during check")
+    try:
+        with _open_store(args.store) as repo:
+            before = repo.counts()
+            if not repo.has_procedure_version(pv):
+                raise InputError("procedure version unknown in this store")
+            rec = next((r for r in repo.contract_versions(pv) if r.revision == args.contract_revision), None)
+            if rec is None:
+                raise InputError(f"no contract with revision {args.contract_revision} for this procedure version")
+            assessment = Gateway(repo, FamiliarityDetector(repo)).assess(
+                request, contract_version_id=rec.contract_version_id
+            )
+            if repo.counts() != before:  # pragma: no cover - read-only handle
+                raise IntegrityFailure("store counts changed during check")
+    except RepositoryError as exc:
+        raise InputError(f"store query failed: {type(exc).__name__}") from exc
 
     if args.json:
         out = dump_json(envelope("check", {"assessment": to_dict(assessment)}))

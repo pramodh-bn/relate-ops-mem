@@ -16,6 +16,7 @@ from opsmem.cli.common import (
     JSON_HELP,
     InputError,
     check_templates,
+    check_user_path,
     dump_json,
     envelope,
 )
@@ -208,8 +209,8 @@ def _verified(rec: Any) -> bool:
 
 
 def run(args: argparse.Namespace) -> tuple[str, int]:
-    store = Path(args.store)
-    if not store.exists():
+    store = check_user_path(args.store)
+    if not store.is_dir():
         raise InputError("store not found")
     pv = args.procedure_version
     try:

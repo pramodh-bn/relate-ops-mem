@@ -1,12 +1,12 @@
 # M5 report: CLI demo
 
-Branch `feature/m5-cli`, start commit `c1ef444`, state at writing: `7e40ec5` plus this report. Source of every number: files under `results/m5/`, `git log c1ef444..HEAD`, and `.kiro/specs/m5-cli-demo/`. Sections marked "pending task 15" are updated after the final full suite and the Antigravity review.
+Branch `feature/m5-cli`, start commit `c1ef444`, state at writing: `7e40ec5` plus this report; updated through task 15.3 (sections 1, 14 and 15). Source of every number: files under `results/m5/`, `git log c1ef444..HEAD`, and `.kiro/specs/m5-cli-demo/`. Task 15 (final suite, Antigravity review, review dispositions) is recorded in section 15.
 
 All wording stays inside the ADR-007 narrowed claim: in this synthetic setting, connected history adds harm detection over contract-only checks and over other-procedure history (H0, with the asymmetric version-compatibility confound), at a high review burden. OpsMem is advisory procedure-specific familiarity. It is not safety certification, not authorization and not a production gateway. The evidence is synthetic.
 
 ## 1. Status and advisory recommendation
 
-- Tasks 1 to 14 are done (clean-clone check and this report included). Task 15.1 (final full suite and clean-clone rerun) is done, see section 15. Task 15.2 (Antigravity read-only review), 15.3 and 16 (pull request) are pending.
+- Tasks 1 to 14 are done (clean-clone check and this report included). Tasks 15.1 (final full suite and clean-clone rerun), 15.2 (Antigravity read-only review) and 15.3 (review dispositions) are done, see section 15. Task 16 (pull request) is pending.
 - Advisory recommendation: the evidence in `results/m5/` meets the acceptance items listed here for the demo, the recheck fix, the bundle and the clean clone. The recommendation is to proceed to the Owner's M5 gate review after task 15 completes. The M5 gate and the M6 start belong to the Owner. Nothing in this report grants authorization.
 - Frozen_Paths: zero changed lines against `c1ef444` at task 1, checkpoint 2 and task 12 (`results/m5/frozen_check.txt`, `frozen_check_cp2.txt`, `evidence/frozen_check_task12.txt`). `results/m3` and `results/m4` unchanged.
 
@@ -32,7 +32,7 @@ From `results/m5/versions.txt` and `preflight.txt`: Python 3.12.10 (`.venv312`),
 | `demo --json` (run 1, run 2) | 0, 0 | 8.163, 7.098 | `evidence/demo_json_*.meta.txt` |
 | `evaluate`, `evaluate --json` | 0, 0 | 1.024, 1.024 | `evidence/evaluate_*.meta.txt` |
 | `seed --out <store>` | 0 | 1.035 | `evidence/seed.meta.txt` |
-| `check` x7 (see section 8) | 0 each | 1.020 to 1.039 | `evidence/check_*.meta.txt` |
+| `check` x7 (see section 7) | 0 each | 1.020 to 1.039 | `evidence/check_*.meta.txt` |
 | `inspect --procedure-version t4101-procedure_1-v1 --store <store>` | 0 | 1.029 | `evidence/inspect.meta.txt` |
 | `check --bogus` (usage error) | 2 | 1.037 | `evidence/usage_error.meta.txt` |
 | `demo` with a catalog file removed (missing prerequisite) | 4 | 1.032 | `evidence/missing_prerequisite.meta.txt` |
@@ -62,7 +62,7 @@ From `git diff --name-status c1ef444..HEAD` (excluding `results/m5`): 43 files, 
 
 - Production, new: `src/opsmem/__main__.py`; `src/opsmem/cli/` (`__init__`, `bundle`, `cmd_check`, `cmd_demo`, `cmd_evaluate`, `cmd_inspect`, `cmd_seed`, `common`, `main`); `src/opsmem/evaluation/demo_bundle.py` (evaluation-side build script, not imported by the CLI).
 - Production, changed: `src/opsmem/gateway/assess.py` (hash recompute in `simulate_execution`), `src/opsmem/gateway/render.py` (request hash `unavailable` for non-finite values), `src/opsmem/gateway/demo.py` (`request_from_state`, `path_map`), `src/opsmem/contracts/evaluate.py` (non-finite sum gives UNKNOWN/TYPE_MISMATCH; `combine` raises ValueError on a non-member).
-- Fixtures, new: `fixtures/m5/demo_bundle/` (7 files, section 9).
+- Fixtures, new: `fixtures/m5/demo_bundle/` (7 files, section 10).
 - Spike, new: `spikes/m5/probe_readonly_store.py`.
 - Tests, new (basenames start with `test_m5_`): unit `test_m5_cli_args`, `test_m5_cli_claims`, `test_m5_cli_common_props`, `test_m5_cli_evaluate_props`, `test_m5_cli_exit_codes`, `test_m5_cli_inspect_props`, `test_m5_cli_isolation`, `test_m5_demo_bundle_props`, `test_m5_prop_nonfinite`; integration `test_m5_cli_claims_output`, `test_m5_cli_demo`, `test_m5_cli_evaluate`, `test_m5_cli_store`, `test_m5_demo_bundle`, `test_m5_recheck_store`.
 - Tests, changed: `tests/unit/test_m4_prop_execution.py` (Property 9 rewritten in place).
@@ -128,7 +128,7 @@ The output also prints the narrowed claim, the note that the M4 replay covers fo
 
 ## 9. Property 9 rewrite and its negative check
 
-- `tests/unit/test_m4_prop_execution.py` was rewritten in place. Its fake repository now serves real Stored_Contract_Records built with `ContractRevision.build` and `to_record`. All M4 mutations and assertions stay. Added mutations: `predicate_text`, `predicate_text_rehash`, `reads`, `not_json`, `provenance_keys` (13 mutations in total, each at least 100 examples).
+- `tests/unit/test_m4_prop_execution.py` was rewritten in place. Its fake repository now serves real Stored_Contract_Records built with `ContractRevision.build` and `to_record`. All M4 mutations and assertions stay. Added mutations: `predicate_text`, `predicate_text_rehash`, `reads`, `not_json`, `provenance_keys` (13 mutations in total). The committed test runs 100 examples in total across the mutations (`max_examples=100` in the test settings), not 100 per mutation. The 100 examples per mutation come from the one-off negative check below. For a contract with one predicate, `predicate_text` and `predicate_text_rehash` give the same record, so they are not independent there.
 - Against the unfixed gateway (`prop9_before_fix.txt`): exit 1; the property fails with SIMULATED_RAN where FAILED_CLOSED is expected. The deterministic single-world run shows `predicate_text`, `predicate_text_rehash`, `reads`, `not_json` and `provenance_keys` returning SIMULATED_RAN. The tampered `hash` mutation was already FAILED_CLOSED but with only `contract_hash` in the changed fields, not the expected `contract_hash` plus `contract_integrity`.
 - Negative check (`negative_check.txt`): sources of `cfbdb49` exported with `git archive` into a temporary directory. Old code: exit 1, Hypothesis found 2 distinct failures. Fixed code: exit 0, 5 passed; per-mutation run exit 0 with 100 examples PASS for each of the 13 mutations.
 - The repository's `pythonpath = ["src"]` setting would otherwise load the new code in the old-code run; see D-M5-3.
@@ -150,7 +150,7 @@ Bundle at `fixtures/m5/demo_bundle/` (`demo_bundle_build.txt`, `clean_clone/bund
 
 - Committed size: 7 files, 285,130 bytes (the six data files total 283,668 bytes; the manifest adds 1,462). The Bundle_Manifest SHA-256 is `e08a40e3f64725b7dc92abed297ed9ef32ddf1332de328fc2cfd8816dbfe05ba`.
 - Private, label and `cx02` files in the bundle: 0. CR bytes in the manifest: 0. A second `build` without `--allow-overwrite` is refused (exit 4).
-- Clean clone (`clean_clone/README.md`): `git clone --branch feature/m5-cli` of the local repository (no network) at commit `fe19e6c`, no `fixtures/m1` in the clone, `PYTHONPATH` pointing at the clone's `src`. `demo` exit 0 with 13/13 matching and 9 Scenarios; `demo --json` SHA-256 equal to the repository run; `seed`, 7 x `check` and `inspect` exit 0 with stdout hashes equal to the task 12 runs; 3 pytest files gave 21 passed, 3 skipped (reason `fixtures/m1 not present (clean clone)`). `opsmem` was imported from the clone, not from the main repository. The only commit after `fe19e6c` is the evidence commit `7e40ec5`; the clone check was not repeated on it, since it adds only result files.
+- Clean clone (`clean_clone/README.md`): `git clone --branch feature/m5-cli` of the local repository (no network) at commit `fe19e6c`, no `fixtures/m1` in the clone, `PYTHONPATH` pointing at the clone's `src`. `demo` exit 0 with 13/13 matching and 9 Scenarios; `demo --json` SHA-256 equal to the repository run; `seed`, 7 x `check` and `inspect` exit 0 with stdout hashes equal to the task 12 runs; 3 pytest files gave 21 passed, 3 skipped (reason `fixtures/m1 not present (clean clone)`). `opsmem` was imported from the clone, not from the main repository. The only commit after `fe19e6c` is the evidence commit `7e40ec5`; the clone check was not repeated on it, since it adds only result files. The check was repeated on `bc78bc5` (section 15.1) and after the review fixes (section 15.3).
 
 ## 11. Deferred review findings (not addressed in M5)
 
@@ -187,7 +187,7 @@ Observation (not a defect): the demo state files `unfamiliar_harm` and `missing_
 
 ## 14. Wall-clock time against the estimate
 
-From `results/m5/start_time.txt` (2026-12-07T22:59:24.888Z) to the time of writing this report (2026-12-08T00:14Z to about 00:17Z): about 1 h 17 min, against the 4.05 h estimate in `tasks.md`. The two full suites account for 12:10 and 14:59.8 of that. Focused time was not measured separately. The final suite (task 15.1) took 14:41 wall. The total after task 15.2 and 15.3 is pending.
+From `results/m5/start_time.txt` (2026-12-07T22:59:24.888Z) to the time of writing this report (2026-12-08T00:14Z to about 00:17Z): about 1 h 17 min, against the 4.05 h estimate in `tasks.md`. The two full suites account for 12:10 and 14:59.8 of that. Focused time was not measured separately. The final suite (task 15.1) took 14:41 wall. The total after task 15.2 and 15.3 is not measured separately; the task 15.3 runs are listed in section 15.3.
 
 ## 15. Final suite and Antigravity review
 

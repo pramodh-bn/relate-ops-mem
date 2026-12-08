@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import tempfile
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Mapping
 
 from opsmem.contracts.io import read_contract_fixture, to_record
@@ -51,17 +51,37 @@ def _root_of(catalog_dir: Path) -> Path:
     return catalog_dir.resolve().parents[2]
 
 
+def _not_relative(value: str) -> bool:
+    """True for an absolute, rooted or drive-relative path or one with a ``..`` component.
+
+    Both Windows and POSIX readings are checked so the result does not depend on the platform.
+    """
+    win = PureWindowsPath(value)
+    posix = PurePosixPath(value.replace("\\", "/"))
+    return bool(
+        win.drive
+        or win.root
+        or win.is_absolute()
+        or posix.is_absolute()
+        or ".." in win.parts
+        or ".." in posix.parts
+    )
+
+
 def _resolve(root: Path, rel: str, path_map: Mapping[str, str] | None = None) -> Path:
     rel_path = Path(rel)
-    if rel_path.is_absolute() or ".." in rel_path.parts:
+    if _not_relative(rel):
         raise DemoError(f"catalog path must be relative and inside the root: {rel}")
     _guard(root / rel_path)
     if path_map:
+        for prefix in path_map:
+            if not Path(prefix).parts:
+                raise DemoError("path map prefix must not be empty or the current directory")
         for prefix, target in path_map.items():
             prefix_parts = Path(prefix).parts
             if rel_path.parts[: len(prefix_parts)] == prefix_parts:
                 target_path = Path(target)
-                if target_path.is_absolute() or ".." in target_path.parts:
+                if _not_relative(target):
                     raise DemoError(f"path map target must be relative and inside the root: {target}")
                 rel_path = target_path.joinpath(*rel_path.parts[len(prefix_parts) :])
                 break

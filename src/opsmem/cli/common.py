@@ -28,6 +28,7 @@ __all__ = [
     "InputError",
     "check_templates",
     "check_relative",
+    "check_user_path",
     "find_root",
     "catalog_paths",
     "missing_paths",
@@ -97,6 +98,20 @@ def check_relative(rel: str) -> PurePosixPath:
     if any(part.lower() == _HELD_BACK for part in posix.parts):
         raise InputError("refusing to read a path in the held-back tree")
     return posix
+
+
+def check_user_path(path: str) -> Path:
+    """Return a user-supplied path (absolute paths are allowed) or raise InputError.
+
+    Refused: an empty path and any component equal to the held-back tree name
+    (case-insensitive), under either separator style.
+    """
+    if not isinstance(path, str) or not path:
+        raise InputError("path must be a non-empty string")
+    parts = PureWindowsPath(path).parts + PurePosixPath(path).parts
+    if any(part.lower() == _HELD_BACK for part in parts):
+        raise InputError("refusing to read a path in the held-back tree")
+    return Path(path)
 
 
 def find_root(explicit: str | None = None) -> Path:

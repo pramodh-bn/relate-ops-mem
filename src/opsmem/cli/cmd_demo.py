@@ -6,6 +6,7 @@ Reads only the demo catalog and the verified demo bundle; writes nothing.
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 from typing import Any
 
 from opsmem.cli.bundle import PATH_MAP, verify_bundle
@@ -14,6 +15,7 @@ from opsmem.cli.common import (
     EXIT_OK,
     JSON_HELP,
     ROOT_HELP,
+    InputError,
     UsageError,
     catalog_paths,
     check_templates,
@@ -22,7 +24,7 @@ from opsmem.cli.common import (
     find_root,
     require_files,
 )
-from opsmem.gateway.demo import load_catalog, run_all, run_scenario
+from opsmem.gateway.demo import DemoError, load_catalog, run_all, run_scenario
 from opsmem.gateway.types import CLAIM_NOTICE
 
 NAME = "demo"
@@ -83,6 +85,26 @@ def _render_text(results: list[dict[str, Any]], matching: int, total: int) -> st
 
 def run(args: argparse.Namespace) -> tuple[str, int]:
     root = find_root(getattr(args, "root", None))
+    try:
+        results = _collect(args, root)
+    except (DemoError, OSError, ValueError) as exc:
+        # catalog or runner input problems are input errors (exit 4), not internal errors
+        detail = str(exc) if isinstance(exc, DemoError) else type(exc).__name__  # no OS paths in output
+        raise InputError(f"demo input problem: {detail}") from exc
+
+    runs = [r for sc in results for r in sc["runs"]]
+    matching = sum(1 for r in runs if r["matches_expected"])
+    code = EXIT_OK if matching == len(runs) else EXIT_INTEGRITY
+    if getattr(args, "json", False):
+        body = {
+            "scenarios": results,
+            "summary": {"scenarios": len(results), "runs": len(runs), "matching_runs": matching},
+        }
+        return dump_json(envelope("demo", body)), code
+    return _render_text(results, matching, len(runs)), code
+
+
+def _collect(args: argparse.Namespace, root: Path) -> list[dict[str, Any]]:
     catalog_dir = root / CATALOG_DIR_REL
     catalog = load_catalog(catalog_dir)
     verify_bundle(root)
@@ -91,7 +113,7 @@ def run(args: argparse.Namespace) -> tuple[str, int]:
     scenario = getattr(args, "scenario", None)
     revision = getattr(args, "revision", None)
     if scenario is None and revision is None:
-        results = run_all(catalog_dir, path_map=PATH_MAP)
+        return run_all(catalog_dir, path_map=PATH_MAP)
     else:
         ids = [s["scenario_id"] for s in catalog["scenarios"]]
         if scenario is not None:
@@ -107,13 +129,4 @@ def run(args: argparse.Namespace) -> tuple[str, int]:
         if not results:
             raise UsageError(f"no run for contract revision {revision}")
 
-    runs = [r for sc in results for r in sc["runs"]]
-    matching = sum(1 for r in runs if r["matches_expected"])
-    code = EXIT_OK if matching == len(runs) else EXIT_INTEGRITY
-    if getattr(args, "json", False):
-        body = {
-            "scenarios": results,
-            "summary": {"scenarios": len(results), "runs": len(runs), "matching_runs": matching},
-        }
-        return dump_json(envelope("demo", body)), code
-    return _render_text(results, matching, len(runs)), code
+    return results

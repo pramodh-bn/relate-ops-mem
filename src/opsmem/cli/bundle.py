@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
-from opsmem.cli.common import InputError, IntegrityFailure
+from opsmem.cli.common import InputError, IntegrityFailure, check_relative
 
 __all__ = [
     "BUNDLE_DIR",
@@ -44,6 +44,8 @@ def load_manifest(root: Path) -> dict[str, Any]:
         )
     ):
         raise InputError(f"demo bundle manifest malformed: {BUNDLE_DIR}/{MANIFEST_NAME}")
+    for entry in files:
+        check_relative(entry["name"])  # InputError (exit 4) for rooted, drive, `..` or held-back names
     return doc
 
 
@@ -77,18 +79,21 @@ def check_entries(
 
 
 def verify_bundle(root: Path) -> None:
-    """Exit 4 (InputError) on a missing file or manifest; exit 3 (IntegrityFailure) otherwise."""
+    """Exit 3 (IntegrityFailure) on a hash mismatch or unlisted file, reported before exit 4\n    (InputError) for a missing or unreadable file or manifest (fail-closed precedence)."""
     root = Path(root)
     manifest = load_manifest(root)
     base = root / BUNDLE_DIR
 
     def read_bytes(name: str) -> bytes | None:
         p = base / name
-        return p.read_bytes() if p.is_file() else None
+        try:
+            return p.read_bytes() if p.is_file() else None
+        except OSError as exc:
+            raise InputError(f"demo bundle file unreadable: {name}") from exc
 
     listing = [p.relative_to(base).as_posix() for p in sorted(base.rglob("*")) if p.is_file()]
     missing, bad = check_entries(manifest, read_bytes, listing)
-    if missing:
-        raise InputError("demo bundle file missing: " + ", ".join(missing))
     if bad:
         raise IntegrityFailure("demo bundle does not match its manifest: " + "; ".join(bad))
+    if missing:
+        raise InputError("demo bundle file missing: " + ", ".join(missing))
