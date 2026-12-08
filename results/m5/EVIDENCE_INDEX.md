@@ -11,7 +11,7 @@ Raw outputs under `results/m5/`. Temporary paths and the host name are redacted 
 - `frozen_check_cp2.txt`: same check at checkpoint 2; empty diff.
 - `probe_readonly_store.txt`: a store built from the four seed files reopens read-only, queries and `assess` work, counts unchanged, a write on the read-only handle is rejected (no deviation D-M5-1 needed).
 - `prop9_before_fix.txt`: rewritten Property 9 run against the unfixed gateway; the added mutations fail (SIMULATED_RAN where a failed-closed result is expected).
-- `negative_check.txt`: rewritten Property 9 on the old code (cfbdb49) versus the fixed code; the added mutations fail on old code and pass (100 examples each) on new code.
+- `negative_check.txt`: rewritten Property 9 on the old code (cfbdb49) versus the fixed code; the added mutations fail on old code and pass on new code (one-off per-mutation run: 100 examples each; the committed test runs 100 examples in total).
 - `pytest_checkpoint1.txt`: full suite at checkpoint 1, 1469 passed, exit 0, 12 min 10 s.
 - `pytest_checkpoint2.txt`: full suite at checkpoint 2, exit 0, 14 min 59 s, plus the post-commit bundle test result.
 - `demo_bundle_build.txt`: `demo_bundle build` command, the six bundle files with sizes and SHA-256, manifest SHA-256 e08a40e3..., no CR bytes, files not ignored by git.
@@ -20,6 +20,12 @@ Raw outputs under `results/m5/`. Temporary paths and the host name are redacted 
 - `pytest_final.txt`: full suite on `bc78bc5` with `-q -rs`, 1612 passed, 0 skipped, `EXIT_CODE: 0`, `ELAPSED: 00:14:41` (881.3 s).
 - `frozen_check_final.txt`: Frozen_Paths check against c1ef444, tracked and untracked; both lists empty.
 - `clean_clone_final/`: clean-clone rerun on `bc78bc5` (same commands and redaction as `clean_clone/`): `demo` 13/13, `demo --json` hash dbed3364...3852, `seed`, 7 x `check`, `inspect` exit 0 with hashes equal to task 12, 3 pytest files 21 passed and 3 skipped (reason `fixtures/m1 not present (clean clone)`), `bundle_size.txt`, `hash_compare_task12.txt`, `README.md` with deviations.
+
+## Review fixes (task 15.3)
+- `review_agy.md`: Antigravity read-only review (task 15.2) with the final disposition of each finding.
+- `pytest_final_rerun.txt`: full suite after the review fixes, `-q -rs`, 1646 passed, 0 skipped, `EXIT_CODE: 0`, `ELAPSED: 00:14:56` .
+- `frozen_check_rerun.txt`: Frozen_Paths check against c1ef444; empty lists.
+- `clean_clone_rerun/`: clean-clone smoke on `95a285c` (`demo`, `demo --json` hash dbed3364...3852, `seed`, one `check`, `inspect`, 3 test files 49 passed and 3 skipped), `README.md` with the import-check rerun note.
 
 ## Evidence runs (task 12, `evidence/`)
 

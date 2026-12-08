@@ -1,4 +1,4 @@
-﻿# M5 Antigravity read-only review (task 15.2)
+# M5 Antigravity read-only review (task 15.2)
 
 - Branch `feature/m5-cli` vs `dev`, head `a09d624`.
 - Tool: `agy -p ... --mode plan --print-timeout 1500s --output-format json`, headless, file reads only.
@@ -6,7 +6,7 @@
 - An earlier attempt (conversation `5b239998-639b-4161-afb1-cf1395bb5fdb`) produced no output: agy tried a shell command, which headless mode denied. The prompt was then changed to forbid commands. `--dangerously-skip-permissions` was not used.
 - Raw JSON, decoded review and brief are kept locally in `.review_tmp/` (gitignored, not committed).
 - Reviewer verdict: **REQUEST CHANGES** (0 blockers, 3 major, 9 minor).
-- Nothing was fixed in this task. Dispositions below are proposals for task 15.3.
+- Nothing was fixed in task 15.2. Task 15.3 applied the dispositions below (final dispositions in the last section).
 
 ## Reviewer checks reported clean
 
@@ -41,3 +41,22 @@
 - Defer: finding 8 (contract evaluator, already fail-closed) and finding 12 (subprocess variants).
 - Reject: none.
 - Caveat for 15.3: finding 2 edits `gateway/demo.py`, which M4 tests cover. The change must keep M4 test results unchanged.
+
+## Final dispositions (task 15.3)
+
+Fix commit: `95a285c` (pushed to `feature/m5-cli`). Tests for findings 1 to 7 are in `tests/unit/test_m5_review_fixes.py` (34 tests, new file; no existing test was changed).
+
+| # | Final disposition | What changed |
+|---|---|---|
+| 1 | Fixed in `95a285c` | `load_manifest` runs `check_relative` on every entry name (InputError, exit 4). `verify_bundle` maps an `OSError` on read to InputError (exit 4). |
+| 2 | Fixed in `95a285c` | `gateway/demo.py` `_not_relative` checks Windows and POSIX readings: drive, root, absolute and `..`. Applied to catalog paths and `path_map` targets. M4 tests unchanged and passing. |
+| 3 | Fixed in `95a285c` | New `common.check_user_path`: refuses an empty path and any `private` component (case-insensitive, either separator). Absolute user paths stay allowed, because requirement A5 only bars absolute paths in output and the store tests use temp directories outside the repository. Applied to `check --state`, `check --store` and `inspect --store`. |
+| 4 | Fixed in `95a285c` | `cmd_demo.run` wraps catalog and runner work: `DemoError`, `OSError` and `ValueError` give InputError (exit 4). The message holds the `DemoError` text or only the exception type name, so no OS path is printed. `UsageError` (exit 2) and the exit 3 failures pass through. |
+| 5 | Fixed in `95a285c` | `check` catches `RepositoryError` around the queries (exit 4). `check` and `inspect` both use `is_dir()`. |
+| 6 | Fixed in `95a285c` | `verify_bundle` raises the hash mismatch or unlisted-file failure (exit 3) before the missing-file error (exit 4). The design text says only that a missing file gives exit 4 and a hash difference gives exit 3 and gives no precedence, so the fail-closed order was chosen. |
+| 7 | Fixed in `95a285c` | An empty or `.` `path_map` prefix raises `DemoError` (a `ValueError`). All prefixes are checked before matching. |
+| 8 | Deferred | Reason as proposed: `Gateway.assess` already fails closed (REVIEW with an error), the case needs a value near the float limit, and the change is in the M4 contract evaluator. |
+| 9 | Fixed in `95a285c` | `cmd_check.py` docstring. |
+| 10 | Fixed in `95a285c` | `docs/M5_REPORT.md` section 9: 100 examples in total in the committed test, 100 per mutation only in the one-off negative check; one-predicate note added. Test settings unchanged. |
+| 11 | Fixed in `95a285c` and the following evidence commit | Section references corrected (7 and 10), stale state and clone text updated, `EVIDENCE_INDEX.md` lists `pytest_final_rerun.txt`, `frozen_check_rerun.txt` and `clean_clone_rerun/`. |
+| 12 | Deferred | Reason as proposed: the behavior is covered by subprocess evidence runs and `test_m5_cli_demo.py`; subprocess variants of the two in-process files would be new tests. Owner decision. |
