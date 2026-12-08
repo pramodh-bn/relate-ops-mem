@@ -150,10 +150,10 @@ Rules that apply to every task (AGENTS.md, ADR-007, ADR-008):
   - _Requirements: 12.3, 12.4, 12.6_
 
 - [ ] 15. Final checkpoint and independent review (about 0.3 h of attention, about 25 min waiting)
-  - [-] 15.1 Run the final full suite
+  - [x] 15.1 Run the final full suite
     - Run the full suite; save to `results/m5/pytest_final.txt` with exit code and elapsed time; run the frozen check; rerun the clean-clone check of task 13 on the final commit into `results/m5/clean_clone_final/`
     - _Requirements: 11.8, 1.7_
-  - [~] 15.2 Run the Antigravity read-only review
+  - [-] 15.2 Run the Antigravity read-only review
     - Run `agy -p "<review prompt>" --mode plan --print-timeout 1500s --output-format json` on the `feature/m5-cli` diff against `dev`, with the prompt naming ADR-007, ADR-008, the requirements and the deferred-findings list; save the raw JSON locally (not committed if it contains host names), decode it and write `results/m5/review_agy.md` with findings and dispositions (host names redacted)
     - _Requirements: 12.2_
   - [~] 15.3 Apply review dispositions
