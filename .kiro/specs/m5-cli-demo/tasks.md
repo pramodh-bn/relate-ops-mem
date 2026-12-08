@@ -139,12 +139,12 @@ Rules that apply to every task (AGENTS.md, ADR-007, ADR-008):
   - Write `results/m5/EVIDENCE_INDEX.md`
   - _Requirements: 2.12, 3.9, 3.10, 12.1_
 
-- [-] 13. Clean-clone acceptance check (about 0.15 h)
+- [x] 13. Clean-clone acceptance check (about 0.15 h)
   - Commit and push the work so far by specific paths, then `git clone --branch feature/m5-cli <local repository path> <temp dir outside the repository>` (local path, no network). Confirm and record that the clone has no `fixtures/m1` directory. With the existing `.venv312` interpreter, `PYTHONPATH=<clone>\src` and the clone as working directory, run `python -m opsmem demo`, `demo --json`, `seed --out <temp>\store`, `check` for the six demo runs, and `inspect --procedure-version t4101-procedure_1-v1`; also run `python -m pytest tests/unit/test_m5_demo_bundle_props.py tests/integration/test_m5_demo_bundle.py tests/integration/test_m5_cli_demo.py -q` in the clone (the sources-equal test must skip with its stated reason)
   - Save commands, exit codes and outputs under `results/m5/clean_clone/` (redact the host name and temporary paths as `<redacted>`); expected result: `demo` exit 0 with 13 matching runs over 9 Scenarios, `seed`, `check` and `inspect` exit 0; report the committed bundle size in bytes (sum of `git cat-file -s` over `git ls-files fixtures/m5/demo_bundle`) and the manifest SHA-256 in `results/m5/clean_clone/bundle_size.txt`
   - If any step fails because a file was not committed or a path was absolute, fix it, recommit and rerun; record each failure as a deviation
   - _Requirements: 12.7, 13.4, 13.9, 3.4_
-- [~] 14. Write the M5 report (about 0.25 h)
+- [-] 14. Write the M5 report (about 0.25 h)
   - Write `docs/M5_REPORT.md` with the content of Requirement 12.3: status and advisory recommendation; environment; commands, exit codes and elapsed times; commits; files created or changed; test counts; demo result (13 runs, 9 Scenarios); the `evaluate` output; the Property 9 rewrite and its negative check; the Demo_Bundle (files, sizes, committed size, manifest hash) and the clean-clone result; the deferred review findings (4, 5, 6, 7, 8, 9, 12) as not addressed; deviations with date, reason and impact (the bundle copies of detector-visible `fixtures/m1` files, `scenarios.json` unchanged, the `path_map` option in `gateway/demo.py`); limitations (the bundle is a copy verified against `fixtures/m1` only where that directory exists, the oracle-law limitation of M4, synthetic evidence, Windows only, TEST mode only, no console script); wall-clock time against the 4.05 h estimate
   - Add one line to `docs/JOURNAL.md` (the ADR-009 and journal lines for the Owner decisions of 2026-12-07 were already added with this spec update); keep all wording inside the ADR-007 narrowed claim; do not edit PREREG, EXPERIMENT_PROTOCOL, M3 or M4 results
   - _Requirements: 12.3, 12.4, 12.6_
