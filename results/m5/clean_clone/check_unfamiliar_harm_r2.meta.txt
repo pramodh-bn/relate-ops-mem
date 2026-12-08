@@ -1,0 +1,5 @@
+command: python -m opsmem check --store <redacted>\store --state fixtures/m4/demo/states/unfamiliar_harm.json --procedure-version t4101-procedure_1-v1 --contract-revision 2 --json
+exit_code: 0
+elapsed_seconds: 1.029
+stdout_sha256_raw: 57f950ba22cfc4b9bc70f0e336bca4e03c3423ba414a7abb874ca241107bca2c
+stdout_bytes: 31427

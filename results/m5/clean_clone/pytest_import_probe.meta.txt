@@ -1,0 +1,5 @@
+command: python -m pytest tests/_probe_import_m5cc.py -q -s (temporary probe file in clone only)
+exit_code: 0
+elapsed_seconds: 2.039
+stdout_sha256_raw: 0e77198948bf0da5d80bdf97365b4dad78de908d67b9f3479f64b2bb27cf1ff2
+stdout_bytes: 111

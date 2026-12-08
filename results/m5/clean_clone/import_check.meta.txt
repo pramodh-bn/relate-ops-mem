@@ -1,0 +1,2 @@
+command: python -c "import opsmem;print(opsmem.__file__)" (run in a second fresh clone of fe19e6c; PYTHONPATH=<redacted>\clone\src, cwd=<redacted>\clone; the first attempt inside the main script failed on argument quoting, see README)
+exit_code: 0

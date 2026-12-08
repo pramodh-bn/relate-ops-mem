@@ -1,0 +1,12 @@
+committed files under fixtures/m5/demo_bundle (git cat-file -s HEAD:<path>):
+1462  fixtures/m5/demo_bundle/bundle_manifest.json
+3727  fixtures/m5/demo_bundle/counterexamples/cx03/evaluation.json
+87530  fixtures/m5/demo_bundle/counterexamples/cx03/history.json
+3244  fixtures/m5/demo_bundle/counterexamples/cx07/topology.json
+149332  fixtures/m5/demo_bundle/t4101/history_procedure_1.json
+36543  fixtures/m5/demo_bundle/t4101/history_procedure_1_sparse.json
+3292  fixtures/m5/demo_bundle/t4101/topology_view_2.json
+total_bytes: 285130
+file_count: 7
+manifest: fixtures/m5/demo_bundle/bundle_manifest.json
+manifest_sha256: e08a40e3f64725b7dc92abed297ed9ef32ddf1332de328fc2cfd8816dbfe05ba

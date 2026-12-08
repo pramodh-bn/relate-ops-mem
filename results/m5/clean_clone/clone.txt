@@ -1,0 +1,5 @@
+command: git clone --branch feature/m5-cli <main-repo> <redacted>\clone
+exit_code: 0
+clone_head: fe19e6c5962ffa0bcbea2c365cdc649ab312b9f4
+fixtures/m1 exists in clone: False
+note: git progress output omitted (PowerShell wraps git stderr progress as an error record; git exit code was 0).
