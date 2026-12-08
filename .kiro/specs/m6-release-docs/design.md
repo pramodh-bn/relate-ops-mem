@@ -16,7 +16,7 @@ Inputs inspected for this design (2026-12-07, branch `feature/m6-release` at `27
 ### Design decisions
 
 - D1. Editable install from a clone is the supported install; fixtures are not package data. `find_root` already resolves the clone through `parents[3]` for an editable install, so `opsmem demo` works from any directory; a regular wheel would place `opsmem` in `site-packages` where `parents[3]` is not a repository, and `demo` would exit 4 with `repository root not found (demo catalog missing)`. MASTER_SPEC requires no wheel-only demo, so no data is moved. The Install_Guide states this limit and offers `--root`.
-- D2. Video: a submission cut of at most 120 seconds (rules and ROADMAP) and an optional extended walkthrough (the task text asked for 3 to 5 minutes). Raised as Q1.
+- D2. Video: a submission cut of at most 120 seconds (rules and ROADMAP) and an optional extended walkthrough of 3 to 5 minutes marked "not for the Devpost entry" (Owner decision 1, 2026-12-07).
 - D3. Familiar harm is shown through `demo --scenario familiar_harm`, because no state file exists for `check` (assumption A3).
 - D4. Scanners live inside the test files (no new support module), each as a pure function that the property tests call directly, and the document tests call on the real files. The claim scanner is a thin wrapper over `find_forbidden` and the owner word regex, so the two checks cannot drift apart.
 - D5. Documentation code fences carry an info string that tells the Command_Scan what to do: `powershell`, `bash`, `sh` and `console` blocks are command blocks; `text` blocks are output and are skipped; a block preceded by the line `<!-- untested -->` is skipped (Linux and WSL2 commands). A command block line is scanned only when it starts, after an optional `$ ` or `PS> ` prompt and an optional interpreter prefix, with `python -m opsmem`, `opsmem`, or `pip install`. Everything from the first unquoted `|` onward is dropped before parsing, so `... | Select-Object -Last 25` is allowed in the Video_Script.
@@ -63,10 +63,11 @@ New or changed (all other paths unchanged):
 
 | Path | Change |
 |---|---|
+| `LICENSE` | new (standard MIT text, Owner decision 2) |
 | `README.md` | replaced (assumption A8) |
 | `docs/INSTALL.md`, `docs/VIDEO_SCRIPT.md`, `docs/SUBMISSION.md`, `docs/M6_REPORT.md` | new |
 | `docs/HOW_TO_VALIDATE.md` | updated (stale statements only) |
-| `docs/DECISION_RECORD.md`, `docs/JOURNAL.md` | ADR-010 and journal lines (done with this spec) and one report line |
+| `docs/DECISION_RECORD.md`, `docs/JOURNAL.md` | ADR-010 (with the owner answers of 2026-12-07) and journal lines (done with this spec) and one report line |
 | `pyproject.toml` | `[build-system]`, `[project]`, scripts, setuptools tables added; pytest table unchanged |
 | `.gitignore` | two lines (D7) |
 | `src/opsmem/cli/main.py` | only if the Packaging_Test shows it is needed (not expected, A16) |
@@ -80,7 +81,7 @@ New or changed (all other paths unchanged):
 
 ```toml
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -89,6 +90,8 @@ version = "0.1.0"
 description = "Advisory procedure-specific familiarity from connected history in a Relate graph (synthetic evaluation)."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["relate-db==1.5.0"]
 
 [project.optional-dependencies]
@@ -109,11 +112,11 @@ pythonpath = ["src"]
 testpaths = ["tests"]
 ```
 
-The pytest table is kept byte-for-byte. `opsmem.cli.main:main` returns an `int`; the generated console script runs `sys.exit(main())`. `argv=None` makes `argparse` read `sys.argv[1:]`. The stdout and stderr parameters default to the process streams. No change to `main.py` is expected. No `license` field is written (A9).
+The pytest table is kept byte-for-byte. `opsmem.cli.main:main` returns an `int`; the generated console script runs `sys.exit(main())`. `argv=None` makes `argparse` read `sys.argv[1:]`. The stdout and stderr parameters default to the process streams. No change to `main.py` is expected. The license is the SPDX string `license = "MIT"` with `license-files = ["LICENSE"]` (PEP 639, Owner decision 2); it needs `setuptools>=77`, which the isolated build environment downloads (the `.venv312` has no setuptools; the system Python 3.12 has 84.2.1). The `LICENSE` file at the repository root holds the standard MIT text with "Copyright (c) 2026 Pramodh Nanjayya".
 
 ### Packaging_Test (`tests/unit/test_m6_packaging.py`)
 
-Example tests (the data is one fixed file):
+Example tests (the data is one fixed file; seven tests):
 
 - `test_project_table`: parse `pyproject.toml` with `tomllib`; assert name, version, `requires-python`, dependencies, extra `dev`, script target, build backend, package finder settings and package data (Requirement 2.1 to 2.6).
 - `test_pins_equal_requirements_dev`: parse `requirements-dev.txt`; the set of pins equals `dependencies` plus the `dev` extra (2.7).
@@ -121,6 +124,7 @@ Example tests (the data is one fixed file):
 - `test_entry_point_resolves`: import `opsmem.cli.main`, `getattr(main_module, "main")` is callable; call `main(["--help"], stdout=buf)`; assert result 0 and the notice text in `buf` (2.8).
 - `test_usage_error_exit_code`: `main(["demo", "--nope"], stderr=buf)` returns 2 and `buf` holds one `error:` line (2.9, in process; the subprocess variant runs in the Clean_Install_Check).
 - `test_fixtures_not_package_data`: no `fixtures` path appears in the package-data table (2.6).
+- `test_license_file_and_field`: `LICENSE` exists, its first line is `MIT License`, it holds the line `Copyright (c) 2026 Pramodh Nanjayya`, and `pyproject.toml` has `license = "MIT"` and `license-files = ["LICENSE"]` (2.12).
 
 ### Claim scanner (`tests/unit/test_m6_claim_scan.py`)
 
@@ -133,7 +137,7 @@ def scan_privacy(text: str, host: str) -> list[str]:
     """Host name (case-insensitive, only when host is non-empty), Windows profile path, key or token patterns."""
 ```
 
-Document tests (example tests over the real files): `test_public_docs_exist`; `test_no_forbidden_wording` (parametrized over the four Public_Docs); `test_narrowed_claim_verbatim` (the claim is extracted from `docs/DECISION_RECORD.md` by locating the sentence that starts `Narrowed claim (as proposed in docs/M3_REPORT.md, owner accepted): ` in ADR-007 and taking the text up to the next period followed by a newline; the README must contain it); `test_required_phrases`; `test_privacy` (host from `subprocess.run(["hostname"])` at run time); `test_results_numbers` (Requirement 8.7: parse `gate.json` and `scores.json`, build the expected strings `809/931`, `128/204`, `604`, `0/2400`, `2/2`, and assert each appears in the README results section); `test_evidence_excerpts_verbatim` (every line of every README fenced block with info string `text` is found, after trailing-space stripping, in the concatenation of `results/m5/evidence/*.stdout.txt`; blocks marked `<!-- excerpt: partial -->` are compared line by line, so excerpts may skip lines but not alter them).
+Document tests (example tests over the real files): `test_public_docs_exist`; `test_no_forbidden_wording` (parametrized over the four Public_Docs); `test_narrowed_claim_verbatim` (the claim is extracted from `docs/DECISION_RECORD.md` by locating the sentence that starts `Narrowed claim (as proposed in docs/M3_REPORT.md, owner accepted): ` in ADR-007 and taking the text up to the next period followed by a newline; the README must contain it); `test_required_phrases`; `test_license_referenced` (the README mentions `LICENSE` and MIT and has no pending-license wording, 8.9); `test_privacy` (host from `subprocess.run(["hostname"])` at run time); `test_results_numbers` (Requirement 8.7: parse `gate.json` and `scores.json`, build the expected strings `809/931`, `128/204`, `604`, `0/2400`, `2/2`, and assert each appears in the README results section); `test_evidence_excerpts_verbatim` (every line of every README fenced block with info string `text` is found, after trailing-space stripping, in the concatenation of `results/m5/evidence/*.stdout.txt`; blocks marked `<!-- excerpt: partial -->` are compared line by line, so excerpts may skip lines but not alter them).
 
 ### Command scanner (`tests/unit/test_m6_command_scan.py`)
 
@@ -151,7 +155,7 @@ Document tests: `test_commands_exist_in_cli` (parametrized over README, INSTALL,
 
 ### Document outlines
 
-**README.md** (order fixed): title and tagline; what it is (advisory, not certification, not authorization, synthetic); the narrowed claim verbatim; quick start (six commands or fewer); the five commands, each with the command line and an excerpt from `results/m5/evidence` (`evaluate_text.stdout.txt` head and tail lines, `seed.stdout.txt`, a `demo_text.stdout.txt` summary table, `inspect.stdout.txt` lines, a `check` line set); why Relate and how storage works; results summary table with raw counts; limitations (ADR-010 list, M4 finding 8, the structural limitations); how to validate; repository layout; AI-use and reuse disclosure; license line (pending); credits and rules link. A short "Project history" note keeps the V4.1 baseline statement and the "supersedes V3.1 starter pack" fact.
+**README.md** (order fixed): title and tagline; what it is (advisory, not certification, not authorization, synthetic); the narrowed claim verbatim; quick start (six commands or fewer); the five commands, each with the command line and an excerpt from `results/m5/evidence` (`evaluate_text.stdout.txt` head and tail lines, `seed.stdout.txt`, a `demo_text.stdout.txt` summary table, `inspect.stdout.txt` lines, a `check` line set); why Relate and how storage works; results summary table with raw counts; limitations (ADR-010 list, M4 finding 8 as a documented limitation, the structural limitations); how to validate; repository layout; AI-use and reuse disclosure (names exactly Kiro, Codex and Antigravity); license line ("License: MIT, see LICENSE"); credits and rules link. A short "Project history" note keeps the V4.1 baseline statement and the "supersedes V3.1 starter pack" fact.
 
 **docs/INSTALL.md**: supported versions and what was tested; Windows commands; Linux and WSL2 commands (marked untested with `<!-- untested -->`); pins and the Hypothesis reason; install decision D1; running the demo, tests and console script; exit codes; troubleshooting table (Requirement 4.6); recorded versions of the Clean_Install_Check (filled after task 11).
 
@@ -169,7 +173,7 @@ Submission cut (target 118 s, margin 2 s; narration at about 2.3 words per secon
 
 Timing note (A: measured in `results/m5/evidence/*.meta.txt`): `demo` about 5.1 s, each `check` about 1.0 s, `seed` about 1.0 s. The scenes allow 3 s of waiting per command; the Owner may speed up the recording.
 
-**docs/SUBMISSION.md**: title; 120-word description; long description; links (repository, rules); Relate capabilities used; third-party tools (relate-db, pytest, hypothesis, jsonschema, setuptools); AI tools used (A10); reuse statement; claim and limitations; Owner action checklist with rule sources.
+**docs/SUBMISSION.md**: title; 120-word description; long description; links (repository, rules); Relate capabilities used; third-party tools (relate-db, pytest, hypothesis, jsonschema, setuptools); AI tools used (names exactly Kiro, Codex and Antigravity, A10); license line (MIT, `LICENSE`); reuse statement; claim and limitations; Owner action checklist with rule sources (topic `relate`, video of at most 2 minutes, Devpost entry before the deadline, PR from `dev` into `main`; no license decision).
 
 ### Clean_Install_Check procedure
 
@@ -179,7 +183,8 @@ Run after the M6 files are committed and pushed (A15). Commands run from a Power
 2. `py -3.12 -m venv <tmp>\venv`; `<tmp>\venv\Scripts\python.exe -m pip --version`; `... -m pip install -e <tmp>\clone` (exit code, elapsed time, log); `... -m pip freeze > pip_freeze_phase1.txt`.
 3. Phase 1 runs (working directory the clone, then a different directory such as the temporary directory): `python -m opsmem demo` (twice, outputs compared by SHA-256), `python -m opsmem demo --json`, `<tmp>\venv\Scripts\opsmem.exe demo --scenario familiar_success`, `python -m opsmem demo --nope` (expect exit 2), `python -m opsmem evaluate`, `python -m opsmem seed --out <tmp>\store`, `inspect`, `check`.
 4. Phase 2: `pip install -e "<tmp>\clone[dev]"`, `pip freeze > pip_freeze_phase2.txt`, then the pytest command of Requirement 11.4 with `PYTHONPATH` unset (the package comes from the editable install).
-5. Save every command, exit code, elapsed time and output under `results/m6/clean_install/`, with the host name and temporary paths replaced by `<redacted>`; save `run.ps1` with the exact commands.
+5. Application Control check (Requirement 11.9, Owner decision 6): after each `pip install`, run `python -c "import relate_db, pytest, hypothesis, jsonschema, attrs, referencing, rpds, opsmem"` (phase 2 only for the dev distributions), list every `.pyd` and `.dll` under the venv `Lib\site-packages` with `Get-ChildItem -Recurse -Include *.pyd,*.dll`, record whether any install or import failed with a block message, record whether any distribution was built from source or any native extension was loaded, and record the installed Hypothesis version (6.155.7, pure Python; 6.170.28 was blocked). The result (blocked: yes or no, with the file names) goes to `results/m6/clean_install/application_control.txt` and into the M6_Report.
+6. Save every command, exit code, elapsed time and output under `results/m6/clean_install/`, with the host name and temporary paths replaced by `<redacted>`; save `run.ps1` with the exact commands.
 
 ## Data Models
 
@@ -252,7 +257,7 @@ Only the two scanners are pure functions with a generated input space. Property 
 ## Testing Strategy
 
 - Property tests (Hypothesis 6.155.7, at least 100 examples each, one test per property, tagged `Feature: m6-release-docs, Property N: <title>`): Properties 1 to 4 on the scanner functions. The generators build command lines from the real parser option table, so a new CLI option is covered without editing the test.
-- Example tests: packaging (six tests), document scans (Public_Docs exist, forbidden wording, narrowed claim verbatim, required phrases, privacy, numbers, excerpts), command scan over the four documents, README and script command presence.
+- Example tests: packaging (seven tests), document scans (Public_Docs exist, forbidden wording, narrowed claim verbatim, required phrases, privacy, numbers, excerpts), command scan over the four documents, README and script command presence.
 - Regression: the full suite (`python -m pytest tests -q`, about 15 minutes) at checkpoint 1 and at the final run; the M5 count 1646 must not drop.
 - Acceptance: the Clean_Install_Check (D8, Requirement 11), recorded under `results/m6/clean_install/`.
 - Independent review: Antigravity, read-only, file reads only; the prompt forbids shell commands (an earlier headless run was blocked when the reviewer tried a command, `results/m5/review_agy.md`).

@@ -64,3 +64,12 @@ PRs #11 (M2 Codex fixes) and #12 (M3) merged by the owner. Owner accepted the of
    - M4 finding 12 (m4_authoring.py, id_resolution.json): the overload predicate text "safe iff capacity - load >= draw" overstates the predicate; committed provenance is not edited.
    Also still open, not in the owner's list (docs/M5_REPORT.md section 11 and requirement A10 of the M5 spec): M4 finding 8 (demo.py `_guard` does not resolve symlinks). It is listed in the README with the others unless the owner says otherwise. M4 findings 1, 2, 10 and 11 were fixed in M5; M4 findings 3, 13, 14, 15 and 16 were fixed in M4.
 3. Owner authorized M6: README, clean install guide, packaging, and video script and preparation, strictly within the ADR-007 narrowed claim and without any new feature. The M6 gate, any PR from dev into main, the recording of the video and the Devpost submission belong to the owner. Deadline: code complete Thursday 2026-12-10, submission Friday 2026-12-11 9 PM ET (6 PM PST).
+
+4. Owner answers (2026-12-07, second round) to the open questions of the M6 spec:
+   1. Video: a 2-minute Devpost cut plus an optional 3 to 5 minute extended walkthrough marked "not for the Devpost entry".
+   2. License: MIT. A standard MIT `LICENSE` file at the repository root, "Copyright (c) 2026 Pramodh Nanjayya"; the README references it; `pyproject.toml` declares `license = "MIT"` with `license-files = ["LICENSE"]` (PEP 639, setuptools>=77).
+   3. GitHub topic `relate`: the owner adds it (owner action, stays in the checklist).
+   4. AI disclosure names Kiro, Codex and Antigravity (exactly).
+   5. M4 finding 8 (symlinks in gateway/demo.py `_guard`): listed as a documented limitation; demo.py is not edited.
+   6. Python 3.12 only: `requires-python = ">=3.12,<3.13"`. The clean-install check verifies `pip install -e .` in a fresh Windows venv without Application Control problems and records whether any native extension was blocked (the hypothesis 6.155.7 pin exists because the native .pyd of 6.170.28 was blocked).
+   7. The stash `m5-spec-status-before-m6` was dropped by the orchestrator (`git stash list` is empty); the rule about it is removed from the M6 tasks.

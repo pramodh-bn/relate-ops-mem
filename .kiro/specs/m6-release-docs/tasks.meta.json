@@ -1,0 +1,143 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Preflight and scaffolding (about 0.1 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699484538
+      },
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699492571
+      }
+    ],
+    "2.1 Add the packaging tables and verify an editable install (about 0.15 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699484609
+      }
+    ],
+    "2.2 Write the Packaging_Test (about 0.15 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699484709
+      }
+    ],
+    "3.1 Claim scanner, property tests and document tests (about 0.15 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699484774
+      }
+    ],
+    "3.2 Command scanner, property tests and document tests (about 0.2 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699484964
+      }
+    ],
+    "4. Write the README (about 0.4 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699485105
+      }
+    ],
+    "5. Write the install guide (about 0.2 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699485219
+      }
+    ],
+    "6. Update the validation guide (about 0.15 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699485324
+      }
+    ],
+    "7.1 Measure the demo commands (about 0.05 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699485448
+      }
+    ],
+    "7.2 Write the script (about 0.15 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699485573
+      }
+    ],
+    "7.3 Test the timeline (about 0.05 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699485689
+      }
+    ],
+    "8. Write the submission text (about 0.15 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699485812
+      }
+    ],
+    "9. Checkpoint 1 - Ensure all tests pass and commit the documents (about 0.1 h of attention, 15 min background)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699485933
+      }
+    ],
+    "10. Clean-install acceptance run (about 0.25 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699486067
+      }
+    ],
+    "11. Record the install result and write the report (about 0.25 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699486189
+      }
+    ],
+    "12.1 Run the final full suite (about 0.05 h of attention, 15 min background)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699486317
+      }
+    ],
+    "12.2 Run the Antigravity read-only review (about 0.1 h of attention, 10 min waiting)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699486556
+      }
+    ],
+    "12.3 Apply review dispositions (about 0.15 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699486769
+      }
+    ],
+    "13. Commit, push, open the pull request and stop (about 0.05 h)": [
+      {
+        "executionId": "2d1c29bb-89a4-49b7-beb2-eb738bba3a53",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796699486890
+      }
+    ]
+  }
+}
