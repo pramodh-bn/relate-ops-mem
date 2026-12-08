@@ -89,12 +89,12 @@ Rules that apply to every task (AGENTS.md, ADR-007, ADR-010):
   - Run the SUBMISSION cases of the claim scan
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 8.2_
 
-- [-] 9. Checkpoint 1 - Ensure all tests pass and commit the documents (about 0.1 h of attention, 15 min background)
+- [x] 9. Checkpoint 1 - Ensure all tests pass and commit the documents (about 0.1 h of attention, 15 min background)
   - Run the three M6 test files and fix any failure; run the full suite (`python -m pytest tests -q`) in the background; save to `results/m6/pytest_checkpoint1.txt` with exit code and elapsed time; run the frozen check into `results/m6/frozen_check_cp1.txt`
   - Commit by specific paths (`README.md`, `docs/INSTALL.md`, `docs/HOW_TO_VALIDATE.md`, `docs/VIDEO_SCRIPT.md`, `docs/SUBMISSION.md`, `pyproject.toml`, `.gitignore`, the three test files, `results/m6/*.txt`) after the hostname grep, then push (separate commands). Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 10.3, 10.4, 1.1, 1.6_
 
-- [ ] 10. Clean-install acceptance run (about 0.25 h)
+- [-] 10. Clean-install acceptance run (about 0.25 h)
   - Follow the Clean_Install_Check procedure of the design on the pushed branch: local clone outside the repository, no `fixtures/m1` in the clone, fresh `py -3.12` virtual environment, phase 1 (`pip install -e .`, demo in the clone and from another directory, `demo --json`, the `opsmem` console script, a usage error, `evaluate`, `seed`, `inspect`, `check`) and phase 2 (`pip install -e ".[dev]"`, the six test files of Requirement 11.4)
   - Save `run.ps1`, every command output, exit code and elapsed time, both `pip freeze` files, `pip --version` and `python --version` under `results/m6/clean_install/` with the host name and temporary paths redacted; the expected result is demo exit 0 with 13 matching runs over 9 scenarios, usage error exit 2, byte-identical demo text from two working directories, and the tests passing
   - If a step fails because of a missing file or a wrong instruction, fix it, recommit, push and rerun the whole check; record each failure as a deviation
