@@ -107,19 +107,19 @@ Rules that apply to every task (AGENTS.md, ADR-007, ADR-010):
   - Add one line to `docs/JOURNAL.md` for the report; keep all wording inside the ADR-007 narrowed claim; do not edit PREREG, EXPERIMENT_PROTOCOL, M3, M4 or M5 files or results
   - _Requirements: 4.9, 5.3, 12.1, 12.4, 12.6_
 
-- [ ] 12. Final checkpoint and independent review
+- [x] 12. Final checkpoint and independent review
   - [x] 12.1 Run the final full suite (about 0.05 h of attention, 15 min background)
     - Run the full suite; save to `results/m6/pytest_final.txt` with exit code and elapsed time (expected: 1646 plus the new M6 tests, no failure, skips with reasons); run the frozen check into `results/m6/frozen_check_final.txt`
     - _Requirements: 10.3, 10.4, 1.1_
-  - [-] 12.2 Run the Antigravity read-only review (about 0.1 h of attention, 10 min waiting)
+  - [x] 12.2 Run the Antigravity read-only review (about 0.1 h of attention, 10 min waiting)
     - Run `agy -p "<review prompt>" --mode plan --print-timeout 1500s --output-format json` on the `feature/m6-release` diff against `dev`; the prompt names ADR-007, ADR-010, the requirements, the frozen paths, the deferred-findings list and the official rules, asks for claim drift, wrong commands, wrong numbers, install-guide gaps and packaging defects, and states that the reviewer may read files only and must not run any shell command
     - Keep the raw JSON locally under `.review_tmp/` (not committed); write `results/m6/review_agy.md` with conversation id, verdict, findings and proposed dispositions (host name redacted)
     - _Requirements: 12.2, 12.3_
-  - [ ] 12.3 Apply review dispositions (about 0.15 h)
+  - [x] 12.3 Apply review dispositions (about 0.15 h)
     - Fix accepted findings that are small and inside M6 scope; rerun every affected test and, when a document, `pyproject.toml` or production code changed, the full suite again into `results/m6/pytest_final_rerun.txt`; rerun the Clean_Install_Check into `results/m6/clean_install_final/` if `pyproject.toml` or an install instruction changed; record every finding not addressed with a reason in the report and in `results/m6/review_agy.md`; no change to frozen files
     - _Requirements: 12.2, 12.3_
 
-- [ ] 13. Commit, push, open the pull request and stop (about 0.05 h)
+- [-] 13. Commit, push, open the pull request and stop (about 0.05 h)
   - Commit the report, journal line, evidence and review by specific paths (separate `git add`, `git commit`, `git push` commands); open the pull request `feature/m6-release` to `dev` with `gh pr create` (body: summary, evidence index, test counts, deferred findings, open Owner actions and questions); do NOT open a pull request from `dev` into `main`. Ensure all tests pass, ask the user if questions arise. Stop: the M6 gate, the video, the submission and the `dev` into `main` decision belong to the Owner.
   - _Requirements: 12.5, 12.6, 12.7_
 
