@@ -81,7 +81,7 @@ def run(args: argparse.Namespace) -> tuple[str, int]:
         raise
     except Exception as exc:
         raise InputError(
-            f"seed failed after the store was created ({type(exc).__name__}: {exc}); "
+            f"seed failed after the store was created ({type(exc).__name__}); "
             "the partly written store was left in place and not deleted"
         ) from exc
 

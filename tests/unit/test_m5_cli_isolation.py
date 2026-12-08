@@ -48,6 +48,17 @@ def _hit(dotted: str, forbidden: tuple[str, ...]) -> bool:
     return any(dotted == m or dotted.startswith(m + ".") for m in forbidden)
 
 
+DYNAMIC_IMPORTERS = ("import_module", "__import__")
+
+
+def _call_name(func: ast.expr) -> str | None:
+    if isinstance(func, ast.Name):
+        return func.id
+    if isinstance(func, ast.Attribute):
+        return func.attr
+    return None
+
+
 def scan_files(paths: list[Path], src_root: Path, forbidden: tuple[str, ...]) -> list[str]:
     """Return violations: forbidden imports and private-marker constants/names."""
     violations: list[str] = []
@@ -75,12 +86,21 @@ def scan_files(paths: list[Path], src_root: Path, forbidden: tuple[str, ...]) ->
             elif isinstance(node, ast.Constant) and isinstance(node.value, str):
                 if any(m in node.value for m in PRIVATE_MARKERS):
                     violations.append(f"{path}:{node.lineno}: private reference {node.value!r}")
+                # Codex review F5: a string that names a forbidden module is flagged
+                # (it is what importlib.import_module / __import__ would receive).
+                if _hit(node.value.strip(), forbidden):
+                    violations.append(f"{path}:{node.lineno}: forbidden module name {node.value!r}")
             elif isinstance(node, ast.Name) and any(m in node.id for m in PRIVATE_MARKERS):
                 violations.append(f"{path}:{node.lineno}: private name {node.id}")
             elif isinstance(node, ast.arg) and any(m in node.arg for m in PRIVATE_MARKERS):
                 violations.append(f"{path}:{node.lineno}: private argument {node.arg}")
             elif isinstance(node, ast.Attribute) and any(m in node.attr for m in PRIVATE_MARKERS):
                 violations.append(f"{path}:{node.lineno}: private attribute {node.attr}")
+            if isinstance(node, ast.Call) and _call_name(node.func) in DYNAMIC_IMPORTERS:
+                # shortcut: a dynamic import whose argument is a literal is judged by the
+                # constant rule above; a computed argument cannot be checked, so it is flagged.
+                if not (node.args and isinstance(node.args[0], ast.Constant)):
+                    violations.append(f"{path}:{node.lineno}: dynamic import with a computed name")
             for t in targets:
                 if _hit(t, forbidden):
                     violations.append(f"{path}:{node.lineno}: forbidden import {t}")
@@ -185,3 +205,24 @@ def test_self_test_nested_module_and_entry_point_are_scanned(tmp_path):
     files, src = _make(tmp_path / "b", "")
     (src / "opsmem" / "__main__.py").write_text("from opsmem.evaluation import x\n", encoding="utf-8")
     assert scan_files(cli_files(src), src, CLI_FORBIDDEN)
+
+
+def test_self_test_dynamic_imports_of_forbidden_modules_are_flagged(tmp_path):
+    for source in (
+        'import importlib\nimportlib.import_module("opsmem.evaluation.labels")\n',
+        'from importlib import import_module\nimport_module("opsmem.simulator")\n',
+        '__import__("opsmem.fixtures.generator")\n',
+        'import importlib as il\nil.import_module("opsmem.domain")\n',
+        'NAME = "opsmem.evaluation"\n',
+        'import importlib\nimportlib.import_module(name)\n',
+        'import importlib\nimportlib.import_module("opsmem." + part)\n',
+    ):
+        files, src = _make(tmp_path, source)
+        assert scan_files(files, src, CLI_FORBIDDEN), source
+
+
+def test_self_test_dynamic_import_of_allowed_module_is_clean(tmp_path):
+    files, src = _make(
+        tmp_path, 'import importlib\nimportlib.import_module("opsmem.gateway.demo")\n'
+    )
+    assert scan_files(files, src, CLI_FORBIDDEN) == []

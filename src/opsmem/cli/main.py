@@ -80,5 +80,5 @@ def main(argv: Sequence[str] | None = None, stdout: Any = None, stderr: Any = No
         emit(f"error: {exc.message}\n", err)
         return exc.code
     except Exception as exc:  # noqa: BLE001 - last-resort mapping to exit 5
-        emit(f"error: {type(exc).__name__}: {exc}\n", err)
+        emit(f"error: {type(exc).__name__}\n", err)  # type only: a message can carry local paths
         return EXIT_INTERNAL
