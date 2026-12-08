@@ -60,3 +60,20 @@ Optional part, done: new `tests/unit/test_codexfix_gateway_isolation.py` runs th
 - `python -m opsmem evaluate`: exit 0 on the committed results.
 - Frozen check: `git diff --name-only 27fd620 -- <frozen paths>` is empty (docs/PREREG.md, docs/EXPERIMENT_PROTOCOL.md, src/opsmem/{simulator,domain,fixtures}, fixtures/m1, evaluation/contract.py, detector/rules.py and config.py, results/m3, m4, m5, fixtures/m4/contracts, fixtures/m5/demo_bundle, fixtures/m4/demo/scenarios.json, docs/M4_REPORT.md, docs/M5_REPORT.md).
 - The main working tree (`feature/m6-release`) was not touched.
+
+## Owner decisions 2026-12-08
+Both open points from F2 and F4 were decided by the owner. Changes are in the follow-up commit named in the PR #16 description.
+### Requirement 2.5: narrow exception (Codex review F2)
+- `.kiro/specs/m5-cli-demo/requirements.md:82-83`. Requirement 2.5 now reads: an assessment error or a demo disposition mismatch still prints the result and exits 3. An inconsistent Committed_Results file (official M3 outcome not NARROW, an outcome outside the gate set, a numerator above its denominator) makes `evaluate` print nothing to standard output, one line to standard error, and exit 3. The amendment is marked "owner decision 2026-12-08, Codex review F2".
+- The stored validity flags (`experiment_valid` false, replay `valid` false) are not inconsistency under the amendment, and the text says so. They keep the M5 behavior: print the result, exit 3. Covered by `tests/integration/test_m5_cli_evaluate.py::test_invalid_experiment_exits_3`. The owner's exception covers the F2 consistency failures only.
+- `.kiro/specs/m5-cli-demo/design.md:380` adds an error-table row for the inconsistent-results case (empty standard output, exit 3); the row for the validity flags (output printed, exit 3) stays.
+- No code change: `src/opsmem/cli/cmd_evaluate.py` `_check_consistent` (line 205) runs inside `load_results` before any output exists. Tests that assert exit 3 with empty stdout (text and `--json`) for each F2 case: `tests/unit/test_m5_cli_evaluate_props.py` (`test_non_official_main_outcome_exits_3`, `test_pass_outcome_exits_3_whatever_experiment_valid`, `test_undefined_descriptive_outcome_exits_3`, `test_m3_numerator_above_denominator_exits_3`, `test_m4_numerator_above_denominator_exits_3`, `test_recall_num_999_den_1_exits_3`). The cases that still print are covered by `tests/unit/test_m5_cli_exit_codes.py` (`test_property_2_check_exit_code_follows_error_not_disposition`, `test_exit_3_demo_mismatch_still_prints_result`).
+### Requirement 2.6: exit 5 prints the exception type only
+- `src/opsmem/cli/main.py:83` now emits `error: <Type>` with no message. Requirement 2.6 (`requirements.md:84-85`) and the design error table (`design.md:384`) are amended, marked "owner decision 2026-12-08". This closes the open point in the F4 section above.
+- Tests: `tests/unit/test_m5_cli_exit_codes.py::test_exit_5_unexpected_exception` now expects `error: RuntimeError\n` and no `kaboom`. New `test_exit_5_message_with_path_is_not_printed` (2 parametrized cases: a Windows-style path and a POSIX path in the message): stdout empty, stderr is `error: RuntimeError`, no path text, no `secret`, no `someone`.
+- Other assertions of the old format: a grep for `kaboom` and `error: RuntimeError` found only that test. `results/m5` holds no evidence of the old exit-5 format, so no historical note is needed and `results/m5` is untouched.
+### Rerun results
+- Affected files (exit_codes, evaluate_props, integration evaluate, args, claims, isolation, all `test_codexfix_*`): 91 passed, exit 0.
+- Full suite: `1665 passed` (was 1663; +2), 0 skipped, 0 failed, exit 0, elapsed 00:11:29. Raw output: `results/codex_review/pytest_full_rerun.txt` (the earlier `pytest_full.txt` still documents ab61cd4). `fixtures\m1` was a junction during the run and was removed with `rmdir`.
+- `python -m opsmem demo --json` twice (bytes taken from the process, not a shell redirect): exit 0, SHA-256 `dbed3364990a9e2b6cd2fa1ecab6739869a917448b993258e82efacb156a3852` both times. `python -m opsmem evaluate`: exit 0.
+- Frozen check against 27fd620 (same path list as above): empty.
