@@ -1,0 +1,6 @@
+== git diff --name-only 27fd620 HEAD -- frozen paths (empty = no change)
+exit=0
+== working tree vs HEAD (tracked, staged+unstaged)
+exit=0
+== untracked in frozen paths
+exit=0

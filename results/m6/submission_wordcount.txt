@@ -1,0 +1,2 @@
+command: $t=(Get-Content docs/SUBMISSION.md -Raw); $d=$t.Substring($t.IndexOf("## Description"),$t.IndexOf("## Long description")-$t.IndexOf("## Description")) -replace "## Description \(at most 120 words\)",""; ($d -split "\s+" | ? {$_}).Count
+words: 99 (limit 120)

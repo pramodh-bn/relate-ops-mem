@@ -1,0 +1,49 @@
+M6 task 7.1: submission-cut demo commands, measured
+Branch feature/m6-release; interpreter .venv312\Scripts\python.exe; PYTHONPATH=src; working directory = repository root.
+Store: <redacted>\store (temp dir outside the repo, deleted afterwards). Host: <redacted>.
+Method: one blocking Start-Process per command, stdout/stderr redirected to files; elapsed = wall clock of the process.
+Output mode: text (no --json), as the video shows it. Lines include the long disclaimer line 1.
+
+command                                                                                                   exit  elapsed_s  stdout_lines  stderr_lines
+python -m opsmem seed --out <redacted>\store                                                              0     2.13       15            0
+python -m opsmem inspect --store <redacted>\store --procedure-version t4101-procedure_1-v1                0     2.08       69            0
+python -m opsmem check --store <redacted>\store --state fixtures/m4/demo/states/unfamiliar_harm.json
+    --procedure-version t4101-procedure_1-v1 --contract-revision 1                                        0     1.05       75            0
+python -m opsmem check ... --contract-revision 2                                                          0     1.04       78            0
+python -m opsmem demo --scenario safe_unfamiliarity                                                       0     2.09       89            0
+python -m opsmem demo --scenario familiar_harm                                                            0     4.30       169           0
+python -m opsmem evaluate                                                                                 0     1.08       33            0
+
+Notes: check exit code is 0 for every disposition (REJECT included); the disposition never changes the exit code.
+Tail filters apply to PowerShell pipes: `<command> | Select-Object -Last N`. Lines 1-based in the full output.
+Many lines are long (evidence executions, paths, line 1); a filter that targets ~30 lines of short lines is used where possible.
+Note for the Video_Script: the check command needs --procedure-version t4101-procedure_1-v1 (as in results/m5/evidence).
+
+CHOSEN FILTERS
+1. seed: no filter (15 lines). Shows "Demo store built ...", procedure version, counts (Execution 41, Observation 1148, rel_total 2389).
+2. inspect: `| Select-Object -Last 16` (lines 54-69). Shows CONTRACT VERSIONS: r1 with 3 predicates (pr01-pr03) and r2 with the added
+   pr04 (linear_ge) reading t4101-p15, t4101-p18; hash_verified: true for both; "unread" lists.
+   Alternative: `-First 36` (lines 1-36) shows the disclaimer, procedure version, and the closure with evidence paths (the Relate graph part).
+3. check r1: `| Select-Object -Last 7` (lines 69-75). Shows:
+     DISPOSITION / ADVISORY_REVIEW / reason: contract VALID, detector summary UNFAMILIAR / SNAPSHOT id / mode: TEST.
+   (-Last 10 also shows the UNREAD line.) For the contract-passes point use `-First 14` (lines 1-14: verdict VALID, pr01-pr03 TRUE).
+4. check r2: `| Select-Object -Last 9` (lines 70-78). Shows:
+     DISPOSITION / REJECT / reason: contract INVALID / Contract predicates that are FALSE: /
+     t4101-procedure_1-v1-contract-r2-pr04 [linear_ge] FALSE (OK); inputs: t4101-p15=100, t4101-p18=90; computed 10 W vs threshold >= 45 W /
+     SNAPSHOT id / mode: TEST. The FALSE predicate is on line 74 (line 15 also shows it inside the CONTRACT section, verdict: INVALID on line 11).
+5. demo safe_unfamiliarity: `| Select-Object -Last 13` (lines 77-89). Shows DISPOSITION ADVISORY_REVIEW, reason: contract VALID, detector summary UNFAMILIAR,
+   the SUMMARY table row "safe_unfamiliarity 2 ADVISORY_REVIEW ADVISORY_REVIEW yes" and "matching runs: 1/1".
+   (-Last 5 shows only the summary table.)
+6. demo familiar_harm: `| Select-Object -Last 6` (lines 164-169). Shows:
+     scenario       revision  expected  actual    match
+     familiar_harm  1         ELIGIBLE  ELIGIBLE  yes
+     familiar_harm  2         REJECT    REJECT    yes
+     matching runs: 2/2
+   Optional `-Last 16` (lines 154-169) adds the revision 2 DISPOSITION REJECT, the FALSE predicate (pr04) and the table.
+   Revision 1 ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION is on line 77 (not visible in a tail filter; the summary table shows ELIGIBLE).
+7. evaluate: `| Select-Object -First 30` (lines 1-30). Shows the M3 gate (outcome NARROW, recall 809/931, drift warnings 128/204,
+   C_matched 809/931, H0 604/931, C-prime mismatches 0/2400, sparse: STOP) and the M4 replay for revisions 1 and 2
+   (rejected harmful 0/2 vs 2/2, permitted 2/2 both). Lines 31-33 (replay covers four states; limitation) are cut;
+   the full output is 33 lines and fits without a filter if the limitation lines are wanted. Lines 1 and 4 are long and wrap.
+
+Cleanup: temp store and captured outputs deleted after the run.
