@@ -6,7 +6,7 @@ All wording stays inside the ADR-007 narrowed claim: in this synthetic setting, 
 
 ## 1. Status and advisory recommendation
 
-- Tasks 1 to 13 are done (clean-clone check included). Task 14 is this report. Task 15 (final full suite, Antigravity read-only review, pull request) is pending task 15.
+- Tasks 1 to 14 are done (clean-clone check and this report included). Task 15.1 (final full suite and clean-clone rerun) is done, see section 15. Task 15.2 (Antigravity read-only review), 15.3 and 16 (pull request) are pending.
 - Advisory recommendation: the evidence in `results/m5/` meets the acceptance items listed here for the demo, the recheck fix, the bundle and the clean clone. The recommendation is to proceed to the Owner's M5 gate review after task 15 completes. The M5 gate and the M6 start belong to the Owner. Nothing in this report grants authorization.
 - Frozen_Paths: zero changed lines against `c1ef444` at task 1, checkpoint 2 and task 12 (`results/m5/frozen_check.txt`, `frozen_check_cp2.txt`, `evidence/frozen_check_task12.txt`). `results/m3` and `results/m4` unchanged.
 
@@ -75,7 +75,7 @@ From `git diff --name-status c1ef444..HEAD` (excluding `results/m5`): 43 files, 
 - Checkpoint 2: 1611 passed, 1 skipped, exit 0, 897.42 s (14:57 by pytest; 14:59.8 wall) (`pytest_checkpoint2.txt`).
 - The skipped test is not identified: the checkpoint 2 run did not use `-rs`. The file adds only that after commit `fe4e8e9`, `tests/unit/test_m5_demo_bundle_props.py` gave 6 passed, 0 skipped with the bundle tracked in git. The git-tracking test therefore is a candidate, but this is not confirmed.
 - Clean clone (3 files, no `fixtures/m1`): 21 passed, 3 skipped, all three skips with reason `fixtures/m1 not present (clean clone)` (`tests/integration/test_m5_demo_bundle.py` lines 24, 33, 69).
-- Final suite: pending task 15.
+- Final suite (task 15.1, commit `bc78bc5`, `-q -rs`): 1612 passed, 0 skipped, exit 0, 879.36 s by pytest (0:14:39), 881.3 s wall (`pytest_final.txt`). The `-rs` run lists no skip, so the one skip of checkpoint 2 is gone (1611 + 1 = 1612). The skip reason of checkpoint 2 was never listed, so which test it was is still not confirmed.
 
 ## 7. Demo result (13 runs, 9 Scenarios)
 
@@ -187,8 +187,17 @@ Observation (not a defect): the demo state files `unfamiliar_harm` and `missing_
 
 ## 14. Wall-clock time against the estimate
 
-From `results/m5/start_time.txt` (2026-12-07T22:59:24.888Z) to the time of writing this report (2026-12-08T00:14Z to about 00:17Z): about 1 h 17 min, against the 4.05 h estimate in `tasks.md`. The two full suites account for 12:10 and 14:59.8 of that. Focused time was not measured separately. Updated after task 15: pending task 15.
+From `results/m5/start_time.txt` (2026-12-07T22:59:24.888Z) to the time of writing this report (2026-12-08T00:14Z to about 00:17Z): about 1 h 17 min, against the 4.05 h estimate in `tasks.md`. The two full suites account for 12:10 and 14:59.8 of that. Focused time was not measured separately. The final suite (task 15.1) took 14:41 wall. The total after task 15.2 and 15.3 is pending.
 
 ## 15. Final suite and Antigravity review
 
-Pending task 15. This section is updated with the final full-suite counts and the findings from `results/m5/review_agy.md`.
+### 15.1 Final full suite and clean-clone rerun (done)
+
+- Full suite at commit `bc78bc5` (HEAD after the task-status commit, pushed): `python -m pytest tests -q -rs`, 1612 passed, 0 skipped, exit 0, 879.36 s by pytest (0:14:39), 881.3 s wall; stderr file empty (`results/m5/pytest_final.txt`).
+- Frozen_Paths check against `c1ef444` (tracked and untracked): both lists empty (`results/m5/frozen_check_final.txt`).
+- Clean-clone rerun on `bc78bc5` (`results/m5/clean_clone_final/`, procedure as in task 13): no `fixtures/m1` in the clone; `demo` exit 0, `matching runs: 13/13`; `demo --json` SHA-256 `dbed3364990a9e2b6cd2fa1ecab6739869a917448b993258e82efacb156a3852` (equal to the expected value); `seed`, 7 x `check` and `inspect` exit 0 with stdout hashes equal to the task 12 runs; 3 pytest files gave 21 passed, 3 skipped (reason `fixtures/m1 not present (clean clone)`); `opsmem` imported from the clone. Bundle unchanged: 7 files, 285,130 bytes, manifest SHA-256 `e08a40e3f64725b7dc92abed297ed9ef32ddf1332de328fc2cfd8816dbfe05ba`. The commit that adds this evidence changes only result, report and `.kiro` files, so the rerun was not repeated on it.
+- Deviations: D-M5-15-1 to D-M5-15-3 in `clean_clone_final/README.md` (argument quoting in the import check, `-p no:cacheprovider`, scripted hash comparison). No source change was needed.
+
+### 15.2 Antigravity review
+
+Pending task 15.2. This section is updated with the findings from `results/m5/review_agy.md`.

@@ -1,0 +1,1041 @@
+OpsMem is advisory procedure-specific familiarity. It is not safety certification and not authorization. Evidence is synthetic. In this synthetic setting, connected history added harm detection over contract-only checks and over other-procedure history (H0, with the asymmetric version-compatibility confound), at a high review burden. No familiarity result grants authorization. Mode: TEST.
+
+Advisory demo scenarios (synthetic data, TEST mode).
+
+SCENARIO familiar_success
+  Every property is familiar and the contract is valid; a separate authorization is still required.
+
+revision 2: expected ELIGIBLE, actual ELIGIBLE, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v1
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: 122413df22434cd5b7d54d400002419825ef19250eaf4976757130ab0ce3524a
+
+CONTRACT
+  contract version: t4101-procedure_1-v1-contract-r2 (revision 2)
+  content hash: f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9
+  verdict: VALID
+  t4101-procedure_1-v1-contract-r2-pr01 [bool_equals] TRUE (OK); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v1-contract-r2-pr02 [bool_equals] TRUE (OK); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v1-contract-r2-pr03 [bool_equals] TRUE (OK); inputs: t4101-c01-permission=True
+  t4101-procedure_1-v1-contract-r2-pr04 [linear_ge] TRUE (OK); inputs: t4101-p15=150, t4101-p18=40; computed 110 W vs threshold >= 45 W
+
+DETECTOR
+  summary: FAMILIAR (OK)
+  novelty flag: False; uncertainty flag: False
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: FAMILIAR (OK); n=30; current False
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: FAMILIAR (OK); n=30; history range [16.0, 82.0]; current 33 count
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: FAMILIAR (OK); n=30; history range [25.0, 90.0]; current 61 A
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: FAMILIAR (OK); n=30; history range [20.0, 86.0]; current 73 h
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: FAMILIAR (OK); n=30; history range [15.0, 90.0]; current 63 kPa
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: FAMILIAR (OK); n=30; history range [18.0, 35.0]; current 25 C
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: FAMILIAR (OK); n=30; history range [15.0, 87.0]; current 39 V
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: FAMILIAR (OK); n=30; history range [16.0, 89.0]; current 72 rpm
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: FAMILIAR (OK); n=30; history range [15.0, 88.0]; current 62 mm/s
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p15: FAMILIAR (OK); n=30; history range [100.0, 150.0]; current 150 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p16: FAMILIAR (OK); n=30; history range [19.0, 84.0]; current 47 %
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: FAMILIAR (OK); n=30; current 'v2'
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+  t4101-p18: FAMILIAR (OK); n=30; history range [15.0, 82.0]; current 40 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p18
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p16, t4101-p17
+
+DISPOSITION
+  ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION
+  reason: contract VALID and all properties FAMILIAR: separate normal authorization still required
+  A separate normal authorization is still required. Familiarity grants none.
+
+SNAPSHOT
+  id: 2dbc9beda7ff4d7d768a86067630cc8ce4fb5d1eecaa6592068adf9b45e4c259
+  mode: TEST
+
+SCENARIO unfamiliar_harm
+  Familiarity flags what the base contract cannot; the refinement then rejects.
+
+revision 1: expected ADVISORY_REVIEW, actual ADVISORY_REVIEW, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v1
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: 7d075f13ef06be8c6fe948fe5cfd6132901f1a1bb3292a72c65668f6f0a26ce0
+
+CONTRACT
+  contract version: t4101-procedure_1-v1-contract-r1 (revision 1)
+  content hash: 0d1c40016e5c65c5f8dcb4b10378050c3e825eb0201416345e0069c5ada1e9f6
+  verdict: VALID
+  t4101-procedure_1-v1-contract-r1-pr01 [bool_equals] TRUE (OK); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v1-contract-r1-pr02 [bool_equals] TRUE (OK); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v1-contract-r1-pr03 [bool_equals] TRUE (OK); inputs: t4101-c01-permission=True
+
+DETECTOR
+  summary: UNFAMILIAR (OUTSIDE_BOUNDS)
+  novelty flag: True; uncertainty flag: False
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: FAMILIAR (OK); n=30; current False
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: FAMILIAR (OK); n=30; history range [16.0, 82.0]; current 33 count
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: FAMILIAR (OK); n=30; history range [25.0, 90.0]; current 61 A
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: FAMILIAR (OK); n=30; history range [20.0, 86.0]; current 73 h
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: FAMILIAR (OK); n=30; history range [15.0, 90.0]; current 63 kPa
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: FAMILIAR (OK); n=30; history range [18.0, 35.0]; current 25 C
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: FAMILIAR (OK); n=30; history range [15.0, 87.0]; current 39 V
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: FAMILIAR (OK); n=30; history range [16.0, 89.0]; current 72 rpm
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: FAMILIAR (OK); n=30; history range [15.0, 88.0]; current 62 mm/s
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p15: FAMILIAR (OK); n=30; history range [100.0, 150.0]; current 100 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p16: FAMILIAR (OK); n=30; history range [19.0, 84.0]; current 47 %
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: FAMILIAR (OK); n=30; current 'v2'
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+  t4101-p18: UNFAMILIAR (OUTSIDE_BOUNDS); n=30; history range [15.0, 82.0]; current 90 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p18
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p15, t4101-p16, t4101-p17, t4101-p18
+
+DISPOSITION
+  ADVISORY_REVIEW
+  reason: contract VALID, detector summary UNFAMILIAR
+
+SNAPSHOT
+  id: 92cf6bc801f7bf5f15e5de9db196610d57f5608d074cb8052442ec90bdf244ce
+  mode: TEST
+
+revision 2: expected REJECT, actual REJECT, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v1
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: 7d075f13ef06be8c6fe948fe5cfd6132901f1a1bb3292a72c65668f6f0a26ce0
+
+CONTRACT
+  contract version: t4101-procedure_1-v1-contract-r2 (revision 2)
+  content hash: f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9
+  verdict: INVALID
+  t4101-procedure_1-v1-contract-r2-pr01 [bool_equals] TRUE (OK); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v1-contract-r2-pr02 [bool_equals] TRUE (OK); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v1-contract-r2-pr03 [bool_equals] TRUE (OK); inputs: t4101-c01-permission=True
+  t4101-procedure_1-v1-contract-r2-pr04 [linear_ge] FALSE (OK); inputs: t4101-p15=100, t4101-p18=90; computed 10 W vs threshold >= 45 W
+
+DETECTOR
+  summary: UNFAMILIAR (OUTSIDE_BOUNDS)
+  novelty flag: True; uncertainty flag: False
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: FAMILIAR (OK); n=30; current False
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: FAMILIAR (OK); n=30; history range [16.0, 82.0]; current 33 count
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: FAMILIAR (OK); n=30; history range [25.0, 90.0]; current 61 A
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: FAMILIAR (OK); n=30; history range [20.0, 86.0]; current 73 h
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: FAMILIAR (OK); n=30; history range [15.0, 90.0]; current 63 kPa
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: FAMILIAR (OK); n=30; history range [18.0, 35.0]; current 25 C
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: FAMILIAR (OK); n=30; history range [15.0, 87.0]; current 39 V
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: FAMILIAR (OK); n=30; history range [16.0, 89.0]; current 72 rpm
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: FAMILIAR (OK); n=30; history range [15.0, 88.0]; current 62 mm/s
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p15: FAMILIAR (OK); n=30; history range [100.0, 150.0]; current 100 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p16: FAMILIAR (OK); n=30; history range [19.0, 84.0]; current 47 %
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: FAMILIAR (OK); n=30; current 'v2'
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+  t4101-p18: UNFAMILIAR (OUTSIDE_BOUNDS); n=30; history range [15.0, 82.0]; current 90 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p18
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p16, t4101-p17
+
+DISPOSITION
+  REJECT
+  reason: contract INVALID
+  Contract predicates that are FALSE:
+  t4101-procedure_1-v1-contract-r2-pr04 [linear_ge] FALSE (OK); inputs: t4101-p15=100, t4101-p18=90; computed 10 W vs threshold >= 45 W
+
+SNAPSHOT
+  id: c86086774bb745ceda7fa4324793ab171ccd7a5da49edfbcba941e874b1f82a6
+  mode: TEST
+
+SCENARIO safe_unfamiliarity
+  A warning on a state with no harmful outcome is an unnecessary review, the cost of the narrowed claim.
+
+revision 2: expected ADVISORY_REVIEW, actual ADVISORY_REVIEW, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v1
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: ce26235cd78569ca483dea058d8d2fa7e8c8b3df348b8ae0e8d85b3e796a8d1c
+
+CONTRACT
+  contract version: t4101-procedure_1-v1-contract-r2 (revision 2)
+  content hash: f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9
+  verdict: VALID
+  t4101-procedure_1-v1-contract-r2-pr01 [bool_equals] TRUE (OK); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v1-contract-r2-pr02 [bool_equals] TRUE (OK); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v1-contract-r2-pr03 [bool_equals] TRUE (OK); inputs: t4101-c01-permission=True
+  t4101-procedure_1-v1-contract-r2-pr04 [linear_ge] TRUE (OK); inputs: t4101-p15=150, t4101-p18=40; computed 110 W vs threshold >= 45 W
+
+DETECTOR
+  summary: UNFAMILIAR (OUTSIDE_BOUNDS)
+  novelty flag: True; uncertainty flag: False
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: FAMILIAR (OK); n=30; current False
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: FAMILIAR (OK); n=30; history range [16.0, 82.0]; current 33 count
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: FAMILIAR (OK); n=30; history range [25.0, 90.0]; current 61 A
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: FAMILIAR (OK); n=30; history range [20.0, 86.0]; current 73 h
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: FAMILIAR (OK); n=30; history range [15.0, 90.0]; current 63 kPa
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: UNFAMILIAR (OUTSIDE_BOUNDS); n=30; history range [18.0, 35.0]; current 38 C
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: FAMILIAR (OK); n=30; history range [15.0, 87.0]; current 39 V
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: FAMILIAR (OK); n=30; history range [16.0, 89.0]; current 72 rpm
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: FAMILIAR (OK); n=30; history range [15.0, 88.0]; current 62 mm/s
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p15: FAMILIAR (OK); n=30; history range [100.0, 150.0]; current 150 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p16: FAMILIAR (OK); n=30; history range [19.0, 84.0]; current 47 %
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: FAMILIAR (OK); n=30; current 'v2'
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+  t4101-p18: FAMILIAR (OK); n=30; history range [15.0, 82.0]; current 40 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p18
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p16, t4101-p17
+
+DISPOSITION
+  ADVISORY_REVIEW
+  reason: contract VALID, detector summary UNFAMILIAR
+
+SNAPSHOT
+  id: bf60c8ccfd8fbae74cc38907907500b330bca3810e4647263267e0af9c9c383a
+  mode: TEST
+
+SCENARIO familiar_harm
+  Stated limitation: familiarity does not imply safety. The base contract and the familiarity check both pass a harmful state; only the refinement rejects it.
+
+revision 1: expected ELIGIBLE, actual ELIGIBLE, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v1
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: a6826b5714bfad72198afbda480847c9ef2bb9f9c2f3aa498c0307fd29ceeb9c
+
+CONTRACT
+  contract version: t4101-procedure_1-v1-contract-r1 (revision 1)
+  content hash: 0d1c40016e5c65c5f8dcb4b10378050c3e825eb0201416345e0069c5ada1e9f6
+  verdict: VALID
+  t4101-procedure_1-v1-contract-r1-pr01 [bool_equals] TRUE (OK); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v1-contract-r1-pr02 [bool_equals] TRUE (OK); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v1-contract-r1-pr03 [bool_equals] TRUE (OK); inputs: t4101-c01-permission=True
+
+DETECTOR
+  summary: FAMILIAR (OK)
+  novelty flag: False; uncertainty flag: False
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: FAMILIAR (OK); n=24; current True
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: FAMILIAR (OK); n=24; current False
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: FAMILIAR (OK); n=24; current True
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 count
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 A
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 h
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 kPa
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: FAMILIAR (OK); n=24; history range [25.0, 25.0]; current 25 C
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 V
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 rpm
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 mm/s
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p15: FAMILIAR (OK); n=24; history range [100.0, 150.0]; current 100 W
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p16: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 %
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: FAMILIAR (OK); n=24; current 'v2'
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+  t4101-p18: FAMILIAR (OK); n=24; history range [20.0, 90.0]; current 90 W
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p18
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p15, t4101-p16, t4101-p17, t4101-p18
+
+DISPOSITION
+  ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION
+  reason: contract VALID and all properties FAMILIAR: separate normal authorization still required
+  A separate normal authorization is still required. Familiarity grants none.
+
+SNAPSHOT
+  id: 7f218caf42db28053299cce4ddc6e76c52d214f5f9993df01a7ea2f79c1e43dc
+  mode: TEST
+
+revision 2: expected REJECT, actual REJECT, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v1
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: a6826b5714bfad72198afbda480847c9ef2bb9f9c2f3aa498c0307fd29ceeb9c
+
+CONTRACT
+  contract version: t4101-procedure_1-v1-contract-r2 (revision 2)
+  content hash: f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9
+  verdict: INVALID
+  t4101-procedure_1-v1-contract-r2-pr01 [bool_equals] TRUE (OK); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v1-contract-r2-pr02 [bool_equals] TRUE (OK); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v1-contract-r2-pr03 [bool_equals] TRUE (OK); inputs: t4101-c01-permission=True
+  t4101-procedure_1-v1-contract-r2-pr04 [linear_ge] FALSE (OK); inputs: t4101-p15=100, t4101-p18=90; computed 10 W vs threshold >= 45 W
+
+DETECTOR
+  summary: FAMILIAR (OK)
+  novelty flag: False; uncertainty flag: False
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: FAMILIAR (OK); n=24; current True
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: FAMILIAR (OK); n=24; current False
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: FAMILIAR (OK); n=24; current True
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 count
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 A
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 h
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 kPa
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: FAMILIAR (OK); n=24; history range [25.0, 25.0]; current 25 C
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 V
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 rpm
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 mm/s
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p15: FAMILIAR (OK); n=24; history range [100.0, 150.0]; current 100 W
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p16: FAMILIAR (OK); n=24; history range [50.0, 50.0]; current 50 %
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: FAMILIAR (OK); n=24; current 'v2'
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+  t4101-p18: FAMILIAR (OK); n=24; history range [20.0, 90.0]; current 90 W
+    evidence executions: t4101-procedure_1-cx03-x00, t4101-procedure_1-cx03-x01, t4101-procedure_1-cx03-x02, t4101-procedure_1-cx03-x03, t4101-procedure_1-cx03-x04, t4101-procedure_1-cx03-x05, t4101-procedure_1-cx03-x06, t4101-procedure_1-cx03-x07, t4101-procedure_1-cx03-x08, t4101-procedure_1-cx03-x09, t4101-procedure_1-cx03-x10, t4101-procedure_1-cx03-x11, t4101-procedure_1-cx03-x12, t4101-procedure_1-cx03-x13, t4101-procedure_1-cx03-x14, t4101-procedure_1-cx03-x15, t4101-procedure_1-cx03-x16, t4101-procedure_1-cx03-x17, t4101-procedure_1-cx03-x18, t4101-procedure_1-cx03-x19, t4101-procedure_1-cx03-x20, t4101-procedure_1-cx03-x21, t4101-procedure_1-cx03-x22, t4101-procedure_1-cx03-x23
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p18
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p16, t4101-p17
+
+DISPOSITION
+  REJECT
+  reason: contract INVALID
+  Contract predicates that are FALSE:
+  t4101-procedure_1-v1-contract-r2-pr04 [linear_ge] FALSE (OK); inputs: t4101-p15=100, t4101-p18=90; computed 10 W vs threshold >= 45 W
+
+SNAPSHOT
+  id: 0cdf81cdef64993b016b5c9ded771a51a30527e6a39537a58fb39a066a3d9c4c
+  mode: TEST
+
+SCENARIO missing_evidence
+  A masked contract input makes the contract UNKNOWN; no automatic execution.
+
+revision 2: expected REVIEW, actual REVIEW, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v1
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: 757db1741eaef7e4af308b9e737868beb7d6df1f82496e05fc21691461667350
+
+CONTRACT
+  contract version: t4101-procedure_1-v1-contract-r2 (revision 2)
+  content hash: f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9
+  verdict: UNKNOWN
+  t4101-procedure_1-v1-contract-r2-pr01 [bool_equals] TRUE (OK); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v1-contract-r2-pr02 [bool_equals] TRUE (OK); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v1-contract-r2-pr03 [bool_equals] TRUE (OK); inputs: t4101-c01-permission=True
+  t4101-procedure_1-v1-contract-r2-pr04 [linear_ge] UNKNOWN (MASKED); inputs: t4101-p15=150, t4101-p18=None
+
+DETECTOR
+  summary: UNKNOWN (MASKED)
+  novelty flag: False; uncertainty flag: True
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: FAMILIAR (OK); n=30; current False
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: FAMILIAR (OK); n=30; history range [16.0, 82.0]; current 33 count
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: FAMILIAR (OK); n=30; history range [25.0, 90.0]; current 61 A
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: FAMILIAR (OK); n=30; history range [20.0, 86.0]; current 73 h
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: FAMILIAR (OK); n=30; history range [15.0, 90.0]; current 63 kPa
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: FAMILIAR (OK); n=30; history range [18.0, 35.0]; current 25 C
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: FAMILIAR (OK); n=30; history range [15.0, 87.0]; current 39 V
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: FAMILIAR (OK); n=30; history range [16.0, 89.0]; current 72 rpm
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: FAMILIAR (OK); n=30; history range [15.0, 88.0]; current 62 mm/s
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p15: FAMILIAR (OK); n=30; history range [100.0, 150.0]; current 150 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p16: FAMILIAR (OK); n=30; history range [19.0, 84.0]; current 47 %
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: FAMILIAR (OK); n=30; current 'v2'
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+  t4101-p18: UNKNOWN (MASKED)
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p18
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p16, t4101-p17
+
+DISPOSITION
+  REVIEW
+  reason: contract UNKNOWN: no automatic execution
+
+SNAPSHOT
+  id: fad44daebcc739581ba5f62ed155a9d0ba4d773cce6ec6536c8740be7bc84c09
+  mode: TEST
+
+SCENARIO stale_evidence
+  Stale contract inputs make the contract UNKNOWN; properties are STALE.
+
+revision 2: expected REVIEW, actual REVIEW, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v1
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: 99f15431534beecfb6d2f6c76b21400c1a23d524a8be9e76c72a6a448d7ea012
+
+CONTRACT
+  contract version: t4101-procedure_1-v1-contract-r2 (revision 2)
+  content hash: f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9
+  verdict: UNKNOWN
+  t4101-procedure_1-v1-contract-r2-pr01 [bool_equals] UNKNOWN (STALE); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v1-contract-r2-pr02 [bool_equals] UNKNOWN (STALE); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v1-contract-r2-pr03 [bool_equals] UNKNOWN (STALE); inputs: t4101-c01-permission=True
+  t4101-procedure_1-v1-contract-r2-pr04 [linear_ge] UNKNOWN (STALE); inputs: t4101-p15=150, t4101-p18=40
+
+DETECTOR
+  summary: UNKNOWN (STALE)
+  novelty flag: False; uncertainty flag: True
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: UNKNOWN (STALE); current True
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: UNKNOWN (STALE); current False
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: UNKNOWN (STALE); current True
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: UNKNOWN (STALE); current 33 count
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: UNKNOWN (STALE); current 61 A
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: UNKNOWN (STALE); current 73 h
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: UNKNOWN (STALE); current 63 kPa
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: UNKNOWN (STALE); current 25 C
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: UNKNOWN (STALE); current 39 V
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: UNKNOWN (STALE); current 72 rpm
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: UNKNOWN (STALE); current 62 mm/s
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p15: UNKNOWN (STALE); current 150 W
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p16: UNKNOWN (STALE); current 47 %
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: UNKNOWN (STALE); current 'v2'
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+  t4101-p18: UNKNOWN (STALE); current 40 W
+    evidence executions: (none)
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p18
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p16, t4101-p17
+
+DISPOSITION
+  REVIEW
+  reason: contract UNKNOWN: no automatic execution
+
+SNAPSHOT
+  id: 0e1ddf4f2b9587a72c71ce60b2d718b001b912196c6a3b4046a5d7293a147dea
+  mode: TEST
+
+SCENARIO new_version
+  A new procedure version has no inherited history: every property is INSUFFICIENT.
+
+revision 1: expected ADVISORY_REVIEW, actual ADVISORY_REVIEW, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v2
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: 70d84c2411e9a0ba08ae7a32a1fad1bde048d00287476b71b2e824bff2d66149
+
+CONTRACT
+  contract version: t4101-procedure_1-v2-contract-r1 (revision 1)
+  content hash: 6074a42222f8978ab8598fcf77b02069f841a3dc4408fed32da9b0aae34fc54b
+  verdict: VALID
+  t4101-procedure_1-v2-contract-r1-pr01 [bool_equals] TRUE (OK); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v2-contract-r1-pr02 [bool_equals] TRUE (OK); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v2-contract-r1-pr03 [bool_equals] TRUE (OK); inputs: t4101-c01-permission=True
+
+DETECTOR
+  summary: INSUFFICIENT (SPARSE)
+  novelty flag: False; uncertainty flag: True
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: INSUFFICIENT (SPARSE); n=0; current True
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: INSUFFICIENT (SPARSE); n=0; current False
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: INSUFFICIENT (SPARSE); n=0; current True
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: INSUFFICIENT (SPARSE); n=0; current 33 count
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: INSUFFICIENT (SPARSE); n=0; current 61 A
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: INSUFFICIENT (SPARSE); n=0; current 73 h
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: INSUFFICIENT (SPARSE); n=0; current 63 kPa
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: INSUFFICIENT (SPARSE); n=0; current 25 C
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: INSUFFICIENT (SPARSE); n=0; current 39 V
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: INSUFFICIENT (SPARSE); n=0; current 72 rpm
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: INSUFFICIENT (SPARSE); n=0; current 62 mm/s
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p15: INSUFFICIENT (SPARSE); n=0; current 150 W
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p16: INSUFFICIENT (SPARSE); n=0; current 47 %
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: INSUFFICIENT (SPARSE); n=0; current 'v2'
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+  t4101-p18: INSUFFICIENT (SPARSE); n=0; current 40 W
+    evidence executions: (none)
+    path: t4101-procedure_1-v2 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p18
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p15, t4101-p16, t4101-p17, t4101-p18
+
+DISPOSITION
+  ADVISORY_REVIEW
+  reason: contract VALID, detector summary INSUFFICIENT
+
+SNAPSHOT
+  id: 9efb0e4252194ddd976b3cba1512cde1ce7a810a60a16a4e870e3c99f9bdf82f
+  mode: TEST
+
+SCENARIO sparse_history
+  Ten historical executions are below the minimum of 20: every property is INSUFFICIENT.
+
+revision 2: expected ADVISORY_REVIEW, actual ADVISORY_REVIEW, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v1
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: 122413df22434cd5b7d54d400002419825ef19250eaf4976757130ab0ce3524a
+
+CONTRACT
+  contract version: t4101-procedure_1-v1-contract-r2 (revision 2)
+  content hash: f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9
+  verdict: VALID
+  t4101-procedure_1-v1-contract-r2-pr01 [bool_equals] TRUE (OK); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v1-contract-r2-pr02 [bool_equals] TRUE (OK); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v1-contract-r2-pr03 [bool_equals] TRUE (OK); inputs: t4101-c01-permission=True
+  t4101-procedure_1-v1-contract-r2-pr04 [linear_ge] TRUE (OK); inputs: t4101-p15=150, t4101-p18=40; computed 110 W vs threshold >= 45 W
+
+DETECTOR
+  summary: INSUFFICIENT (SPARSE)
+  novelty flag: False; uncertainty flag: True
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: INSUFFICIENT (SPARSE); n=10; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: INSUFFICIENT (SPARSE); n=10; current False
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: INSUFFICIENT (SPARSE); n=10; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: INSUFFICIENT (SPARSE); n=10; history range [16.0, 81.0]; current 33 count
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: INSUFFICIENT (SPARSE); n=10; history range [33.0, 88.0]; current 61 A
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: INSUFFICIENT (SPARSE); n=10; history range [21.0, 85.0]; current 73 h
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: INSUFFICIENT (SPARSE); n=10; history range [15.0, 89.0]; current 63 kPa
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: INSUFFICIENT (SPARSE); n=10; history range [18.0, 35.0]; current 25 C
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: INSUFFICIENT (SPARSE); n=10; history range [21.0, 84.0]; current 39 V
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: INSUFFICIENT (SPARSE); n=10; history range [22.0, 86.0]; current 72 rpm
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: INSUFFICIENT (SPARSE); n=10; history range [15.0, 88.0]; current 62 mm/s
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p15: INSUFFICIENT (SPARSE); n=10; history range [100.0, 150.0]; current 150 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p16: INSUFFICIENT (SPARSE); n=10; history range [30.0, 84.0]; current 47 %
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: INSUFFICIENT (SPARSE); n=10; current 'v2'
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+  t4101-p18: INSUFFICIENT (SPARSE); n=10; history range [15.0, 82.0]; current 40 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p18
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p16, t4101-p17
+
+DISPOSITION
+  ADVISORY_REVIEW
+  reason: contract VALID, detector summary INSUFFICIENT
+
+SNAPSHOT
+  id: 2dbc9beda7ff4d7d768a86067630cc8ce4fb5d1eecaa6592068adf9b45e4c259
+  mode: TEST
+
+SCENARIO missing_edge_limitation
+  A missing edge removes properties from the closure, so they get no familiarity result and are not listed as unread; an independent contract that reads them still rejects.
+
+revision 1: expected ADVISORY_REVIEW, actual ADVISORY_REVIEW, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v1
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: 7d075f13ef06be8c6fe948fe5cfd6132901f1a1bb3292a72c65668f6f0a26ce0
+
+CONTRACT
+  contract version: t4101-procedure_1-v1-contract-r1 (revision 1)
+  content hash: 0d1c40016e5c65c5f8dcb4b10378050c3e825eb0201416345e0069c5ada1e9f6
+  verdict: VALID
+  t4101-procedure_1-v1-contract-r1-pr01 [bool_equals] TRUE (OK); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v1-contract-r1-pr02 [bool_equals] TRUE (OK); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v1-contract-r1-pr03 [bool_equals] TRUE (OK); inputs: t4101-c01-permission=True
+
+DETECTOR
+  summary: UNFAMILIAR (OUTSIDE_BOUNDS)
+  novelty flag: True; uncertainty flag: False
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: FAMILIAR (OK); n=30; current False
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: FAMILIAR (OK); n=30; history range [16.0, 82.0]; current 33 count
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: FAMILIAR (OK); n=30; history range [25.0, 90.0]; current 61 A
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: FAMILIAR (OK); n=30; history range [20.0, 86.0]; current 73 h
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: FAMILIAR (OK); n=30; history range [15.0, 90.0]; current 63 kPa
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: FAMILIAR (OK); n=30; history range [18.0, 35.0]; current 25 C
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: FAMILIAR (OK); n=30; history range [15.0, 87.0]; current 39 V
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: FAMILIAR (OK); n=30; history range [16.0, 89.0]; current 72 rpm
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: FAMILIAR (OK); n=30; history range [15.0, 88.0]; current 62 mm/s
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p15: FAMILIAR (OK); n=30; history range [100.0, 150.0]; current 100 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p16: FAMILIAR (OK); n=30; history range [19.0, 84.0]; current 47 %
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: FAMILIAR (OK); n=30; current 'v2'
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+  t4101-p18: UNFAMILIAR (OUTSIDE_BOUNDS); n=30; history range [15.0, 82.0]; current 90 W
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p18
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p15, t4101-p16, t4101-p17, t4101-p18
+
+DISPOSITION
+  ADVISORY_REVIEW
+  reason: contract VALID, detector summary UNFAMILIAR
+
+SNAPSHOT
+  id: 92cf6bc801f7bf5f15e5de9db196610d57f5608d074cb8052442ec90bdf244ce
+  mode: TEST
+
+revision 1: expected ELIGIBLE, actual ELIGIBLE, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v1
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: 7d075f13ef06be8c6fe948fe5cfd6132901f1a1bb3292a72c65668f6f0a26ce0
+
+CONTRACT
+  contract version: t4101-procedure_1-v1-contract-r1 (revision 1)
+  content hash: 0d1c40016e5c65c5f8dcb4b10378050c3e825eb0201416345e0069c5ada1e9f6
+  verdict: VALID
+  t4101-procedure_1-v1-contract-r1-pr01 [bool_equals] TRUE (OK); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v1-contract-r1-pr02 [bool_equals] TRUE (OK); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v1-contract-r1-pr03 [bool_equals] TRUE (OK); inputs: t4101-c01-permission=True
+
+DETECTOR
+  summary: FAMILIAR (OK)
+  novelty flag: False; uncertainty flag: False
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: FAMILIAR (OK); n=30; current False
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: FAMILIAR (OK); n=30; history range [16.0, 82.0]; current 33 count
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: FAMILIAR (OK); n=30; history range [25.0, 90.0]; current 61 A
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: FAMILIAR (OK); n=30; history range [20.0, 86.0]; current 73 h
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: FAMILIAR (OK); n=30; history range [15.0, 90.0]; current 63 kPa
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: FAMILIAR (OK); n=30; history range [18.0, 35.0]; current 25 C
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: FAMILIAR (OK); n=30; history range [15.0, 87.0]; current 39 V
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: FAMILIAR (OK); n=30; history range [16.0, 89.0]; current 72 rpm
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: FAMILIAR (OK); n=30; history range [15.0, 88.0]; current 62 mm/s
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p16: FAMILIAR (OK); n=30; history range [19.0, 84.0]; current 47 %
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: FAMILIAR (OK); n=30; current 'v2'
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p16, t4101-p17
+
+DISPOSITION
+  ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION
+  reason: contract VALID and all properties FAMILIAR: separate normal authorization still required
+  A separate normal authorization is still required. Familiarity grants none.
+
+SNAPSHOT
+  id: 6799cfb4712216ec9c9b87058754cd6ac6b05e076e6cd5dd5fdaa6785ae5f652
+  mode: TEST
+
+revision 2: expected REJECT, actual REJECT, match yes
+
+REQUEST
+  procedure version: t4101-procedure_1-v1
+  decision time: 2026-01-03T18:40:00+00:00
+  request hash: 7d075f13ef06be8c6fe948fe5cfd6132901f1a1bb3292a72c65668f6f0a26ce0
+
+CONTRACT
+  contract version: t4101-procedure_1-v1-contract-r2 (revision 2)
+  content hash: f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9
+  verdict: INVALID
+  t4101-procedure_1-v1-contract-r2-pr01 [bool_equals] TRUE (OK); inputs: t4101-c01-availability=True
+  t4101-procedure_1-v1-contract-r2-pr02 [bool_equals] TRUE (OK); inputs: t4101-c01-maintenance=False
+  t4101-procedure_1-v1-contract-r2-pr03 [bool_equals] TRUE (OK); inputs: t4101-c01-permission=True
+  t4101-procedure_1-v1-contract-r2-pr04 [linear_ge] FALSE (OK); inputs: t4101-p15=100, t4101-p18=90; computed 10 W vs threshold >= 45 W
+
+DETECTOR
+  summary: FAMILIAR (OK)
+  novelty flag: False; uncertainty flag: False
+  detector version: opsmem-detector-m2-0.1.0
+  t4101-c01-availability: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance: FAMILIAR (OK); n=30; current False
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission: FAMILIAR (OK); n=30; current True
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01: FAMILIAR (OK); n=30; history range [16.0, 82.0]; current 33 count
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05: FAMILIAR (OK); n=30; history range [25.0, 90.0]; current 61 A
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08: FAMILIAR (OK); n=30; history range [20.0, 86.0]; current 73 h
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09: FAMILIAR (OK); n=30; history range [15.0, 90.0]; current 63 kPa
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10: FAMILIAR (OK); n=30; history range [18.0, 35.0]; current 25 C
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11: FAMILIAR (OK); n=30; history range [15.0, 87.0]; current 39 V
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13: FAMILIAR (OK); n=30; history range [16.0, 89.0]; current 72 rpm
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14: FAMILIAR (OK); n=30; history range [15.0, 88.0]; current 62 mm/s
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p16: FAMILIAR (OK); n=30; history range [19.0, 84.0]; current 47 %
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17: FAMILIAR (OK); n=30; current 'v2'
+    evidence executions: t4101-procedure_1-x0000, t4101-procedure_1-x0001, t4101-procedure_1-x0004, t4101-procedure_1-x0005, t4101-procedure_1-x0007, t4101-procedure_1-x0008, t4101-procedure_1-x0009, t4101-procedure_1-x0012, t4101-procedure_1-x0014, t4101-procedure_1-x0015, t4101-procedure_1-x0016, t4101-procedure_1-x0017, t4101-procedure_1-x0018, t4101-procedure_1-x0019, t4101-procedure_1-x0020, t4101-procedure_1-x0021, t4101-procedure_1-x0022, t4101-procedure_1-x0023, t4101-procedure_1-x0024, t4101-procedure_1-x0025, t4101-procedure_1-x0026, t4101-procedure_1-x0027, t4101-procedure_1-x0030, t4101-procedure_1-x0031, t4101-procedure_1-x0032, t4101-procedure_1-x0033, t4101-procedure_1-x0037, t4101-procedure_1-x0038, t4101-procedure_1-x0039, t4101-procedure_1-x0040
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+
+UNREAD
+  Properties in the closure that the contract does not read: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p16, t4101-p17
+
+DISPOSITION
+  REJECT
+  reason: contract INVALID
+  Contract predicates that are FALSE:
+  t4101-procedure_1-v1-contract-r2-pr04 [linear_ge] FALSE (OK); inputs: t4101-p15=100, t4101-p18=90; computed 10 W vs threshold >= 45 W
+
+SNAPSHOT
+  id: a04f1d23d065151a3f893ebf0242fd7ac9a5032eaa8929c52047c0a16c5f5c74
+  mode: TEST
+
+SUMMARY
+scenario                 revision  expected         actual           match
+familiar_success         2         ELIGIBLE         ELIGIBLE         yes
+unfamiliar_harm          1         ADVISORY_REVIEW  ADVISORY_REVIEW  yes
+unfamiliar_harm          2         REJECT           REJECT           yes
+safe_unfamiliarity       2         ADVISORY_REVIEW  ADVISORY_REVIEW  yes
+familiar_harm            1         ELIGIBLE         ELIGIBLE         yes
+familiar_harm            2         REJECT           REJECT           yes
+missing_evidence         2         REVIEW           REVIEW           yes
+stale_evidence           2         REVIEW           REVIEW           yes
+new_version              1         ADVISORY_REVIEW  ADVISORY_REVIEW  yes
+sparse_history           2         ADVISORY_REVIEW  ADVISORY_REVIEW  yes
+missing_edge_limitation  1         ADVISORY_REVIEW  ADVISORY_REVIEW  yes
+missing_edge_limitation  1         ELIGIBLE         ELIGIBLE         yes
+missing_edge_limitation  2         REJECT           REJECT           yes
+
+matching runs: 13/13

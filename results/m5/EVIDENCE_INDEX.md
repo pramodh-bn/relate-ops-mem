@@ -16,6 +16,11 @@ Raw outputs under `results/m5/`. Temporary paths and the host name are redacted 
 - `pytest_checkpoint2.txt`: full suite at checkpoint 2, exit 0, 14 min 59 s, plus the post-commit bundle test result.
 - `demo_bundle_build.txt`: `demo_bundle build` command, the six bundle files with sizes and SHA-256, manifest SHA-256 e08a40e3..., no CR bytes, files not ignored by git.
 
+## Final checks (task 15.1)
+- `pytest_final.txt`: full suite on `bc78bc5` with `-q -rs`, 1612 passed, 0 skipped, `EXIT_CODE: 0`, `ELAPSED: 00:14:41` (881.3 s).
+- `frozen_check_final.txt`: Frozen_Paths check against c1ef444, tracked and untracked; both lists empty.
+- `clean_clone_final/`: clean-clone rerun on `bc78bc5` (same commands and redaction as `clean_clone/`): `demo` 13/13, `demo --json` hash dbed3364...3852, `seed`, 7 x `check`, `inspect` exit 0 with hashes equal to task 12, 3 pytest files 21 passed and 3 skipped (reason `fixtures/m1 not present (clean clone)`), `bundle_size.txt`, `hash_compare_task12.txt`, `README.md` with deviations.
+
 ## Evidence runs (task 12, `evidence/`)
 
 - `demo_text.*`: `demo` text, exit 0, 13 of 13 runs match.
