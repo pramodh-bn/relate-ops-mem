@@ -44,8 +44,8 @@ and in phase 2 `rpds\rpds.cp312-win_amd64.pyd`. All imports succeed. See `applic
    wording inaccuracy in the spec, not a package defect. Task 11 and the report should say `relate`.
 3. Run 2 redaction was case-sensitive, so one pip log line kept a lower-case temporary path. Fixed in
    `run.ps1` (case-insensitive redaction) and the check was rerun; the saved files are from that final run.
-4. The pip freeze files contain `-e git+file:///D:/Workspace/relate-ops-mem@9d47f9b...#egg=opsmem`
-   (the clone's origin, which is the local repository path); this is a path in the Owner's workspace,
+4. The pip freeze files contain `-e git+file:///<repo>@9d47f9b...#egg=opsmem`
+   (the clone's origin, which is the local repository path); `<repo>` stands for the local repository path of the Owner's workspace (a local repository path, not a user profile or host name),
    not a temporary path or host name, and was left unredacted.
 5. Commit `9d47f9b` (`.kiro` status files) was pushed before the run so the clone matches the pushed
    branch. No repository file needed a fix; no failure was caused by an uncommitted file or a wrong

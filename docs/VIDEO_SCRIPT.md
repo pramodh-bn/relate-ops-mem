@@ -4,7 +4,7 @@
 
 The Owner films, edits and uploads the video. The rules require the video to be the entrant's own work, so no agent records, edits or uploads it. This file is a script and a checklist only. Commands and filters below were measured on 2026-12-07 (`results/m6/video_commands.txt`); the narration stays inside the ADR-007 narrowed claim: in this synthetic setting, connected history adds harm detection over contract-only checks and over other-procedure history, at a high review burden. OpsMem output is advisory and is not authorization.
 
-All commands run from the repository root with the Python 3.12 virtual environment active and `PYTHONPATH=src` set (see `docs/INSTALL.md`). `$env:TEMP\opsmem-store` stands for any empty directory outside the repository.
+All commands run from the repository root with the Python 3.12 virtual environment active and OpsMem installed with `python -m pip install -e .` (see `docs/INSTALL.md`). No `PYTHONPATH` setting is needed. The recorded timings were measured with `PYTHONPATH=src` from a source checkout, which gives the same output. `$env:TEMP\opsmem-store` stands for any empty directory outside the repository.
 
 ## Submission cut (at most 120 seconds)
 
@@ -92,7 +92,7 @@ Here `...` stands for `--store $env:TEMP\opsmem-store --state fixtures/m4/demo/s
 
 ## Pre-recording checklist
 
-- [ ] Python 3.12 virtual environment active (`python --version` shows 3.12) and `PYTHONPATH=src` set.
+- [ ] Python 3.12 virtual environment active (`python --version` shows 3.12) and OpsMem installed with `python -m pip install -e .` (no `PYTHONPATH`).
 - [ ] Clean working directory (`git status` shows no changes) at the repository root.
 - [ ] `seed` target directory removed or empty (for example `Remove-Item -Recurse -Force $env:TEMP\opsmem-store`).
 - [ ] Terminal font size large enough to read at 1080p; window wide enough for long lines.

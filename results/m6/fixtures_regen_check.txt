@@ -1,0 +1,14 @@
+﻿HEAD=f519ab09beac5e7e4ceb45d44b8024048b264184
+python=.venv312 (3.12), PYTHONPATH=src
+
+--- generate --out <temp>\m6_m1_regen (outside the repository)
+exit=0 elapsed_s=159.4
+generated fixtures: 148 files, 27836997 bytes, 158.64 s -> <redacted-temp>\m6_m1_regen
+
+--- verify --out <temp>\m6_m1_regen --check-sources
+exit=0
+verify OK (full manifest): <redacted-temp>\m6_m1_regen
+
+files=148 bytes=27836997
+private/manifest.json sha256=23f5732a50be8156c30c32669d5c5d9d27b63b6870e85ac1643d62bea056be35
+total_elapsed_s=160.1

@@ -240,8 +240,11 @@ def test_results_numbers():
         "r2 permitted safe": frac(r2["permitted_safe"]),
     }
     readme = _lf(_read("README.md"))
+    m = re.search(r"(?ms)^## Results summary\s*$(.*?)(?=^## |\Z)", readme)
+    assert m, "README has no '## Results summary' section"
+    section = m.group(1)
     for what, value in expected.items():
-        assert value in readme, f"README lacks {what}: {value!r}"
+        assert value in section, f"README Results summary lacks {what}: {value!r}"
     # Sanity of the source values themselves (Requirement 3.5).
     assert expected["gate outcome"] == "NARROW"
     assert expected["recall"] == "809/931" and expected["warnings"] == "128/204"

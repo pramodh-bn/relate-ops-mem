@@ -326,6 +326,12 @@ def test_commands_exist_in_cli(rel: str) -> None:
     assert not failures, "\n".join(failures)
 
 
+@pytest.mark.parametrize("rel", DOCS)
+def test_every_scanned_document_yields_commands(rel: str) -> None:
+    """Non-vacuous scan: a document with no extracted command (for example, untagged fences) fails."""
+    assert extract_commands(_read(rel)), f"{rel}: the scan extracted no opsmem or pip install command"
+
+
 def test_readme_and_script_have_commands() -> None:
     readme = extract_commands(_read("README.md"))
     script = extract_commands(_read("docs/VIDEO_SCRIPT.md"))

@@ -1,4 +1,4 @@
-﻿# OpsMem — Experience has boundaries
+# OpsMem — Experience has boundaries
 
 A Relate-backed pre-execution advisory for reusable agent procedures. All Vibes · Pramodh Nanjayya.
 
@@ -187,7 +187,7 @@ The dev branch includes the fixes from the independent Codex review (`results/co
 
 ## Results summary
 
-Raw counts, with denominators, from the committed score files. Sources: `results/m3/scores/gate.json`, `results/m4/replay/scores.json`, `results/m5/pytest_final_rerun.txt`.
+Raw counts, with denominators, from the committed score files. Sources: `results/m3/scores/gate.json`, `results/m4/replay/scores.json`, `results/m6/pytest_final.txt`.
 
 | Measure | Result |
 |---|---|
@@ -202,7 +202,7 @@ Raw counts, with denominators, from the committed score files. Sources: `results
 | M4 replay, revision 1: no-harm states permitted | 2/2 |
 | M4 replay, contract revision 2: rejected harmful | 2/2 |
 | M4 replay, revision 2: no-harm states permitted | 2/2 |
-| Full test suite (latest recorded run, M6 checkpoint 1, commit 368fa96, `results/m6/pytest_checkpoint1.txt`) | 1704 passed |
+| Full test suite (latest recorded run, `results/m6/pytest_final.txt`, commit d996d91, with the locally generated `fixtures/m1`) | 1704 passed |
 
 NARROW means the general claim was not supported and the narrowed claim above is the one that stands. The 128 of 204 warnings on no-harm states are the high review burden. No significance claim is made.
 
@@ -231,12 +231,26 @@ Deferred review findings (ADR-010 item 2; sources `results/m4/review_agy.md` and
 
 ## How to validate
 
-See [docs/HOW_TO_VALIDATE.md](docs/HOW_TO_VALIDATE.md) for the levels of checks and the expected result of each. To install the test dependencies and run the full suite (about 15 minutes):
+See [docs/HOW_TO_VALIDATE.md](docs/HOW_TO_VALIDATE.md) for the levels of checks and the expected result of each.
+
+**The full test suite needs `fixtures/m1`.** That directory (about 28 MB, 148 files) is generated locally and is ignored by Git, so a fresh clone does not have it. Several M4 test files read it without a skip guard and fail on a clean clone (`test_m4_contract_store.py`, `test_m4_contract_fixtures.py`, `test_m4_contracts_relate.py`, `test_m4_gateway_relate.py`, `test_m4_demo_scenarios.py`, `test_m4_base_parity.py`, `test_m4_authoring_isolation.py`, `test_m4_replay_synthetic.py`). The 1704 passed in the table above is a run with `fixtures/m1` present (about 13 minutes).
+
+(a) On a clean clone, run the subset that does not need `fixtures/m1` (the M5 bundle, demo and CLI tests and the M6 tests; three tests skip with the reason `fixtures/m1 not present (clean clone)`):
 
 ```powershell
 python -m pip install -e ".[dev]"
+python -m pytest tests/unit/test_m5_demo_bundle_props.py tests/integration/test_m5_demo_bundle.py tests/integration/test_m5_cli_demo.py tests/unit/test_m6_claim_scan.py tests/unit/test_m6_command_scan.py tests/unit/test_m6_packaging.py -rs -q
+```
+
+(b) To run the full suite, generate `fixtures/m1` first (about 2 to 3 minutes, deterministic), check it, then run all tests:
+
+```powershell
+python -m opsmem.fixtures generate --out fixtures/m1
+python -m opsmem.fixtures verify --out fixtures/m1 --check-sources
 python -m pytest tests -q
 ```
+
+`verify` prints `verify OK (full manifest)`. Do this only in a clone where `fixtures/m1` does not exist yet: `generate` refuses to replace a directory that carries a FROZEN marker.
 
 The claim and command checks for the documents run in seconds: `python -m pytest tests/unit/test_m6_claim_scan.py tests/unit/test_m6_command_scan.py -q`.
 

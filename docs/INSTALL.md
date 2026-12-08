@@ -1,4 +1,4 @@
-﻿# Install guide
+# Install guide
 
 This guide installs OpsMem from a clone and runs the demo. OpsMem is advisory procedure-specific familiarity computed from connected history in a Relate graph. It is not safety certification and not authorization. The evaluation behind it is synthetic.
 
@@ -53,13 +53,29 @@ python -m opsmem demo
 opsmem demo --scenario familiar_success
 ```
 
-7. To run the test suite, install the `dev` extra and run pytest. The full suite takes about 15 minutes.
+7. To run tests, install the `dev` extra first.
 
 ```powershell
 python -m pip install -e ".[dev]"
+```
+
+**The full suite needs `fixtures/m1`.** That directory (about 28 MB, 148 files) is generated locally and ignored by Git, so a fresh clone does not have it. Several M4 test files read it without a skip guard and fail on a clean clone: `test_m4_contract_store.py`, `test_m4_contract_fixtures.py`, `test_m4_contracts_relate.py`, `test_m4_gateway_relate.py`, `test_m4_demo_scenarios.py`, `test_m4_base_parity.py`, `test_m4_authoring_isolation.py` and `test_m4_replay_synthetic.py`. Only the M5 bundle tests (three tests) skip cleanly.
+
+(a) Clean-clone subset, without `fixtures/m1` (the M5 bundle, demo and CLI tests and the M6 tests; about 1 to 2 minutes; three tests skip with the reason `fixtures/m1 not present (clean clone)`):
+
+```powershell
+python -m pytest tests/unit/test_m5_demo_bundle_props.py tests/integration/test_m5_demo_bundle.py tests/integration/test_m5_cli_demo.py tests/unit/test_m6_claim_scan.py tests/unit/test_m6_command_scan.py tests/unit/test_m6_packaging.py -rs -q
+```
+
+(b) Full suite (about 13 minutes). Generate `fixtures/m1` first. Generation is deterministic and takes about 2 to 3 minutes. Run it only where `fixtures/m1` does not exist yet, because `generate` refuses to replace a directory that carries a FROZEN marker.
+
+```powershell
+python -m opsmem.fixtures generate --out fixtures/m1
+python -m opsmem.fixtures verify --out fixtures/m1 --check-sources
 python -m pytest tests -q
 ```
 
+`verify` prints `verify OK (full manifest)`.
 `pip install -r requirements-dev.txt` installs the same pinned packages as the runtime dependency plus the test tools, but it does not install OpsMem itself. Use it together with the editable install:
 
 ```powershell
@@ -142,7 +158,8 @@ python -m opsmem demo --root <clone-dir>
 | `error: the following arguments are required: ...` (exit 2) | A required option is missing, for example `--store` or `--out`. | Add the named options. `python -m opsmem <command> --help` lists them. |
 | `error: output path already exists; nothing was changed` (exit 4) | The `--out` directory of `seed` already exists. `seed` never writes into an existing path. | Choose a path that does not exist, or remove the old store directory. |
 | `error: demo bundle does not match its manifest: ...` (exit 3) | A committed demo file was edited, or line endings were converted by Git on checkout. | Restore the files (`git checkout -- fixtures`) and keep the repository's `.gitattributes`. A listed missing file gives exit 4 instead. |
-| The test suite seems to hang | The full suite takes about 13 minutes (1704 tests in the latest recorded run, `results/m6/pytest_checkpoint1.txt`). | Wait, or run a subset, for example `python -m pytest tests/unit -q`. |
+| The test suite seems to hang | The full suite takes about 13 minutes (1704 tests in the latest recorded run, `results/m6/pytest_final.txt`, commit d996d91). | Wait, or run the clean-clone subset from step 7. |
+| Many M4 tests fail with a missing-file error for `fixtures/m1/...` | `fixtures/m1` is not in the clone (it is generated locally and ignored by Git). | Generate it (step 7, part b) or run the clean-clone subset (step 7, part a). |
 | `ModuleNotFoundError: No module named 'relate'` | OpsMem was installed without its dependency (for example with `--no-deps`). | Run `python -m pip install -e .` without `--no-deps`. |
 
 ## Recorded clean install

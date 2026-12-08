@@ -1,6 +1,8 @@
 # OpsMem submission text (draft for the Devpost entry)
 
 Draft by the agent. The Owner pastes it into the Devpost form, records the video and submits.
+
+Note for the Owner: the links in this file use `blob/main/`, because the submission points at `main` after you merge `dev` into `main`. Until that merge, `main` does not contain the M6 files (for example `docs/INSTALL.md`), so those links return 404 until then.
 All wording stays inside the narrowed claim of ADR-007.
 
 ## Title
@@ -13,7 +15,7 @@ OpsMem is an advisory second look before an operational procedure runs. It loads
 
 ## Long description
 
-**What it does.** A procedure contract lists the properties a procedure checks. Equipment dependencies can reach other properties that the contract does not read. OpsMem walks the dependency graph from the procedure version, finds those unread properties, and looks up how often each one appeared in earlier successful executions of the same procedure version. A property with no matching history is reported as unfamiliar, and the gateway returns an advisory disposition with the evidence paths and execution counts behind it.
+**What it does.** A procedure contract lists the properties a procedure checks. Equipment dependencies can reach other properties that the contract does not read. OpsMem walks the dependency graph from the procedure version, finds those unread properties, and looks up how often each one appeared in earlier successful executions of the same procedure version. A property whose current value falls outside the range (numeric) or the set of values (category) seen in at least the minimum number of earlier successful executions is reported as unfamiliar. A property with too little matching history, or none, is reported as insufficient history, not as unfamiliar. The gateway returns an advisory disposition with the evidence paths and execution counts behind it.
 
 **Contract refinement.** A human writes a new contract revision that reads the unfamiliar property. The revision runs in a sandbox in TEST mode against held-out states. The refinement encodes the oracle's own law, so it shows the mechanism and does not show that a person would find the rule without help.
 
@@ -23,13 +25,13 @@ OpsMem is an advisory second look before an operational procedure runs. It loads
 
 **Demo.** `python -m opsmem demo` runs 13 runs over 9 scenarios, all matching the expected result, exit code 0. The commands `seed`, `inspect`, `check` and `evaluate` show the store, the graph evidence, one assessment and the evaluation summary.
 
-**Setup.** Python 3.12, clone, `pip install -e .`, then `python -m opsmem demo`. Full steps: [docs/INSTALL.md](INSTALL.md).
+**Setup.** Python 3.12, clone, `pip install -e .`, then `python -m opsmem demo`. Full steps: [docs/INSTALL.md](https://github.com/pramodh-bn/relate-ops-mem/blob/main/docs/INSTALL.md).
 
 ## Links
 
 - Repository: https://github.com/pramodh-bn/relate-ops-mem
 - Rules: https://relate.devpost.com/rules
-- Install guide: [docs/INSTALL.md](INSTALL.md)
+- Install guide: [docs/INSTALL.md](https://github.com/pramodh-bn/relate-ops-mem/blob/main/docs/INSTALL.md)
 - License: MIT, see `LICENSE` at the repository root
 
 ## Relate capabilities used

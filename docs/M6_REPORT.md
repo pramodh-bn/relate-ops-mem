@@ -26,7 +26,7 @@ Advisory recommendation: the evidence so far supports accepting M6 once the revi
 | Checkpoint 1 full suite (task 9) | `python -m pytest tests -q` | 0 | 770.45 s by pytest (0:12:50); 00:12:52 wall | `results/m6/pytest_checkpoint1.txt` |
 | Frozen check at checkpoint 1 | `git diff --name-only 27fd620 HEAD -- <frozen paths>` | 0, empty output | short | `results/m6/frozen_check_cp1.txt` |
 | Clean install (task 10) | 25 steps, see section 7 | 24 steps 0, one expected 2 | `pip install -e .` 13.02 s; demo 3.98 to 4.50 s; `pip install -e ".[dev]"` 22.21 s; pytest 75.37 s | `results/m6/clean_install/steps_summary.txt` |
-| M6 scan and packaging tests, rerun for this task | `python -m pytest tests/unit/test_m6_*.py -q` | 0 | 6.10 s | this report, section 5 |
+| M6 scan and packaging tests, rerun for this task | `python -m pytest tests/unit/test_m6_*.py -q` | 0 | 6.10 s | this report, section 6 |
 
 ## 4. Commits
 
@@ -95,7 +95,7 @@ Evidence: `results/m6/clean_install/` and its `README.md`. Run on 2026-12-08, na
 1. Task 10, harness 1 (2026-12-08): the first clean-install run recorded blank exit codes because `Process.ExitCode` was empty. Fixed in `run.ps1` (`$null = $p.Handle`) and the whole check was rerun. Impact: none on the saved files, which come from the final run.
 2. Task 10, harness 2 (2026-12-08): the first run probed the module `relate_db`; relate-db 1.5.0 installs the module `relate`. Fixed in `check_imports.py` and rerun. Impact: a wording error in the spec, corrected in deviation 8.
 3. Task 10, harness 3 (2026-12-08): the redaction was case-sensitive and left one lower-case temporary path in a pip log line. Fixed in `run.ps1`, rerun. Impact: none on the final files. The `pip freeze` files keep the origin of the clone (`file:///` path of the Owner's workspace); it is neither a temporary path nor a host name and was left unredacted.
-4. Task 7.1 (2026-12-07): the submission word count is written to `results/m6/submission_wordcount.txt` (99 words, limit 120) instead of `video_commands.txt`, which the task named. Impact: none; the file is cited in `docs/SUBMISSION.md`.
+4. Task 8 (2026-12-07): the submission word count is written to `results/m6/submission_wordcount.txt` (99 words, limit 120) instead of `video_commands.txt`, which task 8 named. Impact: none. The file is evidence for this report; `docs/SUBMISSION.md` does not cite it.
 5. Task 7.1: `check` needs `--procedure-version t4101-procedure_1-v1`, which the design command table does not list. The script and `video_commands.txt` carry it.
 6. Task 2.1 (2026-12-07): the packaging check with `pip install -e . --no-deps` installed opsmem only, so `opsmem --help` and `python -m opsmem evaluate` failed with exit 1 (`ModuleNotFoundError: No module named 'relate'`), because the CLI imports the store at load time and the runtime dependency was missing. This is not an entry-point defect. `pip install relate-db==1.5.0` was added in the same environment and the checks were rerun (exit 0). Recorded in `results/m6/packaging_check.txt` (run 1 and run 2). No change to `src/opsmem/cli/main.py` was needed (assumption A16 holds).
 7. Official rules page: `https://relate.devpost.com/rules` returned HTTP 403 when fetched on 2026-12-08. The contest period and the 6:00 PM PST end time were confirmed in a search snippet. The topic and video rules (sections 3 and 4) were not re-verified live; they come from the rule check recorded in ADR-010 and are noted in `docs/SUBMISSION.md`. The Owner should read the rules page once (section 11).

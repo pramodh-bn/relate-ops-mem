@@ -23,12 +23,12 @@ Four levels of checking, from five minutes with no setup to a full technical re-
 
 Run these in the repository folder:
 
-```
+```powershell
 git log --oneline --date=iso --format="%h %ad %s" -- docs/PREREG.md
 ```
 Expect the commit that marks the plan FROZEN (`6e8a5b9`) to be dated before any M2 or M3 work.
 
-```
+```powershell
 git log --oneline e404e73^..73bd5e7
 ```
 Expect this order, oldest at the bottom:
@@ -38,7 +38,7 @@ Expect this order, oldest at the bottom:
 
 The predictions were saved before the true outcomes were read. If scores appeared before predictions, the experiment would not be valid.
 
-```
+```powershell
 git diff --name-only 6e8a5b9 HEAD -- docs/PREREG.md docs/EXPERIMENT_PROTOCOL.md src/opsmem/simulator src/opsmem/fixtures src/opsmem/domain
 ```
 Expect no output. The frozen plan and the simulator have not changed since the freeze. Any file listed here would need an explanation.
@@ -46,30 +46,39 @@ Expect no output. The frozen plan and the simulator have not changed since the f
 ## Level 3: re-run everything (about 50 minutes, an engineer on Windows)
 
 Setup, once:
-```
+```powershell
 py -3.12 -m venv .venv312
 .venv312\Scripts\python.exe -m pip install -r requirements-dev.txt
 $env:PYTHONPATH = "src"
 ```
 
-1. **Automated tests.**
+1. **Automated tests.** The full suite needs the locally generated `fixtures/m1`, which Git ignores. If you do not have it yet, generate and check it first (about 2 to 3 minutes; run this only where `fixtures/m1` does not exist, because `generate` refuses to replace a directory that carries a FROZEN marker):
+   ```powershell
+   .venv312\Scripts\python.exe -m opsmem.fixtures generate --out fixtures/m1
+   .venv312\Scripts\python.exe -m opsmem.fixtures verify --out fixtures/m1 --check-sources
    ```
+   Then run the full suite:
+   ```powershell
    .venv312\Scripts\python.exe -m pytest tests -q
    ```
-   Expect 1704 passed, 0 skipped and 0 failed, in about 13 minutes (the latest recorded full run, `results/m6/pytest_checkpoint1.txt`, M6 checkpoint 1, tree of commit `368fa96`: `1704 passed in 770.45s (0:12:50)`, exit code 0). Earlier runs: `results/codex_review/pytest_full_rerun.txt` (1665 passed, commit `1f820be`) and `results/m5/pytest_final_rerun.txt` (1646 passed in 894 s). Run time depends on the machine. Any failure is a problem to report. A clean clone without the locally generated `fixtures/m1` skips the tests that need it (3 tests were skipped in the M5 clean-clone run of the three demo test files); the skip reason is printed with `-rs`.
-2. **Rebuild the test world and check it is identical.**
-   ```
+   Expect 1704 passed, 0 skipped and 0 failed, in about 13 minutes (the latest recorded full run, `results/m6/pytest_final.txt`, commit `d996d91`: `1704 passed in 785.40s (0:13:05)`, exit code 0). Earlier runs, kept as history: `results/m6/pytest_checkpoint1.txt` (1704 passed, commit `368fa96`), `results/codex_review/pytest_full_rerun.txt` (1665 passed, commit `1f820be`) and `results/m5/pytest_final_rerun.txt` (1646 passed in 894 s, M5). Run time depends on the machine. Any failure is a problem to report.
+
+   Without `fixtures/m1` (a clean clone) the full suite does not skip cleanly. Only three M5 bundle tests skip; eight M4 test files read `fixtures/m1` without a skip guard and fail (`test_m4_contract_store.py`, `test_m4_contract_fixtures.py`, `test_m4_contracts_relate.py`, `test_m4_gateway_relate.py`, `test_m4_demo_scenarios.py`, `test_m4_base_parity.py`, `test_m4_authoring_isolation.py`, `test_m4_replay_synthetic.py`). On a clean clone, run the subset that does not need it instead (three tests skip with the reason `fixtures/m1 not present (clean clone)`, shown with `-rs`):
+   ```powershell
+   .venv312\Scripts\python.exe -m pytest tests/unit/test_m5_demo_bundle_props.py tests/integration/test_m5_demo_bundle.py tests/integration/test_m5_cli_demo.py tests/unit/test_m6_claim_scan.py tests/unit/test_m6_command_scan.py tests/unit/test_m6_packaging.py -rs -q
+   ```2. **Rebuild the test world and check it is identical.**
+   ```powershell
    .venv312\Scripts\python.exe -m opsmem.fixtures generate --out $env:TEMP\m1_check
    .venv312\Scripts\python.exe -m opsmem.fixtures verify --out fixtures/m1 --check-sources
    ```
-   This assumes `fixtures/m1` was generated locally; it is not stored in Git because of its size. Expect `verify OK`. Then compare `$env:TEMP\m1_check\private\manifest.json` with `results/m1/manifest_reproducible.json`: the file hashes must match.
+   This assumes `fixtures/m1` was generated locally (see step 1); it is not stored in Git because of its size. Expect `verify OK`. Then compare `$env:TEMP\m1_check\private\manifest.json` with `results/m1/manifest_reproducible.json`: the file hashes must match.
 3. **Check the saved predictions are intact.**
-   ```
+   ```powershell
    .venv312\Scripts\python.exe -c "from pathlib import Path; from opsmem.evaluation.verify import verify_predictions; print(verify_predictions(Path('results/m3/predictions'), Path('results/m3/predictions_manifest.json')))"
    ```
    Expect `[]`, meaning no problems.
 4. **Re-score and compare.** Re-scoring the same committed predictions is a check, not a new experiment.
-   ```
+   ```powershell
    .venv312\Scripts\python.exe -m opsmem.evaluation score --fixtures fixtures/m1 --predictions results/m3 --out $env:TEMP\m3_rescore
    ```
    Expect exit code 0. `gate.json` and `metrics.json` in `$env:TEMP\m3_rescore` should be byte-identical to those in `results/m3/scores`. A difference means scoring is not deterministic.
@@ -79,16 +88,16 @@ $env:PYTHONPATH = "src"
 Uses the setup of Level 3 (Python 3.12 virtual environment, `PYTHONPATH=src`) and no key, network or hardware. The commands are `demo`, `evaluate`, `seed`, `inspect` and `check`. Expected results are the committed runs in `results/m5/evidence/` (each run has `.stdout.txt`, `.stderr.txt` and `.meta.txt` with the exit code and elapsed time; temporary paths there are redacted). Every output starts with the advisory notice, ends in mode TEST, and none of them grants authorization.
 
 1. **`demo`**: runs the 9 scenarios (13 runs) from the committed demo bundle.
-   ```
+   ```powershell
    .venv312\Scripts\python.exe -m opsmem demo
    ```
    Expect exit code 0 in about 5 seconds and the last line `matching runs: 13/13`. Running it again and with `--json` gives identical JSON both times (SHA-256 `dbed3364...3852` in `results/m5/evidence/demo_json_compare.txt`).
-   ```
+   ```powershell
    .venv312\Scripts\python.exe -m opsmem demo --scenario familiar_harm
    ```
    Expect exit code 0. Revision 1 shows ELIGIBLE although the state is harmful (a stated limitation) and revision 2 shows REJECT.
 2. **`evaluate`**: prints the committed M3 gate and M4 replay results.
-   ```
+   ```powershell
    .venv312\Scripts\python.exe -m opsmem evaluate
    ```
    Expect exit code 0 and these lines (they must equal `results/m3/scores/gate.json` and `results/m4/replay/scores.json`):
@@ -103,17 +112,17 @@ Uses the setup of Level 3 (Python 3.12 virtual environment, `PYTHONPATH=src`) an
    ```
    The M4 replay on 4 states shows revision 1 rejecting harmful states 0/2 and revision 2 rejecting harmful states 2/2, with permitted no-harm states 2/2 in both.
 3. **`seed`**: builds a local Relate store in a new directory outside the repository.
-   ```
+   ```powershell
    .venv312\Scripts\python.exe -m opsmem seed --out $env:TEMP\opsmem_store
    ```
    Expect exit code 0 and the counts `Execution: 41`, `Observation: 1148`, `rel_total: 2389` and `contract versions: 2`. A target directory that already exists gives exit code 4; delete it first.
 4. **`inspect`**: reads the seeded store read-only.
-   ```
+   ```powershell
    .venv312\Scripts\python.exe -m opsmem inspect --store $env:TEMP\opsmem_store --procedure-version t4101-procedure_1-v1
    ```
    Expect exit code 0, 15 properties in the closure with explanation paths, history statistics with 30 executions per property, and two contract versions with `hash_verified: true`.
 5. **`check`**: assesses one state against the seeded store, once per contract revision.
-   ```
+   ```powershell
    .venv312\Scripts\python.exe -m opsmem check --store $env:TEMP\opsmem_store --state fixtures/m4/demo/states/unfamiliar_harm.json --procedure-version t4101-procedure_1-v1 --contract-revision 1
    .venv312\Scripts\python.exe -m opsmem check --store $env:TEMP\opsmem_store --state fixtures/m4/demo/states/unfamiliar_harm.json --procedure-version t4101-procedure_1-v1 --contract-revision 2
    ```
@@ -143,5 +152,5 @@ Uses the setup of Level 3 (Python 3.12 virtual environment, `PYTHONPATH=src`) an
 
 - Thresholds, distributions or the checker's rules changing after 6 December without a new dated decision entry.
 - Any statement that OpsMem certifies safety, prevents incidents or works on real systems.
-- Tests failing, or skipped without a recorded reason.
+- Tests failing, or skipped without a recorded reason (the three `fixtures/m1 not present (clean clone)` skips are recorded).
 - Prediction files modified after commit `5e63449`.
