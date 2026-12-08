@@ -1,0 +1,9 @@
+﻿base c1ef444
+git diff --name-status c1ef444 (tracked, incl. working tree) over Frozen_Paths:
+untracked (not ignored) over Frozen_Paths:
+git diff --name-status c1ef444 -- results/m3 results/m4 (exit 0):
+git status --short (before evidence commit):
+ M .kiro/specs/m5-cli-demo/tasks.md
+ M .kiro/specs/m5-cli-demo/tasks.meta.json
+?? results/m5/evidence/
+END (empty lists = no change)

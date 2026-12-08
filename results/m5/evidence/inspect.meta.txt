@@ -1,0 +1,5 @@
+command: python -m opsmem inspect --procedure-version t4101-procedure_1-v1 --store <redacted>\store
+exit_code: 0
+elapsed_seconds: 1.029
+stdout_sha256_raw: d4dc437d7ec22ee960faf38d3489fc4ab1767e15473898b1ce330c9e3fd40f4d
+stdout_bytes: 5521

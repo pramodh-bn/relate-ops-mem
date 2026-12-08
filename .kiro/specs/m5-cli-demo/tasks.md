@@ -129,11 +129,11 @@ Rules that apply to every task (AGENTS.md, ADR-007, ADR-008):
     - `tests/unit/test_m5_cli_claims.py`: source scan of `src/opsmem/cli` with `find_forbidden` and the owner's word regex; help text of every Subcommand; `tests/integration/test_m5_cli_claims.py`: text and JSON output of all five commands (default catalog, Demo_Store runs) pass the scan and start with the notice; ELIGIBLE outputs contain the separate-authorization sentence
     - _Requirements: 2.10, 8.1, 8.2, 8.3, 8.5, 8.6, 11.2, 11.5_
 
-- [-] 11. Checkpoint 2 - Ensure all tests pass and commit the CLI (about 0.1 h of attention, 9 min background)
+- [x] 11. Checkpoint 2 - Ensure all tests pass and commit the CLI (about 0.1 h of attention, 9 min background)
   - Run the full suite; save to `results/m5/pytest_checkpoint2.txt` with exit code and elapsed time; run the frozen check. Commit the CLI source and tests by specific paths, then push. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 11.8, 1.7_
 
-- [~] 12. Evidence runs (about 0.1 h)
+- [-] 12. Evidence runs (about 0.1 h)
   - Run each Subcommand once from a fresh shell with `$env:PYTHONPATH="src"` and save stdout, stderr, exit code and elapsed time under `results/m5/`: `python -m opsmem demo` (text), `demo --json` twice with a byte comparison (`fc /b` or SHA-256 of both), `evaluate` (text and `--json`), `seed --out <temp path outside the repository>`, `check` for the six demo runs against that store, `inspect --procedure-version t4101-procedure_1-v1`, and one usage error and one missing-prerequisite run (on a catalog copy) with their exit codes
   - Run the frozen-path check and `git status --short`; confirm that `results/m3` and `results/m4` are unchanged
   - Write `results/m5/EVIDENCE_INDEX.md`

@@ -1,0 +1,5 @@
+command: python -m opsmem demo --json
+exit_code: 0
+elapsed_seconds: 8.163
+stdout_sha256_raw: dbed3364990a9e2b6cd2fa1ecab6739869a917448b993258e82efacb156a3852
+stdout_bytes: 601550
