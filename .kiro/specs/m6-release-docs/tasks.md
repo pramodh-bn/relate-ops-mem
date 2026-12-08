@@ -119,7 +119,7 @@ Rules that apply to every task (AGENTS.md, ADR-007, ADR-010):
     - Fix accepted findings that are small and inside M6 scope; rerun every affected test and, when a document, `pyproject.toml` or production code changed, the full suite again into `results/m6/pytest_final_rerun.txt`; rerun the Clean_Install_Check into `results/m6/clean_install_final/` if `pyproject.toml` or an install instruction changed; record every finding not addressed with a reason in the report and in `results/m6/review_agy.md`; no change to frozen files
     - _Requirements: 12.2, 12.3_
 
-- [-] 13. Commit, push, open the pull request and stop (about 0.05 h)
+- [x] 13. Commit, push, open the pull request and stop (about 0.05 h)
   - Commit the report, journal line, evidence and review by specific paths (separate `git add`, `git commit`, `git push` commands); open the pull request `feature/m6-release` to `dev` with `gh pr create` (body: summary, evidence index, test counts, deferred findings, open Owner actions and questions); do NOT open a pull request from `dev` into `main`. Ensure all tests pass, ask the user if questions arise. Stop: the M6 gate, the video, the submission and the `dev` into `main` decision belong to the Owner.
   - _Requirements: 12.5, 12.6, 12.7_
 

@@ -66,12 +66,13 @@ $env:PYTHONPATH = "src"
    Without `fixtures/m1` (a clean clone) the full suite does not skip cleanly. Only three M5 bundle tests skip; eight M4 test files read `fixtures/m1` without a skip guard and fail (`test_m4_contract_store.py`, `test_m4_contract_fixtures.py`, `test_m4_contracts_relate.py`, `test_m4_gateway_relate.py`, `test_m4_demo_scenarios.py`, `test_m4_base_parity.py`, `test_m4_authoring_isolation.py`, `test_m4_replay_synthetic.py`). On a clean clone, run the subset that does not need it instead (three tests skip with the reason `fixtures/m1 not present (clean clone)`, shown with `-rs`):
    ```powershell
    .venv312\Scripts\python.exe -m pytest tests/unit/test_m5_demo_bundle_props.py tests/integration/test_m5_demo_bundle.py tests/integration/test_m5_cli_demo.py tests/unit/test_m6_claim_scan.py tests/unit/test_m6_command_scan.py tests/unit/test_m6_packaging.py -rs -q
-   ```2. **Rebuild the test world and check it is identical.**
+   ```
+2. **Rebuild the test world and check it is identical.**
    ```powershell
    .venv312\Scripts\python.exe -m opsmem.fixtures generate --out $env:TEMP\m1_check
-   .venv312\Scripts\python.exe -m opsmem.fixtures verify --out fixtures/m1 --check-sources
+   .venv312\Scripts\python.exe -m opsmem.fixtures verify --out $env:TEMP\m1_check --check-sources
    ```
-   This assumes `fixtures/m1` was generated locally (see step 1); it is not stored in Git because of its size. Expect `verify OK`. Then compare `$env:TEMP\m1_check\private\manifest.json` with `results/m1/manifest_reproducible.json`: the file hashes must match.
+   This generates a fresh set in `$env:TEMP\m1_check` (about 3 minutes, 28 MB) and verifies that fresh set; `fixtures/m1` is not touched, and it is not stored in Git because of its size. Expect `verify OK`. Then compare `$env:TEMP\m1_check\private\manifest.json` with `results/m1/manifest_reproducible.json`: the file hashes must match.
 3. **Check the saved predictions are intact.**
    ```powershell
    .venv312\Scripts\python.exe -c "from pathlib import Path; from opsmem.evaluation.verify import verify_predictions; print(verify_predictions(Path('results/m3/predictions'), Path('results/m3/predictions_manifest.json')))"
