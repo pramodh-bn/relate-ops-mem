@@ -56,7 +56,7 @@ $env:PYTHONPATH = "src"
    ```
    .venv312\Scripts\python.exe -m pytest tests -q
    ```
-   Expect 1665 passed, 0 skipped and 0 failed, in about 12 minutes (the latest recorded full run, `results/codex_review/pytest_full_rerun.txt`, covers commit `1f820be`: `1665 passed in 686.92s (0:11:26)`, exit code 0, elapsed 00:11:29). The earlier M5 run is `results/m5/pytest_final_rerun.txt` (1646 passed in 894 s). Run time depends on the machine. Any failure is a problem to report. A clean clone without the locally generated `fixtures/m1` skips the tests that need it (3 tests were skipped in the M5 clean-clone run of the three demo test files); the skip reason is printed with `-rs`.
+   Expect 1704 passed, 0 skipped and 0 failed, in about 13 minutes (the latest recorded full run, `results/m6/pytest_checkpoint1.txt`, M6 checkpoint 1, tree of commit `368fa96`: `1704 passed in 770.45s (0:12:50)`, exit code 0). Earlier runs: `results/codex_review/pytest_full_rerun.txt` (1665 passed, commit `1f820be`) and `results/m5/pytest_final_rerun.txt` (1646 passed in 894 s). Run time depends on the machine. Any failure is a problem to report. A clean clone without the locally generated `fixtures/m1` skips the tests that need it (3 tests were skipped in the M5 clean-clone run of the three demo test files); the skip reason is printed with `-rs`.
 2. **Rebuild the test world and check it is identical.**
    ```
    .venv312\Scripts\python.exe -m opsmem.fixtures generate --out $env:TEMP\m1_check

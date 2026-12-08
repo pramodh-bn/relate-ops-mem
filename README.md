@@ -202,7 +202,7 @@ Raw counts, with denominators, from the committed score files. Sources: `results
 | M4 replay, revision 1: no-harm states permitted | 2/2 |
 | M4 replay, contract revision 2: rejected harmful | 2/2 |
 | M4 replay, revision 2: no-harm states permitted | 2/2 |
-| Full test suite (latest recorded run, commit 1f820be, `results/codex_review/pytest_full_rerun.txt`) | 1665 passed |
+| Full test suite (latest recorded run, M6 checkpoint 1, commit 368fa96, `results/m6/pytest_checkpoint1.txt`) | 1704 passed |
 
 NARROW means the general claim was not supported and the narrowed claim above is the one that stands. The 128 of 204 warnings on no-harm states are the high review burden. No significance claim is made.
 

@@ -142,9 +142,27 @@ python -m opsmem demo --root <clone-dir>
 | `error: the following arguments are required: ...` (exit 2) | A required option is missing, for example `--store` or `--out`. | Add the named options. `python -m opsmem <command> --help` lists them. |
 | `error: output path already exists; nothing was changed` (exit 4) | The `--out` directory of `seed` already exists. `seed` never writes into an existing path. | Choose a path that does not exist, or remove the old store directory. |
 | `error: demo bundle does not match its manifest: ...` (exit 3) | A committed demo file was edited, or line endings were converted by Git on checkout. | Restore the files (`git checkout -- fixtures`) and keep the repository's `.gitattributes`. A listed missing file gives exit 4 instead. |
-| The test suite seems to hang | The full suite takes about 12 minutes (1665 tests in the latest recorded run, `results/codex_review/pytest_full_rerun.txt`). | Wait, or run a subset, for example `python -m pytest tests/unit -q`. |
+| The test suite seems to hang | The full suite takes about 13 minutes (1704 tests in the latest recorded run, `results/m6/pytest_checkpoint1.txt`). | Wait, or run a subset, for example `python -m pytest tests/unit -q`. |
 | `ModuleNotFoundError: No module named 'relate'` | OpsMem was installed without its dependency (for example with `--no-deps`). | Run `python -m pip install -e .` without `--no-deps`. |
 
 ## Recorded clean install
 
-filled after the Clean_Install_Check
+Date: 2026-12-08. Native Windows 11 only. Linux and WSL2 were not run. Raw files: `results/m6/clean_install/` (summary: `results/m6/clean_install/README.md`).
+
+Method: a local clone of branch `feature/m6-release` at commit `9d47f9b`, outside the repository and without `fixtures/m1`, and a new virtual environment made with `py -3.12` (Python 3.12.10, pip 25.0.1).
+
+| Step | Exit code | Result |
+|---|---|---|
+| `pip install -e .` | 0 | opsmem 0.1.0 (editable) and relate-db 1.5.0 |
+| `python -m opsmem demo`, from the clone and from another directory | 0 and 0 | 13 of 13 runs match over 9 scenarios; the text output is byte-identical (SHA-256 `d750947567161b4b643b50cb68f15ff696a2a761ceb57a67fa5aec005af47487`) |
+| `python -m opsmem demo --json`, both directories | 0 and 0 | SHA-256 `dbed3364990a9e2b6cd2fa1ecab6739869a917448b993258e82efacb156a3852` |
+| `opsmem --help`, `opsmem demo`, `opsmem demo --scenario familiar_success` | 0 | the console script works |
+| `python -m opsmem demo --nope` | 2 | usage error |
+| `python -m opsmem evaluate`, both directories | 0 | gate outcome NARROW |
+| `seed`, `inspect`, `check` (revision 1 and 2) | 0 | ADVISORY_REVIEW and REJECT |
+| `pip install -e ".[dev]"` | 0 | pytest 9.2.0, hypothesis 6.155.7, jsonschema 4.26.0 and their dependencies |
+| the six test files of the clean-install check | 0 | 60 passed, 3 skipped (reason `fixtures/m1 not present (clean clone)`) |
+
+Installed versions (`pip freeze` after phase 2, `results/m6/clean_install/pip_freeze_phase2.txt`): attrs 26.1.0, colorama 0.4.6, hypothesis 6.155.7, iniconfig 2.3.1, jsonschema 4.26.0, jsonschema-specifications 2025.9.1, opsmem 0.1.0 (editable), packaging 26.4, pluggy 1.7.0, Pygments 2.21.0, pytest 9.2.0, referencing 0.37.0, relate-db 1.5.0, rpds-py 2026.9.1, sortedcontainers 2.4.0, typing_extensions 4.16.0. Phase 1 (`pip_freeze_phase1.txt`) holds opsmem and relate-db 1.5.0 only.
+
+Application Control: no block. Windows Application Control was active, and no pip error, import error or blocked-file message occurred. Two native extensions were installed and loaded: `relate\_native.pyd` (relate-db, phase 1) and `rpds\rpds.cp312-win_amd64.pyd` (rpds-py, phase 2). Hypothesis 6.155.7 contains no `.pyd`. No `.dll` file was installed. Every dependency imported without error: `relate` (the module installed by relate-db 1.5.0), `pytest`, `hypothesis`, `jsonschema`, `attrs`, `referencing`, `rpds` and `opsmem`. The block of the native extension in Hypothesis 6.170.28 was seen earlier (`docs/M1_REPORT.md`, deviation D1) and was not retested. Details: `results/m6/clean_install/application_control.txt`.
