@@ -149,18 +149,18 @@ Rules that apply to every task (AGENTS.md, ADR-007, ADR-008):
   - Add one line to `docs/JOURNAL.md` (the ADR-009 and journal lines for the Owner decisions of 2026-12-07 were already added with this spec update); keep all wording inside the ADR-007 narrowed claim; do not edit PREREG, EXPERIMENT_PROTOCOL, M3 or M4 results
   - _Requirements: 12.3, 12.4, 12.6_
 
-- [ ] 15. Final checkpoint and independent review (about 0.3 h of attention, about 25 min waiting)
+- [x] 15. Final checkpoint and independent review (about 0.3 h of attention, about 25 min waiting)
   - [x] 15.1 Run the final full suite
     - Run the full suite; save to `results/m5/pytest_final.txt` with exit code and elapsed time; run the frozen check; rerun the clean-clone check of task 13 on the final commit into `results/m5/clean_clone_final/`
     - _Requirements: 11.8, 1.7_
-  - [-] 15.2 Run the Antigravity read-only review
+  - [x] 15.2 Run the Antigravity read-only review
     - Run `agy -p "<review prompt>" --mode plan --print-timeout 1500s --output-format json` on the `feature/m5-cli` diff against `dev`, with the prompt naming ADR-007, ADR-008, the requirements and the deferred-findings list; save the raw JSON locally (not committed if it contains host names), decode it and write `results/m5/review_agy.md` with findings and dispositions (host names redacted)
     - _Requirements: 12.2_
-  - [~] 15.3 Apply review dispositions
+  - [x] 15.3 Apply review dispositions
     - Fix accepted findings that are small and inside M5 scope; rerun every affected test and, when production code changed, the full suite again into `results/m5/pytest_final_rerun.txt`; record every finding not addressed with a reason in the report; make no change to frozen files
     - _Requirements: 12.2, 12.3_
 
-- [~] 16. Commit, push, open the pull request and stop (about 0.1 h)
+- [-] 16. Commit, push, open the pull request and stop (about 0.1 h)
   - Commit the report, journal line, evidence and review by specific paths (separate `git add`, `git commit`, `git push` commands); open the pull request `feature/m5-cli` to `dev` with `gh pr create` (body: summary, evidence index, test counts, deferred findings, open questions). Ensure all tests pass, ask the user if questions arise. Stop: the M5 gate and the M6 start belong to the Owner.
   - _Requirements: 12.4, 12.5_
 
