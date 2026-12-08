@@ -84,6 +84,7 @@ Out of scope: any UI, dashboard or web server; any LLM; real infrastructure or r
 7. WHEN an assessment is returned, THE CLI SHALL exit with code 0 for each of the four Dispositions.
 8. WHERE the option `--json` is given, THE CLI SHALL print exactly one JSON document with sorted keys, two-space indent, ASCII escapes and a single trailing LF to standard output.
 9. THE CLI SHALL write standard output as UTF-8 with LF line endings and SHALL include no timestamp, elapsed time, absolute path or temporary directory name in any output.
+   - Clarification (2026-12-08, from the Codex review, finding F3): no runtime-generated timestamp. Synthetic evidence times read from the committed fixtures (decision time and observation times) are shown.
 10. THE CLI SHALL print the Claim_Notice at the start of the text output and in the `claim_notice` field of the JSON document of every Subcommand except `--help` and error lines.
 11. WHEN a JSON document is produced, THE CLI SHALL include `schema_version`, `command`, `mode` (value `TEST`) and `claim_notice`.
 12. WHEN the same Subcommand with the same arguments runs twice on unchanged inputs, THE CLI SHALL produce byte-identical standard output, in text mode and in `--json` mode.
