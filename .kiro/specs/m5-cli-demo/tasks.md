@@ -133,13 +133,13 @@ Rules that apply to every task (AGENTS.md, ADR-007, ADR-008):
   - Run the full suite; save to `results/m5/pytest_checkpoint2.txt` with exit code and elapsed time; run the frozen check. Commit the CLI source and tests by specific paths, then push. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 11.8, 1.7_
 
-- [-] 12. Evidence runs (about 0.1 h)
+- [x] 12. Evidence runs (about 0.1 h)
   - Run each Subcommand once from a fresh shell with `$env:PYTHONPATH="src"` and save stdout, stderr, exit code and elapsed time under `results/m5/`: `python -m opsmem demo` (text), `demo --json` twice with a byte comparison (`fc /b` or SHA-256 of both), `evaluate` (text and `--json`), `seed --out <temp path outside the repository>`, `check` for the six demo runs against that store, `inspect --procedure-version t4101-procedure_1-v1`, and one usage error and one missing-prerequisite run (on a catalog copy) with their exit codes
   - Run the frozen-path check and `git status --short`; confirm that `results/m3` and `results/m4` are unchanged
   - Write `results/m5/EVIDENCE_INDEX.md`
   - _Requirements: 2.12, 3.9, 3.10, 12.1_
 
-- [~] 13. Clean-clone acceptance check (about 0.15 h)
+- [-] 13. Clean-clone acceptance check (about 0.15 h)
   - Commit and push the work so far by specific paths, then `git clone --branch feature/m5-cli <local repository path> <temp dir outside the repository>` (local path, no network). Confirm and record that the clone has no `fixtures/m1` directory. With the existing `.venv312` interpreter, `PYTHONPATH=<clone>\src` and the clone as working directory, run `python -m opsmem demo`, `demo --json`, `seed --out <temp>\store`, `check` for the six demo runs, and `inspect --procedure-version t4101-procedure_1-v1`; also run `python -m pytest tests/unit/test_m5_demo_bundle_props.py tests/integration/test_m5_demo_bundle.py tests/integration/test_m5_cli_demo.py -q` in the clone (the sources-equal test must skip with its stated reason)
   - Save commands, exit codes and outputs under `results/m5/clean_clone/` (redact the host name and temporary paths as `<redacted>`); expected result: `demo` exit 0 with 13 matching runs over 9 Scenarios, `seed`, `check` and `inspect` exit 0; report the committed bundle size in bytes (sum of `git cat-file -s` over `git ls-files fixtures/m5/demo_bundle`) and the manifest SHA-256 in `results/m5/clean_clone/bundle_size.txt`
   - If any step fails because a file was not committed or a path was absolute, fix it, recommit and rerun; record each failure as a deviation
