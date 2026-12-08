@@ -1,0 +1,5 @@
+command: python -m pytest tests/unit/test_m5_demo_bundle_props.py tests/integration/test_m5_demo_bundle.py tests/integration/test_m5_cli_demo.py -q -rs
+exit_code: 0
+elapsed_seconds: 67.681
+stdout_sha256_raw: c4f5a73d6f151acab54f2b2c1d0a33e4fbc926c65c923a622059adfbd36dc6bb
+stdout_bytes: 492

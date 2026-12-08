@@ -26,13 +26,13 @@ ORDER BY pid
 # Params: pv, pids. Rows: pid, type, unit, n_exec, n_obs, vmin, vmax, seen, evidence.
 # Conflicting (execution, property) pairs and null values are excluded inside the query.
 # Only pre-action observations count: MASTER_SPEC requires "successful pre-action
-# observations", so an observation must satisfy observed_at_s < started_at_s (strict).
+# observations", so an observation must satisfy observed_at_ms < started_at_ms (strict).
 # Strict, because PREREG places every history observation 5 s before its action and an
-# observation at the action instant is not "before" it. (Both fields are epoch seconds.)
+# observation at the action instant is not "before" it. (Both fields are integer epoch milliseconds, so subsecond order is kept.)
 HISTORY_STATS = """
 MATCH (:ProcedureVersion {id: $pv})-[:HAS_EXECUTION]->(e:Execution {outcome: 'SUCCESS'})
       -[:HAS_OBSERVATION]->(o:Observation)-[:OF_PROPERTY]->(p:Property)
-WHERE p.id IN $pids AND o.value IS NOT NULL AND o.observed_at_s < e.started_at_s
+WHERE p.id IN $pids AND o.value IS NOT NULL AND o.observed_at_ms < e.started_at_ms
 WITH e, p, count(DISTINCT o.value) AS nv, collect(DISTINCT o.value) AS vals,
      collect(DISTINCT o.type) AS types, collect(DISTINCT o.unit) AS units
 WHERE nv = 1 AND size(types) = 1 AND size(units) <= 1
@@ -48,7 +48,7 @@ ORDER BY pid, type, unit
 CONFLICT_COUNT = """
 MATCH (:ProcedureVersion {id: $pv})-[:HAS_EXECUTION]->(e:Execution {outcome: 'SUCCESS'})
       -[:HAS_OBSERVATION]->(o:Observation)-[:OF_PROPERTY]->(p:Property)
-WHERE p.id IN $pids AND o.value IS NOT NULL AND o.observed_at_s < e.started_at_s
+WHERE p.id IN $pids AND o.value IS NOT NULL AND o.observed_at_ms < e.started_at_ms
 WITH e, p, count(DISTINCT o.value) AS nv, collect(DISTINCT o.type) AS types,
      collect(DISTINCT o.unit) AS units
 WHERE nv > 1 OR size(types) > 1 OR size(units) > 1
@@ -59,5 +59,33 @@ ORDER BY pid
 # Params: pv. Rows: pid.
 CONTRACT_READS = """
 MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(:ContractVersion)-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)
+RETURN DISTINCT prop.id AS pid ORDER BY pid
+"""
+
+# M4 contract persistence. Each query ran correctly against relate-db 1.5.0 in the Task 2.1
+# probe (spikes/m4/probe_contract_cypher.py, results/m4/probe/PROBE_SUMMARY.md).
+
+# Params: pv. Rows: id, revision, supersedes, hash, prov. Ordered by revision (integer alias).
+CONTRACT_VERSIONS = """
+MATCH (:ProcedureVersion {id: $pv})-[:HAS_CONTRACT]->(c:ContractVersion)
+RETURN c.id AS id, c.revision AS revision, c.supersedes AS supersedes,
+       c.content_hash AS hash, c.provenance_json AS prov ORDER BY revision
+"""
+
+# Params: cv. Rows: id, kind, spec, ordinal. Ordered by ordinal.
+CONTRACT_PREDICATES = """
+MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)
+RETURN p.id AS id, p.kind AS kind, p.spec_json AS spec, p.ordinal AS ordinal ORDER BY ordinal
+"""
+
+# Params: cv. Rows: pid, prop.
+CONTRACT_PREDICATE_READS = """
+MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(p:Predicate)-[:READS]->(prop:Property)
+RETURN p.id AS pid, prop.id AS prop ORDER BY pid, prop
+"""
+
+# Params: cv. Rows: pid (property ids read by one contract revision).
+CONTRACT_READS_ONE = """
+MATCH (:ContractVersion {id: $cv})-[:REQUIRES]->(:Predicate)-[:READS]->(prop:Property)
 RETURN DISTINCT prop.id AS pid ORDER BY pid
 """

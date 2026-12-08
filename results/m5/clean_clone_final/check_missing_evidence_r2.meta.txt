@@ -1,0 +1,5 @@
+command: python -m opsmem check --store <redacted>\store --state fixtures/m4/demo/states/missing_evidence.json --procedure-version t4101-procedure_1-v1 --contract-revision 2 --json
+exit_code: 0
+elapsed_seconds: 1.032
+stdout_sha256_raw: 51c8addee4708bc374b2c6cbf372d4908171f82ac68cff34c66e1e9dbaa8772f
+stdout_bytes: 30263

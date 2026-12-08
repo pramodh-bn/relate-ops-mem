@@ -1,0 +1,20 @@
+Obtaining file:///<redacted>/clone
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting relate-db==1.5.0 (from opsmem==0.1.0)
+  Using cached relate_db-1.5.0-cp39-abi3-win_amd64.whl.metadata (8.2 kB)
+Using cached relate_db-1.5.0-cp39-abi3-win_amd64.whl (10.9 MB)
+Building wheels for collected packages: opsmem
+  Building editable for opsmem (pyproject.toml): started
+  Building editable for opsmem (pyproject.toml): finished with status 'done'
+  Created wheel for opsmem: filename=opsmem-0.1.0-0.editable-py3-none-any.whl size=7735 sha256=708bcdbd2b726a14a4f7ffd4d7c20da92987ead89aff50663102e04954afb4f4
+  Stored in directory: <redacted>\pip-ephem-wheel-cache-pwddjur6\wheels\d7\ab\9f\2e5ad2f81064641da7df0b5670ed7f05bbe0adcbb4cd7fa0e2
+Successfully built opsmem
+Installing collected packages: relate-db, opsmem
+Successfully installed opsmem-0.1.0 relate-db-1.5.0

@@ -8,6 +8,7 @@ property.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import replace
 
 from opsmem.detector.config import DETECTOR_VERSION, DetectorConfig
@@ -18,6 +19,8 @@ from opsmem.detector.types import (
     ReasonCode,
     Status,
 )
+from opsmem.repository.errors import UnknownIdError
+from opsmem.repository.records import ClosureEntry
 from opsmem.repository.store import OpsMemRepository
 
 
@@ -51,6 +54,50 @@ class FamiliarityDetector:
 
         ids = [e.property_id for e in entries]
         meta = self._repo.property_meta(ids)
+        return self._decide(request, entries, ids, meta)
+
+    def check_in_scope(
+        self,
+        request: DetectionRequest,
+        property_ids: Sequence[str],
+        *,
+        closure_paths: bool = False,
+    ) -> DetectionResult:
+        """Apply the unchanged rule to an explicit property-id scope.
+
+        Not a selection by unit, type or ownership: the caller supplies ids.
+        """
+        pv = request.procedure_version_id
+        if not self._repo.has_procedure_version(pv):
+            return self._empty(request, ReasonCode.UNKNOWN_PROCEDURE_VERSION)
+
+        ids = sorted(set(property_ids))
+        if not ids:
+            return self._empty(request, ReasonCode.EMPTY_CLOSURE)
+
+        meta = self._repo.property_meta(ids)
+        for pid in ids:
+            if pid not in meta:
+                raise UnknownIdError(f"unknown property id: {pid}")
+
+        if closure_paths:
+            by_id = {e.property_id: e for e in self._repo.closure(pv)}
+            for pid in ids:
+                if pid not in by_id:
+                    raise ValueError(f"property id not in closure of {pv}: {pid}")
+            entries = [by_id[pid] for pid in ids]
+        else:
+            entries = [ClosureEntry(pid, (), (), meta[pid][0], meta[pid][1]) for pid in ids]
+        return self._decide(request, entries, ids, meta)
+
+    def _decide(
+        self,
+        request: DetectionRequest,
+        entries: Sequence[ClosureEntry],
+        ids: list[str],
+        meta: dict[str, tuple[str, str | None]],
+    ) -> DetectionResult:
+        pv = request.procedure_version_id
         stats = self._repo.history_stats(pv, ids)
 
         by_prop: dict[str, list] = {}

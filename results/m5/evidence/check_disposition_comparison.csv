@@ -1,0 +1,8 @@
+scenario,revision,observed_disposition,expected_disposition,match,exit_code
+familiar_success,2,ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION,ELIGIBLE_FOR_SEPARATE_NORMAL_AUTHORIZATION,True,0
+unfamiliar_harm,1,ADVISORY_REVIEW,ADVISORY_REVIEW,True,0
+unfamiliar_harm,2,REJECT,REJECT,True,0
+safe_unfamiliarity,2,ADVISORY_REVIEW,ADVISORY_REVIEW,True,0
+missing_evidence,2,REVIEW,REVIEW,True,0
+stale_evidence,2,REVIEW,REVIEW,True,0
+missing_edge_limitation,1,ADVISORY_REVIEW,ADVISORY_REVIEW,True,0

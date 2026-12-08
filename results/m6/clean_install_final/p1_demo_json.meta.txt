@@ -1,0 +1,5 @@
+name: p1_demo_json
+command: <redacted>\venv\Scripts\python.exe -m opsmem demo --json
+cwd: <redacted>\clone
+exit_code: 0
+elapsed_s: 3.97

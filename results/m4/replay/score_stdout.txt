@@ -1,0 +1,88 @@
+{
+  "elapsed_seconds": 0.2813589000143111,
+  "invalid_reasons": [],
+  "revisions": {
+    "r1": {
+      "harmful_states": 2,
+      "permitted_safe": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "rejected_harmful": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "remaining_misses": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "safe_states": 2,
+      "unflagged_misses": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "unnecessary_blocks": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "unnecessary_reviews": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      }
+    },
+    "r2": {
+      "harmful_states": 2,
+      "permitted_safe": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "rejected_harmful": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 2,
+        "value": 1.0
+      },
+      "remaining_misses": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "safe_states": 2,
+      "unflagged_misses": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "unnecessary_blocks": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      },
+      "unnecessary_reviews": {
+        "denominator": 2,
+        "na": false,
+        "numerator": 0,
+        "value": 0.0
+      }
+    }
+  },
+  "scores": "results\\m4\\replay\\scores.json",
+  "valid": true
+}

@@ -1,0 +1,18 @@
+Task 10.2 predict run record (PYTHONPATH=src, interpreter .venv312\Scripts\python.exe, branch feature/m3-evaluation)
+
+Run 1 (original, output results/m3/predictions)
+  command: python -m opsmem.evaluation predict  (see results/m3/predict_output.txt)
+  start: 2026-12-07T12:14:25.8245396-05:00 (results/m3/predict_start.txt)
+  elapsed (reported by tool): 1115.2 s
+  exit code: NOT_CAPTURED (launching shell lost the process handle; stdout showed normal completion, stderr empty)
+
+Run 2 (deterministic rerun, output %TEMP%\m3_predict_rerun, deleted first and again afterwards)
+  command: Start-Process -FilePath .venv312\Scripts\python.exe -ArgumentList '-m','opsmem.evaluation','predict','--out',"$env:TEMP\m3_predict_rerun" -Wait -PassThru -NoNewWindow -RedirectStandardOutput <tmp> -RedirectStandardError <tmp>
+  start: 2026-12-07T12:34:26.5175993-05:00
+  end:   2026-12-07T12:53:19.1018029-05:00
+  elapsed: 1132.58 s (tool-reported 1132.2 s)
+  exit code: 0
+  stderr: empty
+  stdout tail: topologies 12, files 468, rows 43200, bytes 4826361, predictions_hash 74a03173...b71b3, cprime 0 mismatches of 2400 per condition
+
+score was not run. labels.json, id_map.json, true_topology.json were not opened. results/m3/predictions and code unchanged. No commit.

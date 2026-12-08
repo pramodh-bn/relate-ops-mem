@@ -1,0 +1,33 @@
+OpsMem is advisory procedure-specific familiarity. It is not safety certification and not authorization. Evidence is synthetic. In this synthetic setting, connected history added harm detection over contract-only checks and over other-procedure history (H0, with the asymmetric version-compatibility confound), at a high review burden. No familiarity result grants authorization. Mode: TEST.
+
+M3 gate (official condition: main)
+Official M3 gate outcome: NARROW. The claim is narrowed: in this synthetic setting, connected history adds harm detection over contract-only checks and over other-procedure history (H0, with the asymmetric version-compatibility confound), at a high review burden.
+experiment valid: yes
+  incremental harm recall: 809/931
+  drift warnings on no-harm states: 128/204
+  harm flags, C_matched: 809/931
+  harm flags, H0: 604/931
+  C-prime mismatches: 0/2400
+Descriptive conditions (not official):
+  corrupt: NARROW
+  sparse: STOP
+
+M4 replay (4 states)
+replay valid: yes
+revision 1:
+  permitted (no-harm states): 2/2
+  unnecessary blocks: 0/2
+  unnecessary reviews: 0/2
+  rejected harmful: 0/2
+  remaining misses: 2/2
+  unflagged misses: 0/2
+revision 2:
+  permitted (no-harm states): 2/2
+  unnecessary blocks: 0/2
+  unnecessary reviews: 0/2
+  rejected harmful: 2/2
+  remaining misses: 0/2
+  unflagged misses: 0/2
+
+The M4 replay covers four states only and makes no claim of completeness.
+Limitation: the M4 refinement encodes the oracle's own law. It tests the mechanism, not the discovery of an unknown failure mode.

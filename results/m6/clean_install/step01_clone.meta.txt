@@ -1,0 +1,5 @@
+name: step01_clone
+command: git clone --branch feature/m6-release D:\Workspace\relate-ops-mem <redacted>\clone
+cwd: <redacted>
+exit_code: 0
+elapsed_s: 7.68

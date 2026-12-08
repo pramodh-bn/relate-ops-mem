@@ -1,0 +1,48 @@
+{
+  "author_role": "implementer acting as the human operator (ADR-007)",
+  "authored_on": "2026-12-07",
+  "contract_hashes": {
+    "t4101-procedure_1-v1-contract-r1": "0d1c40016e5c65c5f8dcb4b10378050c3e825eb0201416345e0069c5ada1e9f6",
+    "t4101-procedure_1-v1-contract-r2": "f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9"
+  },
+  "cross_check": {
+    "all_checks_passed": true,
+    "capacity_observations_in_history": 41,
+    "capacity_values_in_history": [
+      100,
+      150
+    ],
+    "load_distinct_values_in_history": 33,
+    "load_value_range_in_history": [
+      15,
+      84
+    ],
+    "unit_W:capacity:topology_view_1.json": true,
+    "unit_W:capacity:topology_view_2.json": true,
+    "unit_W:load:topology_view_1.json": true,
+    "unit_W:load:topology_view_2.json": true
+  },
+  "draw_source": "PREREG section 3 (procedure_1 action draw)",
+  "draw_w": 45,
+  "files_not_opened": [
+    "labels.json",
+    "expectation.json",
+    "cx_map.json",
+    "corruption.json"
+  ],
+  "holdout_labels_viewed": false,
+  "id_source": "private id_map (operator knowledge)",
+  "law": "OVERLOAD iff load + draw > capacity (PREREG section 3.1); safe iff capacity - load >= draw",
+  "private_files_opened": [
+    "fixtures/m1/private/t4101/id_map.json"
+  ],
+  "procedure_version_id": "t4101-procedure_1-v1",
+  "resolved": {
+    "capacity_property_id": "t4101-p15",
+    "load_property_id": "t4101-p18"
+  },
+  "schema_version": "1",
+  "source_file": "fixtures/m1/private/t4101/id_map.json",
+  "source_file_read_count": 1,
+  "target_component_id": "t4101-c01"
+}

@@ -1,0 +1,5 @@
+name: p1_pip_freeze
+command: <redacted>\venv\Scripts\python.exe -m pip freeze
+cwd: <redacted>\clone
+exit_code: 0
+elapsed_s: 1.07

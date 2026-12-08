@@ -1,0 +1,5 @@
+command: python -m opsmem evaluate
+exit_code: 0
+elapsed_seconds: 1.024
+stdout_sha256_raw: 2eacd43b13e79a3264b29b9a27eb4c2b136324426bd7adf5c072ee126c87053a
+stdout_bytes: 1540

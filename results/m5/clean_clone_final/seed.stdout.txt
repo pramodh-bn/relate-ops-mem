@@ -1,0 +1,15 @@
+OpsMem is advisory procedure-specific familiarity. It is not safety certification and not authorization. Evidence is synthetic. In this synthetic setting, connected history added harm detection over contract-only checks and over other-procedure history (H0, with the asymmetric version-compatibility confound), at a high review burden. No familiarity result grants authorization. Mode: TEST.
+
+Demo store built from synthetic demo fixtures (TEST mode).
+
+procedure version: t4101-procedure_1-v1
+contract versions: 2
+counts:
+  Component: 7
+  ContractVersion: 2
+  Execution: 41
+  Observation: 1148
+  Predicate: 7
+  ProcedureVersion: 2
+  Property: 28
+  rel_total: 2389

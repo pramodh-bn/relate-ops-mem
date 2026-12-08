@@ -1,0 +1,5 @@
+name: p2_pip_install
+command: <redacted>\venv\Scripts\python.exe -m pip install -e <redacted>\clone[dev]
+cwd: <redacted>\clone
+exit_code: 0
+elapsed_s: 22.06

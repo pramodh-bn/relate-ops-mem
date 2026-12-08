@@ -202,3 +202,50 @@ def test_real_t4101_full_histories_and_both_views():
         topo = read_topology_view(T4101 / view)
         for h in ("history_procedure_1.json", "history_procedure_2.json"):
             assert len(read_history(T4101 / h, topo)) > 0
+
+
+def _make_dir_alias(link: Path, target: Path) -> str | None:
+    """Create a directory alias; return None on success or the reason it was impossible."""
+    import os
+    import subprocess
+
+    try:
+        os.symlink(target, link, target_is_directory=True)
+        return None
+    except (OSError, NotImplementedError) as exc:
+        sym_reason = f"symlink failed: {exc}"
+    if os.name == "nt":
+        proc = subprocess.run(
+            ["cmd", "/c", "mklink", "/J", str(link), str(target)], capture_output=True, text=True
+        )
+        if proc.returncode == 0:
+            return None
+        return f"{sym_reason}; junction failed: {proc.stdout.strip()} {proc.stderr.strip()}"
+    return sym_reason
+
+
+def test_alias_to_private_directory_refused(tmp_path):
+    private = tmp_path / "private"
+    private.mkdir()
+    (private / "h.json").write_text('{"executions": []}', encoding="utf-8")
+    alias = tmp_path / "innocent"
+    reason = _make_dir_alias(alias, private)
+    if reason is not None:
+        pytest.skip(f"cannot create a directory alias: {reason}")
+    with pytest.raises(PrivatePathError):
+        read_history(alias / "h.json")
+    with pytest.raises(PrivatePathError):
+        read_topology_view(alias / "h.json")
+
+
+def test_dotdot_path_resolving_into_private_refused(tmp_path):
+    (tmp_path / "private").mkdir()
+    (tmp_path / "private" / "h.json").write_text('{"executions": []}', encoding="utf-8")
+    (tmp_path / "open").mkdir()
+    sneaky = tmp_path / "open" / ".." / "private" / "h.json"
+    with pytest.raises(PrivatePathError):
+        read_history(sneaky)
+    # Also when the visible spelling has no 'private' at all: a relative '..' hop via an alias dir name.
+    (tmp_path / "a").mkdir()
+    with pytest.raises(PrivatePathError):
+        read_history(tmp_path / "a" / ".." / "PrIvAtE" / "h.json")

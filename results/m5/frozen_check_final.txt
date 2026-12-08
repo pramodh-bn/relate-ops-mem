@@ -1,0 +1,5 @@
+base c1ef444
+HEAD bc78bc5a7d9ba4fea35a8a61e1ce59c6e4c54c26
+git diff --name-status c1ef444 (tracked, incl. working tree):
+untracked (not ignored):
+END (empty lists above = no change)

@@ -1,0 +1,5 @@
+command: python -m opsmem check --store <redacted>\store --state fixtures/m4/demo/states/familiar_success.json --procedure-version t4101-procedure_1-v1 --contract-revision 2 --json
+exit_code: 0
+elapsed_seconds: 1.028
+stdout_sha256_raw: bc99ec46fd22253261cb0c2310a2712752ca751741bacbeaaa5ab38dcdca5598
+stdout_bytes: 31506

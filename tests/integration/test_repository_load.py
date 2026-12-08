@@ -478,3 +478,42 @@ def test_demo_fixture_loads_with_counts_from_json(repo):
     repo.load_topology_view(DEMO / "topology_view_1.json")
     repo.load_history(DEMO / "history_procedure_1_sparse.json")
     assert repo.counts() == _expected(_topology_expected(topo), _history_expected(hist))
+
+
+def test_failure_after_execution_create_rolls_back_store_unchanged(repo, tmp_path, monkeypatch):
+    topo, hist = _write_tiny(tmp_path)
+    repo.load_topology_view(topo)
+    before = repo.counts()
+    orig = OpsMemRepository._run
+
+    def failing(self, name, cypher, params=None):
+        if name == "create_observations":
+            raise RepositoryError("injected failure after Execution creation")
+        return orig(self, name, cypher, params)
+
+    monkeypatch.setattr(OpsMemRepository, "_run", failing)
+    with pytest.raises(RepositoryError, match="injected"):
+        repo.load_history(hist)
+    monkeypatch.undo()
+    assert repo.counts() == before
+    assert before["Execution"] == 0
+    # Autocommit restored and the store still accepts the same load.
+    repo.load_history(hist)
+    assert repo.counts()["Execution"] > 0
+
+
+def test_failure_in_topology_second_statement_rolls_back(repo, tmp_path, monkeypatch):
+    topo, _ = _write_tiny(tmp_path)
+    before = repo.counts()
+    orig = OpsMemRepository._run
+
+    def failing(self, name, cypher, params=None):
+        if name == "link_has_property":
+            raise RepositoryError("injected topology failure")
+        return orig(self, name, cypher, params)
+
+    monkeypatch.setattr(OpsMemRepository, "_run", failing)
+    with pytest.raises(RepositoryError, match="injected"):
+        repo.load_topology_view(topo)
+    monkeypatch.undo()
+    assert repo.counts() == before

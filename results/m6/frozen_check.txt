@@ -1,0 +1,4 @@
+== frozen check: git diff --name-only 27fd620 HEAD -- <frozen paths>
+(empty output below means no change)
+exit=0
+== uncommitted frozen changes (git status):

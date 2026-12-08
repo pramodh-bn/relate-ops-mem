@@ -1,0 +1,18 @@
+{
+  "assessments": 8,
+  "elapsed_seconds": 0.7394782998599112,
+  "manifest": "results\\m4\\replay\\predictions_manifest.json",
+  "predictions": "results\\m4\\replay\\predictions.json",
+  "predictions_sha256": "9205acceb00ba01a63b63c222427c3f2ccb450e0d4404d99353b31e3ccf63e57",
+  "states": 4,
+  "store_counts": {
+    "Component": 7,
+    "ContractVersion": 2,
+    "Execution": 41,
+    "Observation": 1148,
+    "Predicate": 7,
+    "ProcedureVersion": 2,
+    "Property": 28,
+    "rel_total": 2389
+  }
+}

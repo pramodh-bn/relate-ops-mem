@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "name": "counterexamples/cx03/evaluation.json",
+      "sha256": "98943acb39f3b04254a80a21d3983f46c25902730d135c3f13fe4f6a7c85f5be",
+      "size": 3727,
+      "source": "fixtures/m1/counterexamples/cx03/evaluation.json"
+    },
+    {
+      "name": "counterexamples/cx03/history.json",
+      "sha256": "10bf65337527f274a1c644f054d1fb2af9dc060ed67b3dff59310467c421e41f",
+      "size": 87530,
+      "source": "fixtures/m1/counterexamples/cx03/history.json"
+    },
+    {
+      "name": "counterexamples/cx07/topology.json",
+      "sha256": "e2a93f4f6acbd279952a1e9b973374e910a38830fecdec59b50b489ad3f9a2e2",
+      "size": 3244,
+      "source": "fixtures/m1/counterexamples/cx07/topology.json"
+    },
+    {
+      "name": "t4101/history_procedure_1.json",
+      "sha256": "354bae174a0ac0273bf1a2a5b76f08bf36cae8f32c3e0e108789eb9ba6ecc848",
+      "size": 149332,
+      "source": "fixtures/m1/t4101/history_procedure_1.json"
+    },
+    {
+      "name": "t4101/history_procedure_1_sparse.json",
+      "sha256": "5530943cf018751fc3d0238a5a5f2b7d93a756a27b6cbcb08cf73fdf4481f0f2",
+      "size": 36543,
+      "source": "fixtures/m1/t4101/history_procedure_1_sparse.json"
+    },
+    {
+      "name": "t4101/topology_view_2.json",
+      "sha256": "4f452dac65f85472d8f690df1d64f83d1989fb22bf81aad7d7badb6740239e6c",
+      "size": 3292,
+      "source": "fixtures/m1/t4101/topology_view_2.json"
+    }
+  ],
+  "kind": "demo_bundle",
+  "schema_version": "1"
+}

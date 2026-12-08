@@ -1,0 +1,5 @@
+name: p1_evaluate_other
+command: <redacted>\venv\Scripts\python.exe -m opsmem evaluate
+cwd: <redacted>
+exit_code: 0
+elapsed_s: 0.35

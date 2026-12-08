@@ -1,0 +1,8 @@
+topologies: 12 (t4101,t4102,t4103,t4104,t4105,t4106,t4107,t4108,t4109,t4110,t4111,t4112)
+files: 468 (written: 468)
+rows: 43200
+bytes: 4826361
+predictions_hash: 74a031731815cf46cc5dbbbf815c4859f2cae4ba82d84b08eddfb253122b71b3
+cprime: {'main': {'checks': 2400, 'mismatches': 0}, 'corrupt': {'checks': 2400, 'mismatches': 0}, 'sparse': {'checks': 2400, 'mismatches': 0}}
+manifest: results\m3\predictions_manifest.json
+elapsed_seconds: 1115.2

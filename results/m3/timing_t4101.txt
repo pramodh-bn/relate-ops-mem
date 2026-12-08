@@ -1,0 +1,30 @@
+﻿Task 7.3 timing, topology t4101 (all three Conditions), exploratory; outputs in TEMP and deleted.
+Interpreter: .venv312\Scripts\python.exe, PYTHONPATH=src
+
+Run A, unmemoized (default), CLI:
+  command: python -m opsmem.evaluation predict --topologies t4101 --out <TEMP>\m3t_a\out --work-dir <TEMP>\m3t_a\stores
+  exit code: 0   elapsed_seconds (reported): 88.8   wall (stopwatch): 89.1 s
+  raw output:
+    topologies: 1 (t4101)
+    files: 39 (written: 39)
+    rows: 3600
+    bytes: 379086
+    predictions_hash: fdc6bbc1a3f30a16ae084dbc2ee85eec8aa6b4b631742b6713d009541a78e125
+    cprime: main 200 checks/0 mismatches; corrupt 200/0; sparse 200/0
+    elapsed_seconds: 88.8
+
+Run B, memoized: the CLI has no memoize flag, so predict(..., memoize=True) was called through the Python API.
+  exit code: 0   elapsed_seconds (reported): 13.1
+  raw output: fdc6bbc1a3f30a16ae084dbc2ee85eec8aa6b4b631742b6713d009541a78e125 3600 13.1
+  predictions_hash identical to run A (same rows, same hash). Byte comparison file memo_equality.txt not written (memoization stays off).
+
+Earlier measurements by other sub-agents (not re-measured here): 74.4 s, 71.4 s, CLI 97.4 s. Run-to-run spread ~71 to 97 s.
+
+Projection for 12 topologies (linear, assuming t4101 is representative):
+  unmemoized: 12 x 88.8 s = 1065.6 s = 17.8 min (range with earlier runs: 14.3 to 19.5 min)
+  memoized:   12 x 13.1 s =  157.2 s =  2.6 min
+
+Decision rule (task 7.3): enable ReadThroughRepository by default only if the projection exceeds 30 minutes.
+Decision: projection 17.8 min < 30 min, so memoization stays OFF by default. No change to arms.py.
+Not done in this task run: the twice-run determinism comparison of Predictions_Hash across separate output directories
+(runs A and B give the same hash, but B is memoized).
