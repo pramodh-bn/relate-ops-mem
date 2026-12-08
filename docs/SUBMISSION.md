@@ -86,4 +86,4 @@ The agent does none of these. Rule sources refer to https://relate.devpost.com/r
 
 The license is decided: MIT, see `LICENSE`. It is not an open action.
 
-Verification note: https://relate.devpost.com/rules could not be fetched by the agent on 2026-12-08 (HTTP 403). The contest period and the 6:00 PM PST end time were confirmed in a search snippet of that page. The topic, video and setup rules (sections 3 and 4) are taken from the rule check recorded in the M6 requirements (2026-12-07) and were not re-read. The Owner should read the page once before submitting.
+Verification note: the agent could not fetch https://relate.devpost.com/rules on 2026-12-08 (HTTP 403). An independent reviewer (Codex, PR #17 review, `results/m6/codex_review_pr17.md`) read the rules page on 2026-12-08 and confirmed the points in this checklist: the December 11, 6:00 PM PST deadline, a public repository with the `relate` topic, a video of up to two minutes or a working demo link, and disclosure of significant AI use. The Owner should still read the page once before submitting.

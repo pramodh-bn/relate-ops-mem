@@ -47,3 +47,17 @@ CHOSEN FILTERS
    the full output is 33 lines and fits without a filter if the limitation lines are wanted. Lines 1 and 4 are long and wrap.
 
 Cleanup: temp store and captured outputs deleted after the run.
+
+----
+2026-12-08 addendum (Codex review of PR #17, graph-evidence shot)
+Run from a seeded store in a temp directory outside the repo (<redacted>\store), deleted afterwards. Python 3.12 venv, PYTHONPATH=src.
+python -m opsmem seed --out <redacted>\store                                                          exit 0
+python -m opsmem inspect --store <redacted>\store --procedure-version t4101-procedure_1-v1            exit 0, 69 lines
+Filter | Select-Object -First 36 (lines 1-36) shows: the advisory disclaimer (line 1, long), "procedure version: t4101-procedure_1-v1",
+the heading "CLOSURE (property id, type, unit, explanation path)", then 14 properties, each with a path: line. Examples:
+  t4101-p01: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p15: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p18 has the same dependency path (pr04 of revision 2 reads p15 and p18). The closure continues past line 36 (the cut ends after p17).
+Decision: scene 2 of the submission cut uses -First 36 (explanation paths). -Last 16 (contract versions r1 and r2) moves to scene 3, next to the revision 2 check.
+Re-timed cut: scene 1 0-14, scene 2 14-54, scene 3 54-82, scene 4 82-95, scene 5 95-108, scene 6 108-118. Narration 242 words (limit 260).
+Cleanup: temp store deleted.

@@ -87,6 +87,8 @@ Antigravity (`agy`, read-only, plan mode) returned PASS WITH FINDINGS: 0 blocker
 - Deferred: the rest of finding 5 (other substring checks in the claim scan; the HEAD-versus-worktree comparison in the packaging test is tautological after commit; the packaging literal check keeps that test non-vacuous), and the local repository path in the raw `pip_freeze` files of the first clean-install run (raw evidence is preserved, AGENTS.md; it is a local repository path, not a user profile or host name; the rerun shows `<repo>`).
 - No frozen path and no M3 to M5 result was touched. Fix commit `186cb73`.
 
+Codex review of PR #17 (read-only, independent; esults/m6/codex_review_pr17.md): 1 major, 1 minor, 1 suggestion. Fixed: the unclosed command fence in docs/HOW_TO_VALIDATE.md (new 	ests/unit/test_m6_fences.py covers all five public documents), the verify target of step 2 (it now verifies the fresh set), and the graph-evidence shot (inspect | Select-Object -First 36 added to scene 2 of the submission cut, re-timed). The rules page was read and confirmed by the reviewer.
+
 ## 7. Clean_Install_Check result
 
 Evidence: `results/m6/clean_install/` and its `README.md`. Run on 2026-12-08, native Windows, clone of `feature/m6-release` at `9d47f9b` outside the repository without `fixtures/m1`, fresh `py -3.12` environment (Python 3.12.10, pip 25.0.1).

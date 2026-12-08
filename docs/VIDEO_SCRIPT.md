@@ -8,15 +8,15 @@ All commands run from the repository root with the Python 3.12 virtual environme
 
 ## Submission cut (at most 120 seconds)
 
-Target length 118 seconds. Scenes are contiguous: each start second equals the previous end second. Narration is 218 words, under the 260-word limit (about 2.3 words per second). Measured waiting times: `seed` 2.1 s, `inspect` 2.1 s, each `check` 1.0 s, `safe_unfamiliarity` demo 2.1 s, `familiar_harm` demo 4.3 s, `evaluate` 1.1 s. Speed up or cut waiting during editing.
+Target length 118 seconds. Scenes are contiguous: each start second equals the previous end second. Narration is 242 words, under the 260-word limit (about 2.1 words per second). Measured waiting times: `seed` 2.1 s, `inspect` 2.1 s, each `check` 1.0 s, `safe_unfamiliarity` demo 2.1 s, `familiar_harm` demo 4.3 s, `evaluate` 1.1 s. Speed up or cut waiting during editing.
 
 In the table, `\|` is a literal pipe inside a command.
 
 | Scene | Start (s) | End (s) | Command | On screen | Narration |
 |---|---|---|---|---|---|
-| 1 Problem | 0 | 18 | none | Title card or the top of `README.md`. | A passing checklist does not show that today's conditions resemble past runs of this procedure version. OpsMem is an advisory second look, built from connected history in Relate. It is not safety certification. |
-| 2 Graph and history warning | 18 | 52 | `python -m opsmem seed --out $env:TEMP\opsmem-store` (run before recording, output shown); `python -m opsmem inspect --store $env:TEMP\opsmem-store --procedure-version t4101-procedure_1-v1 \| Select-Object -Last 16`; `python -m opsmem check --store $env:TEMP\opsmem-store --state fixtures/m4/demo/states/unfamiliar_harm.json --procedure-version t4101-procedure_1-v1 --contract-revision 1 \| Select-Object -Last 7` | Seed summary with execution, observation and relationship counts. Contract versions r1 (three predicates) and r2 (one added), hash verified. Then DISPOSITION ADVISORY_REVIEW, reason: contract VALID, detector summary UNFAMILIAR. | The seeded Relate store holds executions, observations and the connected history of this procedure version. Contract revision 1 is valid and its three predicates pass. Yet the history check returns advisory review, because a property of this state is unfamiliar. |
-| 3 Sandbox and human refinement | 52 | 82 | `python -m opsmem check --store $env:TEMP\opsmem-store --state fixtures/m4/demo/states/unfamiliar_harm.json --procedure-version t4101-procedure_1-v1 --contract-revision 2 \| Select-Object -Last 9` | DISPOSITION REJECT, reason: contract INVALID, the false predicate pr04 with inputs 100 and 90 and computed 10 W against threshold 45 W, mode TEST. | Revision 2 is written by a human and adds one predicate. In test mode it rejects the same state. On four held-out states, revision 2 rejects harmful states 2 of 2 and permits no-harm states 2 of 2. The refinement encodes the simulator's own law, so it is a demonstration, not a discovery. |
+| 1 Problem | 0 | 14 | none | Title card or the top of `README.md`. | A passing checklist does not show that today's conditions resemble past runs of this procedure version. OpsMem is an advisory second look from connected history in Relate. It is not safety certification. |
+| 2 Graph evidence and history warning | 14 | 54 | `python -m opsmem seed --out $env:TEMP\opsmem-store` (run before recording, output shown); `python -m opsmem inspect --store $env:TEMP\opsmem-store --procedure-version t4101-procedure_1-v1 \| Select-Object -First 36`; `python -m opsmem check --store $env:TEMP\opsmem-store --state fixtures/m4/demo/states/unfamiliar_harm.json --procedure-version t4101-procedure_1-v1 --contract-revision 1 \| Select-Object -Last 7` | Seed summary with execution, observation and relationship counts. Then the closure: each property with its explanation path through the graph (for example `t4101-p15`, reached through `DEPENDS_ON` links to `t4101-c05` and `t4101-psu02`). Then DISPOSITION ADVISORY_REVIEW, reason: contract VALID, detector summary UNFAMILIAR. | The seeded Relate store holds executions, observations and the connected history of this procedure version. Each property is reached through a dependency path in the graph, and that path is the evidence. Contract revision 1 is valid and its three predicates pass. Yet the history check returns advisory review, because a property of this state is unfamiliar. |
+| 3 Sandbox and human refinement | 54 | 82 | `python -m opsmem inspect --store $env:TEMP\opsmem-store --procedure-version t4101-procedure_1-v1 \| Select-Object -Last 16`; `python -m opsmem check --store $env:TEMP\opsmem-store --state fixtures/m4/demo/states/unfamiliar_harm.json --procedure-version t4101-procedure_1-v1 --contract-revision 2 \| Select-Object -Last 9` | Contract versions r1 (three predicates) and r2 (one added), hash verified. Then DISPOSITION REJECT, reason: contract INVALID, the false predicate pr04 with inputs 100 and 90 and computed 10 W against threshold 45 W, mode TEST. | Contract versions r1 and r2 are hash verified. Revision 2 is written by a human and adds one predicate. In test mode it rejects the same state. On four held-out states, revision 2 rejects harmful states 2 of 2 and permits no-harm states 2 of 2. The refinement encodes the simulator's own law, so it is a demonstration, not a discovery. |
 | 4 No-harm unfamiliarity | 82 | 95 | `python -m opsmem demo --scenario safe_unfamiliarity \| Select-Object -Last 13` | DISPOSITION ADVISORY_REVIEW and the summary row `safe_unfamiliarity 2 ADVISORY_REVIEW ADVISORY_REVIEW yes`, matching runs 1/1. | A state can be unfamiliar and still cause no harm. It still gets a review warning. That is the cost of the narrowed claim. |
 | 5 Familiar-harm limitation | 95 | 108 | `python -m opsmem demo --scenario familiar_harm \| Select-Object -Last 6` | Summary table: familiar_harm revision 1 expected ELIGIBLE, actual ELIGIBLE; revision 2 expected REJECT, actual REJECT; matching runs 2/2. | Now the limitation. In the familiar-harm scenario, revision 1 returns eligible for separate normal authorization, although the state is harmful. Only revision 2 rejects it. Familiarity is advisory, not safety certification. |
 | 6 Results and reproducibility | 108 | 118 | `python -m opsmem evaluate \| Select-Object -First 30`, then the README quick start | Gate outcome NARROW, recall 809/931, warnings 128/204, H0 604/931, C-prime mismatches 0/2400, replay rejected harmful 0/2 then 2/2. Then the README quick start. | In this synthetic setting, 809 of 931 harmful states were flagged, against 604 for other-procedure history. 128 of 204 no-harm drift states drew a warning. The review burden is high. No key and no hardware are needed. |
@@ -27,13 +27,14 @@ Scene 2:
 
 ```powershell
 python -m opsmem seed --out $env:TEMP\opsmem-store
-python -m opsmem inspect --store $env:TEMP\opsmem-store --procedure-version t4101-procedure_1-v1 | Select-Object -Last 16
+python -m opsmem inspect --store $env:TEMP\opsmem-store --procedure-version t4101-procedure_1-v1 | Select-Object -First 36
 python -m opsmem check --store $env:TEMP\opsmem-store --state fixtures/m4/demo/states/unfamiliar_harm.json --procedure-version t4101-procedure_1-v1 --contract-revision 1 | Select-Object -Last 7
 ```
 
 Scene 3:
 
 ```powershell
+python -m opsmem inspect --store $env:TEMP\opsmem-store --procedure-version t4101-procedure_1-v1 | Select-Object -Last 16
 python -m opsmem check --store $env:TEMP\opsmem-store --state fixtures/m4/demo/states/unfamiliar_harm.json --procedure-version t4101-procedure_1-v1 --contract-revision 2 | Select-Object -Last 9
 ```
 
@@ -60,7 +61,7 @@ Notes:
 
 - The `check` command needs `--procedure-version t4101-procedure_1-v1`. Its exit code is 0 for every disposition, REJECT included.
 - If a tail filter cuts the line you want, use `-Last 10` on revision 1 (adds the UNREAD line) or `-First 14` (shows the contract verdict VALID and the three TRUE predicates).
-- `inspect | Select-Object -First 36` shows the disclaimer, the procedure version and the closure with evidence paths (the Relate graph part). Use it in the extended walkthrough.
+- `inspect | Select-Object -First 36` shows the disclaimer, the procedure version and the first 14 properties of the closure, each with its explanation path (the Relate graph part). It is the graph shot of scene 2. `inspect | Select-Object -Last 16` shows the contract versions and is used in scene 3.
 - Many lines are long and wrap. Use a wide terminal window.
 
 ## The familiar-harm limitation scene
@@ -106,7 +107,7 @@ Here `...` stands for `--store $env:TEMP\opsmem-store --state fixtures/m4/demo/s
 
 ## Screenshot suggestions
 
-1. `inspect` closure with evidence paths (`-First 36`): shows the connected history in the Relate graph.
+1. `inspect` closure with explanation paths (`-First 36`): shows the connected history in the Relate graph.
 2. `check` revision 1: DISPOSITION ADVISORY_REVIEW with reason lines.
 3. `check` revision 2: DISPOSITION REJECT with the false predicate pr04.
 4. `demo --scenario familiar_harm` summary table: ELIGIBLE then REJECT, matching runs 2/2.
