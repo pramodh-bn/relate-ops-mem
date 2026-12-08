@@ -1,0 +1,24 @@
+python (.venv312): Python 3.12.10
+platform: Windows-11-10.0.26300-SP0
+executable: <repo>\.venv312\Scripts\python.exe
+attrs==26.1.0
+colorama==0.4.6
+hypothesis==6.155.7
+iniconfig==2.3.1
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+referencing==0.37.0
+relate-db==1.5.0
+rpds-py==2026.9.1
+sortedcontainers==2.4.0
+typing_extensions==4.16.0
+relate-db: 1.5.0
+== py -0p
+ -V:3.15 *        <home>\AppData\Local\Python\pythoncore-3.15-64\python.exe
+ -V:3.12          <home>\AppData\Local\Programs\Python\Python312\python.exe
+== default python
+Python 3.15.1

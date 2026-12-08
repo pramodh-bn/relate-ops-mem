@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: <redacted>\clone
+configfile: pyproject.toml
+plugins: hypothesis-6.155.7
+collected 63 items
+
+tests\unit\test_m5_demo_bundle_props.py ......                           [  9%]
+tests\integration\test_m5_demo_bundle.py ss.s                            [ 15%]
+tests\integration\test_m5_cli_demo.py ..............                     [ 38%]
+tests\unit\test_m6_claim_scan.py ....................                    [ 69%]
+tests\unit\test_m6_command_scan.py ............                          [ 88%]
+tests\unit\test_m6_packaging.py .......                                  [100%]
+
+=========================== short test summary info ===========================
+SKIPPED [1] tests\integration\test_m5_demo_bundle.py:24: fixtures/m1 not present (clean clone)
+SKIPPED [1] tests\integration\test_m5_demo_bundle.py:33: fixtures/m1 not present (clean clone)
+SKIPPED [1] tests\integration\test_m5_demo_bundle.py:69: fixtures/m1 not present (clean clone)
+================== 60 passed, 3 skipped in 74.45s (0:01:14) ===================

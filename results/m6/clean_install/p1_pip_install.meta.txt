@@ -1,0 +1,5 @@
+name: p1_pip_install
+command: <redacted>\venv\Scripts\python.exe -m pip install -e <redacted>\clone
+cwd: <redacted>\clone
+exit_code: 0
+elapsed_s: 13.02

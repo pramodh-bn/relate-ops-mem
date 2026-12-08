@@ -1,0 +1,5 @@
+HEAD=d996d91d6f7e2234c1580e753886039edfbce9ff base=27fd620
+--- tracked diff (git diff --name-only 27fd620 HEAD)
+count=0
+--- uncommitted (git status --short, tracked+untracked)
+count=0

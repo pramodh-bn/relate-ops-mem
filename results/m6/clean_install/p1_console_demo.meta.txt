@@ -1,0 +1,5 @@
+name: p1_console_demo
+command: <redacted>\venv\Scripts\opsmem.exe demo --scenario familiar_success
+cwd: <redacted>
+exit_code: 0
+elapsed_s: 0.72

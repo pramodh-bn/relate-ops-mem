@@ -1,0 +1,20 @@
+usage: opsmem [-h] COMMAND ...
+
+OpsMem advisory procedure-specific familiarity demo. Output is advisory only
+and grants no authorization.
+
+positional arguments:
+  COMMAND
+    seed      Advisory familiarity only: build a local store from the demo
+              fixtures into a new directory.
+    inspect   Advisory familiarity only: show closure, history statistics,
+              contract versions and unread properties.
+    check     Advisory familiarity only: assess one state file against a
+              procedure version and contract revision (advisory).
+    evaluate  Advisory familiarity only: print the committed M3 and M4 results
+              (no scoring is re-run).
+    demo      Advisory familiarity only: run the advisory demo scenarios from
+              committed files.
+
+options:
+  -h, --help  show this help message and exit

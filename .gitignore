@@ -10,3 +10,5 @@ results/m1/stores/
 .review_tmp/
 results/m3/stores/
 results/m4/stores/
+*.egg-info/
+build/

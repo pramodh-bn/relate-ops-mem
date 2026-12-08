@@ -1,0 +1,5 @@
+name: p1_inspect
+command: <redacted>\venv\Scripts\python.exe -m opsmem inspect --store <redacted>\store --procedure-version t4101-procedure_1-v1
+cwd: <redacted>\clone
+exit_code: 0
+elapsed_s: 0.46

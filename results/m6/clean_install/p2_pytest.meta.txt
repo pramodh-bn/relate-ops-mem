@@ -1,0 +1,5 @@
+name: p2_pytest
+command: <redacted>\venv\Scripts\python.exe -m pytest tests/unit/test_m5_demo_bundle_props.py tests/integration/test_m5_demo_bundle.py tests/integration/test_m5_cli_demo.py tests/unit/test_m6_claim_scan.py tests/unit/test_m6_command_scan.py tests/unit/test_m6_packaging.py -rs -p no:cacheprovider
+cwd: <redacted>\clone
+exit_code: 0
+elapsed_s: 75.37

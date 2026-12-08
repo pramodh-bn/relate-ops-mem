@@ -1,0 +1,40 @@
+HEAD: 97ce72fc28968a1f7f6d044d3d93828944b90cfc
+branch: feature/m6-release
+start commit 27fd620 is ancestor of HEAD: True
+git status --short:
+ M .kiro/specs/m6-release-docs/tasks.md
+?? .kiro/specs/m6-release-docs/tasks.meta.json
+?? results/m6/
+git log --oneline -3:
+97ce72f M6 spec: requirements, design, tasks; ADR-010 (M5 gate, deferred findings, M6 GO) and journal line
+27fd620 Merge pull request #15 from pramodh-bn/feature/m5-cli
+5fc6d80 M5 task 16: final task status
+git stash list: []
+
+== Key paths (read in task 1; note: gate.json nests values under conditions.main.inputs, not main.*)
+results/m3/scores/gate.json
+  official_condition = main
+  conditions.main.outcome = NARROW
+  conditions.main.inputs.recall_num / recall_den = 809 / 931
+  conditions.main.inputs.warn_num / warn_den = 128 / 204
+  conditions.main.inputs.cm_harm_flags = 809
+  conditions.main.inputs.h0_harm_flags = 604
+  conditions.main.inputs.harmful_valid_den = 931 ; safe_valid_drift_den = 204
+  conditions.main.inputs.cprime_mismatches / cprime_checks = 0 / 2400
+  conditions.sparse and conditions.corrupt exist (sparse STOP is also printed by evaluate)
+results/m4/replay/scores.json
+  revisions.r1.rejected_harmful.numerator/denominator = 0 / 2 ; revisions.r1.permitted_safe = 2 / 2
+  revisions.r2.rejected_harmful.numerator/denominator = 2 / 2 ; revisions.r2.permitted_safe = 2 / 2
+  harmful_states = 2 ; safe_states = 2 ; state_count ; per_state[*].disposition ; mode = TEST
+
+== src/opsmem packaging inputs
+src/opsmem/__init__.py exists: True
+Non-Python files under src/opsmem: only src/opsmem/fixtures/schemas/*.json (8 schema files) and src/opsmem/fixtures/schemas/.gitkeep
+Importers of jsonschema (git grep, src): src/opsmem/fixtures/{cli,corruption,counterexamples,io}.py (only opsmem.fixtures)
+
+== gh repo view --json licenseInfo,repositoryTopics (exit 0)
+{"licenseInfo": null, "repositoryTopics": null}  -> no license, no topic (as expected)
+
+== setuptools
+.venv312 has no setuptools (isolated build env downloads it). System Python 3.12 has setuptools 84.2.1.
+PEP 639 SPDX string `license = "MIT"` with `license-files` needs setuptools >= 77; build-system requires will be set to setuptools>=77.

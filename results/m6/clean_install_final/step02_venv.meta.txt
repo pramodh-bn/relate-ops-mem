@@ -1,0 +1,5 @@
+name: step02_venv
+command: py -3.12 -m venv <redacted>\venv
+cwd: <redacted>
+exit_code: 0
+elapsed_s: 9.61

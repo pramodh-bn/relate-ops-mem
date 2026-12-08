@@ -1,0 +1,2 @@
+-e git+file:///<repo>@186cb734be707139eec2edcc3a48d37315884b75#egg=opsmem
+relate-db==1.5.0

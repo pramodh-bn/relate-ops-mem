@@ -1,0 +1,6 @@
+﻿HEAD=186cb734be707139eec2edcc3a48d37315884b75 base=27fd620
+--- tracked diff: git diff --name-only 27fd620 HEAD -- <frozen paths + M4_REPORT + M5_REPORT>
+paths: docs/PREREG.md docs/EXPERIMENT_PROTOCOL.md src/opsmem/simulator src/opsmem/domain src/opsmem/fixtures fixtures/m1 src/opsmem/evaluation/contract.py src/opsmem/detector/rules.py src/opsmem/detector/config.py results/m3 results/m4 results/m5 fixtures/m4/contracts fixtures/m5/demo_bundle docs/M4_REPORT.md docs/M5_REPORT.md
+count=0
+--- uncommitted (git status --short on the same paths, tracked and untracked)
+count=0

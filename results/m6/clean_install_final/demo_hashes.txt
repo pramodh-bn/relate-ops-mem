@@ -1,0 +1,8 @@
+demo text sha256 clone : d750947567161b4b643b50cb68f15ff696a2a761ceb57a67fa5aec005af47487
+demo text sha256 other : d750947567161b4b643b50cb68f15ff696a2a761ceb57a67fa5aec005af47487
+byte-identical text: True
+demo --json sha256 clone: dbed3364990a9e2b6cd2fa1ecab6739869a917448b993258e82efacb156a3852
+demo --json sha256 other: dbed3364990a9e2b6cd2fa1ecab6739869a917448b993258e82efacb156a3852
+expected json sha256: dbed3364990a9e2b6cd2fa1ecab6739869a917448b993258e82efacb156a3852
+json matches expected: True
+json identical across dirs: True

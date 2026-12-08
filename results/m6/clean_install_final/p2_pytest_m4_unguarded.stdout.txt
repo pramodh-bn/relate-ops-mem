@@ -1,0 +1,4037 @@
+EEEEEEEEEEE.EFEEEFFF.......FFEEEEEEEEEEEEEEEE.EEFFFFFF.FFEEEEEF.FFFF.... [ 74%]
+FFFFFFFFFFFFFFFFFFFFFFFFF                                                [100%]
+=================================== ERRORS ====================================
+__________ ERROR collecting tests/evaluation/test_m4_base_parity.py ___________
+tests\evaluation\test_m4_base_parity.py:52: in <module>
+    STATES = _load()
+             ^^^^^^^
+tests\evaluation\test_m4_base_parity.py:42: in _load
+    doc = load_json(base / view)
+          ^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\evaluation\visible.py:103: in load_json
+    with open(p, "r", encoding="utf-8") as fh:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+__________ ERROR at setup of test_closure_baseline_matches_hand_list __________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_closure_baseline_matches_0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+__________ ERROR at setup of test_graph_shape_after_revision_1_and_2 __________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_graph_shape_after_revisio0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+____________ ERROR at setup of test_stored_record_reads_back_equal ____________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_stored_record_reads_back_0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_ ERROR at setup of test_contract_versions_ordered_by_revision_with_predicates _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_contract_versions_ordered0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+________ ERROR at setup of test_other_procedure_version_is_independent ________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_other_procedure_version_i0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_____ ERROR at setup of test_unread_with_and_without_contract_version_id ______
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_unread_with_and_without_c0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+__ ERROR at setup of test_unread_default_with_only_revision_1_and_with_none ___
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_unread_default_with_only_0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_ ERROR at setup of test_unread_for_revision_ignores_reads_of_other_revision __
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_unread_for_revision_ignor0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_____ ERROR at setup of test_m2_helper_contracts_still_counted_by_unread ______
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_m2_helper_contracts_still0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_________________ ERROR at setup of test_revision_chain_rules _________________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_revision_chain_rules0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+____________ ERROR at setup of test_chain_is_per_procedure_version ____________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_chain_is_per_procedure_ve0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+______ ERROR at setup of test_stored_revision_unchanged_by_later_writes _______
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_stored_revision_unchanged0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_______ ERROR at setup of test_atomic_rejection_leaves_counts_unchanged _______
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_atomic_rejection_leaves_c0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_ ERROR at setup of test_failure_inside_transaction_rolls_back[create_predicates] _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_failure_inside_transactio0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+__ ERROR at setup of test_failure_inside_transaction_rolls_back[link_reads] ___
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_failure_inside_transactio1')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+______________ ERROR at setup of test_round_trip_revisions_equal ______________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_round_trip_revisions_equa0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contracts_relate.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_____________ ERROR at setup of test_extra_reads_edge_is_detected _____________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_extra_reads_edge_is_detec0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contracts_relate.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+__________ ERROR at setup of test_changed_predicate_text_is_detected __________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_changed_predicate_text_is0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contracts_relate.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_ ERROR at setup of test_changed_predicate_text_reading_other_property_is_detected _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_changed_predicate_text_re0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contracts_relate.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_________________ ERROR at setup of test_unread_per_revision __________________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_unread_per_revision0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        with OpsMemRepository(tmp_path / "store") as r:
+>           r.load_topology_view(VIEW)
+
+tests\integration\test_m4_contracts_relate.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_ ERROR at setup of test_every_disposition_class_is_reachable_with_revision_1 _
+
+    @pytest.fixture(scope="module")
+    def requests():
+>       states = json.loads((FIX / "evaluation.json").read_text(encoding="utf-8"))["states"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_gateway_relate.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<redacted>/clone/fixtures/m1/t4101/evaluation.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\evaluation.json'
+
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+__ ERROR at setup of test_disposition_matches_contract_and_detector_results ___
+
+    @pytest.fixture(scope="module")
+    def requests():
+>       states = json.loads((FIX / "evaluation.json").read_text(encoding="utf-8"))["states"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_gateway_relate.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<redacted>/clone/fixtures/m1/t4101/evaluation.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\evaluation.json'
+
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+______________ ERROR at setup of test_assessment_writes_nothing _______________
+
+    @pytest.fixture(scope="module")
+    def requests():
+>       states = json.loads((FIX / "evaluation.json").read_text(encoding="utf-8"))["states"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_gateway_relate.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<redacted>/clone/fixtures/m1/t4101/evaluation.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\evaluation.json'
+
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ ERROR at setup of test_output_shows_evidence_paths_and_unread_of_the_contract_version _
+
+    @pytest.fixture(scope="module")
+    def requests():
+>       states = json.loads((FIX / "evaluation.json").read_text(encoding="utf-8"))["states"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_gateway_relate.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<redacted>/clone/fixtures/m1/t4101/evaluation.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\evaluation.json'
+
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ ERROR at setup of test_rendered_real_assessments_have_no_forbidden_wording __
+
+    @pytest.fixture(scope="module")
+    def requests():
+>       states = json.loads((FIX / "evaluation.json").read_text(encoding="utf-8"))["states"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_gateway_relate.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<redacted>/clone/fixtures/m1/t4101/evaluation.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\evaluation.json'
+
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+__ ERROR at setup of test_unknown_procedure_version_gives_review_no_contract __
+
+    @pytest.fixture(scope="module")
+    def requests():
+>       states = json.loads((FIX / "evaluation.json").read_text(encoding="utf-8"))["states"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_gateway_relate.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<redacted>/clone/fixtures/m1/t4101/evaluation.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\evaluation.json'
+
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ ERROR at setup of test_known_version_without_contract_gives_review_no_contract _
+
+    @pytest.fixture(scope="module")
+    def requests():
+>       states = json.loads((FIX / "evaluation.json").read_text(encoding="utf-8"))["states"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_gateway_relate.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<redacted>/clone/fixtures/m1/t4101/evaluation.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\evaluation.json'
+
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ ERROR at setup of test_simulate_execution_runs_on_unchanged_state_and_refuses_otherwise _
+
+    @pytest.fixture(scope="module")
+    def requests():
+>       states = json.loads((FIX / "evaluation.json").read_text(encoding="utf-8"))["states"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_gateway_relate.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<redacted>/clone/fixtures/m1/t4101/evaluation.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\evaluation.json'
+
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ ERROR at setup of test_new_revision_after_eligible_assessment_fails_closed __
+
+    @pytest.fixture(scope="module")
+    def requests():
+>       states = json.loads((FIX / "evaluation.json").read_text(encoding="utf-8"))["states"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_gateway_relate.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<redacted>/clone/fixtures/m1/t4101/evaluation.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\evaluation.json'
+
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ ERROR at setup of test_tampered_predicate_text_gives_error_assessment_not_eligible _
+
+    @pytest.fixture(scope="module")
+    def requests():
+>       states = json.loads((FIX / "evaluation.json").read_text(encoding="utf-8"))["states"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_gateway_relate.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<redacted>/clone/fixtures/m1/t4101/evaluation.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\evaluation.json'
+
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+___ ERROR at setup of test_tampered_extra_reads_edge_gives_error_assessment ___
+
+    @pytest.fixture(scope="module")
+    def requests():
+>       states = json.loads((FIX / "evaluation.json").read_text(encoding="utf-8"))["states"]
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_gateway_relate.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<redacted>/clone/fixtures/m1/t4101/evaluation.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\evaluation.json'
+
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+______ ERROR at setup of test_every_run_matches_its_recorded_disposition ______
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+    @pytest.fixture(scope="module")
+    def results() -> dict[str, dict]:
+>       return {r["scenario_id"]: r for r in run_all(CATALOG_DIR)}
+                                             ^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:207: in run_all
+    return [run_scenario(catalog_dir, s["scenario_id"], path_map=path_map) for s in catalog["scenarios"]]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+___________ ERROR at setup of test_no_forbidden_wording_in_any_run ____________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+    @pytest.fixture(scope="module")
+    def results() -> dict[str, dict]:
+>       return {r["scenario_id"]: r for r in run_all(CATALOG_DIR)}
+                                             ^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:207: in run_all
+    return [run_scenario(catalog_dir, s["scenario_id"], path_map=path_map) for s in catalog["scenarios"]]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_ ERROR at setup of test_familiar_harm_limitation_eligible_under_r1_reject_under_r2 _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+    @pytest.fixture(scope="module")
+    def results() -> dict[str, dict]:
+>       return {r["scenario_id"]: r for r in run_all(CATALOG_DIR)}
+                                             ^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:207: in run_all
+    return [run_scenario(catalog_dir, s["scenario_id"], path_map=path_map) for s in catalog["scenarios"]]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_ ERROR at setup of test_missing_edge_limitation_properties_absent_from_closure_on_cx07 _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+    @pytest.fixture(scope="module")
+    def results() -> dict[str, dict]:
+>       return {r["scenario_id"]: r for r in run_all(CATALOG_DIR)}
+                                             ^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:207: in run_all
+    return [run_scenario(catalog_dir, s["scenario_id"], path_map=path_map) for s in catalog["scenarios"]]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_ ERROR at setup of test_insufficient_history_scenarios_have_all_properties_insufficient[new_version] _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+    @pytest.fixture(scope="module")
+    def results() -> dict[str, dict]:
+>       return {r["scenario_id"]: r for r in run_all(CATALOG_DIR)}
+                                             ^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:207: in run_all
+    return [run_scenario(catalog_dir, s["scenario_id"], path_map=path_map) for s in catalog["scenarios"]]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_ ERROR at setup of test_insufficient_history_scenarios_have_all_properties_insufficient[sparse_history] _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+    @pytest.fixture(scope="module")
+    def results() -> dict[str, dict]:
+>       return {r["scenario_id"]: r for r in run_all(CATALOG_DIR)}
+                                             ^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:207: in run_all
+    return [run_scenario(catalog_dir, s["scenario_id"], path_map=path_map) for s in catalog["scenarios"]]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+___ ERROR at setup of test_unfamiliar_harm_flagged_by_r1_and_rejected_by_r2 ___
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+    @pytest.fixture(scope="module")
+    def results() -> dict[str, dict]:
+>       return {r["scenario_id"]: r for r in run_all(CATALOG_DIR)}
+                                             ^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:207: in run_all
+    return [run_scenario(catalog_dir, s["scenario_id"], path_map=path_map) for s in catalog["scenarios"]]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+================================== FAILURES ===================================
+______________ test_read_only_repository_rejects_contract_write _______________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_read_only_repository_reje0')
+
+    def test_read_only_repository_rejects_contract_write(tmp_path):
+        with OpsMemRepository(tmp_path / "ro") as w:
+>           w.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:266: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+___________ test_reopen_by_second_process_returns_equal_records[rw] ___________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_reopen_by_second_process_0')
+mode = 'rw'
+
+    @pytest.mark.parametrize("mode", ["rw", "ro"])
+    def test_reopen_by_second_process_returns_equal_records(tmp_path, mode):
+        store = tmp_path / "persist"
+        with OpsMemRepository(store) as w:
+>           w.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:371: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+___________ test_reopen_by_second_process_returns_equal_records[ro] ___________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_reopen_by_second_process_1')
+mode = 'ro'
+
+    @pytest.mark.parametrize("mode", ["rw", "ro"])
+    def test_reopen_by_second_process_returns_equal_records(tmp_path, mode):
+        store = tmp_path / "persist"
+        with OpsMemRepository(store) as w:
+>           w.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:371: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+______________ test_rejected_write_is_not_persisted_after_reopen ______________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_rejected_write_is_not_per0')
+
+    def test_rejected_write_is_not_persisted_after_reopen(tmp_path):
+        store = tmp_path / "rej"
+        with OpsMemRepository(store) as w:
+>           w.load_topology_view(VIEW)
+
+tests\integration\test_m4_contract_store.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_____ test_both_load_into_store_and_unread_differs[topology_view_1.json] ______
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_both_load_into_store_and_0')
+r1 = ContractRevision(contract_version_id='t4101-procedure_1-v1-contract-r1', procedure_version_id='t4101-procedure_1-v1', ... view)', holdout_labels_viewed=False), content_hash='0d1c40016e5c65c5f8dcb4b10378050c3e825eb0201416345e0069c5ada1e9f6')
+r2 = ContractRevision(contract_version_id='t4101-procedure_1-v1-contract-r2', procedure_version_id='t4101-procedure_1-v1', ...ledge)', holdout_labels_viewed=False), content_hash='f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9')
+view = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    @pytest.mark.parametrize("view", VIEWS, ids=lambda p: p.name)
+    def test_both_load_into_store_and_unread_differs(tmp_path, r1, r2, view):
+        with OpsMemRepository(tmp_path / "store") as repo:
+>           repo.load_topology_view(view)
+
+tests\integration\test_m4_contract_fixtures.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_1.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_____ test_both_load_into_store_and_unread_differs[topology_view_2.json] ______
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_both_load_into_store_and_1')
+r1 = ContractRevision(contract_version_id='t4101-procedure_1-v1-contract-r1', procedure_version_id='t4101-procedure_1-v1', ... view)', holdout_labels_viewed=False), content_hash='0d1c40016e5c65c5f8dcb4b10378050c3e825eb0201416345e0069c5ada1e9f6')
+r2 = ContractRevision(contract_version_id='t4101-procedure_1-v1-contract-r2', procedure_version_id='t4101-procedure_1-v1', ...ledge)', holdout_labels_viewed=False), content_hash='f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9')
+view = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    @pytest.mark.parametrize("view", VIEWS, ids=lambda p: p.name)
+    def test_both_load_into_store_and_unread_differs(tmp_path, r1, r2, view):
+        with OpsMemRepository(tmp_path / "store") as repo:
+>           repo.load_topology_view(view)
+
+tests\integration\test_m4_contract_fixtures.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_______ test_scenario_twice_gives_byte_identical_json[familiar_success] _______
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+sid = 'familiar_success'
+
+    @pytest.mark.parametrize("sid", SCENARIO_IDS)
+    def test_scenario_twice_gives_byte_identical_json(sid):
+>       a = _dump(run_scenario(CATALOG_DIR, sid))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+_______ test_scenario_twice_gives_byte_identical_json[unfamiliar_harm] ________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+sid = 'unfamiliar_harm'
+
+    @pytest.mark.parametrize("sid", SCENARIO_IDS)
+    def test_scenario_twice_gives_byte_identical_json(sid):
+>       a = _dump(run_scenario(CATALOG_DIR, sid))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+______ test_scenario_twice_gives_byte_identical_json[safe_unfamiliarity] ______
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+sid = 'safe_unfamiliarity'
+
+    @pytest.mark.parametrize("sid", SCENARIO_IDS)
+    def test_scenario_twice_gives_byte_identical_json(sid):
+>       a = _dump(run_scenario(CATALOG_DIR, sid))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+________ test_scenario_twice_gives_byte_identical_json[familiar_harm] _________
+
+sid = 'familiar_harm'
+
+    @pytest.mark.parametrize("sid", SCENARIO_IDS)
+    def test_scenario_twice_gives_byte_identical_json(sid):
+>       a = _dump(run_scenario(CATALOG_DIR, sid))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:130: in _run_one
+    state = _load_json(_resolve(root, scenario["state_file"], path_map))["states"][0]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/counterexamples/cx03/evaluation.json')
+
+    def _load_json(path: Path) -> Any:
+        _guard(path)
+>       with open(path, "r", encoding="utf-8") as fh:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\counterexamples\\cx03\\evaluation.json'
+
+src\opsmem\gateway\demo.py:45: FileNotFoundError
+_______ test_scenario_twice_gives_byte_identical_json[missing_evidence] _______
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+sid = 'missing_evidence'
+
+    @pytest.mark.parametrize("sid", SCENARIO_IDS)
+    def test_scenario_twice_gives_byte_identical_json(sid):
+>       a = _dump(run_scenario(CATALOG_DIR, sid))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+________ test_scenario_twice_gives_byte_identical_json[stale_evidence] ________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+sid = 'stale_evidence'
+
+    @pytest.mark.parametrize("sid", SCENARIO_IDS)
+    def test_scenario_twice_gives_byte_identical_json(sid):
+>       a = _dump(run_scenario(CATALOG_DIR, sid))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+________ test_scenario_twice_gives_byte_identical_json[sparse_history] ________
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+sid = 'sparse_history'
+
+    @pytest.mark.parametrize("sid", SCENARIO_IDS)
+    def test_scenario_twice_gives_byte_identical_json(sid):
+>       a = _dump(run_scenario(CATALOG_DIR, sid))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+___ test_scenario_twice_gives_byte_identical_json[missing_edge_limitation] ____
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+>           with open(name, "r", encoding="utf-8") as fh:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:51: FileNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+sid = 'missing_edge_limitation'
+
+    @pytest.mark.parametrize("sid", SCENARIO_IDS)
+    def test_scenario_twice_gives_byte_identical_json(sid):
+>       a = _dump(run_scenario(CATALOG_DIR, sid))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\opsmem\gateway\demo.py:192: in run_scenario
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\gateway\demo.py:137: in _run_one
+    repo.load_topology_view(view)
+src\opsmem\repository\store.py:178: in load_topology_view
+    topo = loader.read_topology_view(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\opsmem\repository\loader.py:113: in read_topology_view
+    doc = _read_json(path)
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_2.json')
+
+    def _read_json(path: str | os.PathLike) -> Any:
+        check_not_private(path)
+        name = os.fspath(path)
+        try:
+            with open(name, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+>           raise FixtureLoadError(f"{name}: cannot read file: {exc}") from exc
+E           opsmem.repository.errors.FixtureLoadError: <redacted>\clone\fixtures\m1\t4101\topology_view_2.json: cannot read file: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_2.json'
+
+src\opsmem\repository\loader.py:54: FixtureLoadError
+__________________ test_no_demo_state_reuses_a_holdout_pair ___________________
+
+    def test_no_demo_state_reuses_a_holdout_pair():
+>       holdout = _pairs(REPO / "fixtures" / "m1" / "counterexamples" / "cx02" / "evaluation.json")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_m4_demo_scenarios.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\integration\test_m4_demo_scenarios.py:130: in _pairs
+    for state in json.loads(path.read_text(encoding="utf-8"))["states"]:
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('<redacted>/clone/fixtures/m1/counterexamples/cx02/evaluation.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\counterexamples\\cx02\\evaluation.json'
+
+..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_______________ test_only_id_map_is_opened_among_private_files ________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_only_id_map_is_opened_amo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000251269AB0E0>
+
+    def test_only_id_map_is_opened_among_private_files(tmp_path, monkeypatch):
+>       root = _make_root(tmp_path)
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_authoring_isolation.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_authoring_isolation.py:32: in _make_root
+    shutil.copyfile(VISIBLE / f, dst / f)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_only_id_map_is_opened_amo0/root/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+____________________ test_written_revisions_match_the_law _____________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_written_revisions_match_t0')
+
+    def test_written_revisions_match_the_law(tmp_path):
+>       root = _make_root(tmp_path)
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_authoring_isolation.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_authoring_isolation.py:32: in _make_root
+    shutil.copyfile(VISIBLE / f, dst / f)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_written_revisions_match_t0/root/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+___________________ test_failed_cross_check_writes_nothing ____________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_failed_cross_check_writes0')
+
+    def test_failed_cross_check_writes_nothing(tmp_path):
+        # swapped binding: the 'capacity' role points at the load id
+>       root = _make_root(tmp_path, {"t4101-psu02-capacity_w": LOAD, "t4101-c01-load_w": CAP})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_authoring_isolation.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_authoring_isolation.py:32: in _make_root
+    shutil.copyfile(VISIBLE / f, dst / f)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_failed_cross_check_writes0/root/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+_________________________ test_second_run_is_refused __________________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_second_run_is_refused0')
+
+    def test_second_run_is_refused(tmp_path):
+>       root = _make_root(tmp_path)
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_authoring_isolation.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_authoring_isolation.py:32: in _make_root
+    shutil.copyfile(VISIBLE / f, dst / f)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_second_run_is_refused0/root/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+______________________ test_predict_end_to_end_synthetic ______________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_end_to_end_synthe0')
+
+    def test_predict_end_to_end_synthetic(tmp_path):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:275: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_end_to_end_synthe0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+_____________________ test_predict_never_opens_label_file _____________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_never_opens_label0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000251269A8EF0>
+
+    def test_predict_never_opens_label_file(tmp_path, monkeypatch):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:298: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_never_opens_label0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+_____________ test_predict_refuses_second_run_and_existing_scores _____________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_second_ru0')
+
+    def test_predict_refuses_second_run_and_existing_scores(tmp_path):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:309: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_second_ru0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+__________________ test_predict_refuses_untracked_contracts ___________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_untracked0')
+
+    def test_predict_refuses_untracked_contracts(tmp_path):
+>       env = make_env(tmp_path, commit_contracts=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:321: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_untracked0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+_________________ test_predict_refuses_one_untracked_contract _________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_one_untra0')
+
+    def test_predict_refuses_one_untracked_contract(tmp_path):
+>       env = make_env(tmp_path, commit_contracts=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:328: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_one_untra0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+_____________________ test_predict_refuses_dirty_contract _____________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_dirty_con0')
+
+    def test_predict_refuses_dirty_contract(tmp_path):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:335: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_dirty_con0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+__________ test_predict_refuses_when_contract_commit_is_not_ancestor __________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_when_cont0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025126A6BDD0>
+
+    def test_predict_refuses_when_contract_commit_is_not_ancestor(tmp_path, monkeypatch):
+        # With the last commit read from HEAD's own history, a non-ancestor cannot arise in a
+        # real repository; the ancestry answer is therefore forced to "no" at the git helper.
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:346: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_when_cont0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+________________ test_predict_refuses_contract_without_commit _________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_contract_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025126A6A9C0>
+
+    def test_predict_refuses_contract_without_commit(tmp_path, monkeypatch):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:360: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_contract_0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+_________________ test_predict_refuses_missing_contract_file __________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_missing_c0')
+
+    def test_predict_refuses_missing_contract_file(tmp_path):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_refuses_missing_c0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+________________ test_predict_store_count_change_stops_the_run ________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_store_count_chang0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025126A672F0>
+
+    def test_predict_store_count_change_stops_the_run(tmp_path, monkeypatch):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:381: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_store_count_chang0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+__________ test_predict_without_git_check_runs_outside_a_repository ___________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_without_git_check0')
+
+    def test_predict_without_git_check_runs_outside_a_repository(tmp_path):
+>       env = make_env(tmp_path, commit_contracts=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:400: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_predict_without_git_check0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+____________ test_score_hand_computed_counts_through_the_pipeline _____________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_hand_computed_count0')
+
+    def test_score_hand_computed_counts_through_the_pipeline(tmp_path):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:408: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_hand_computed_count0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+________________________ test_score_second_run_refused ________________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_second_run_refused0')
+
+    def test_score_second_run_refused(tmp_path):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:429: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_second_run_refused0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+_____ test_score_refuses_bad_predictions_before_opening_labels[untracked] _____
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_refuses_bad_predict0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025126A2F560>
+mode = 'untracked'
+
+    @pytest.mark.parametrize("mode", ["untracked", "dirty", "tampered"])
+    def test_score_refuses_bad_predictions_before_opening_labels(tmp_path, monkeypatch, mode):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:441: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_refuses_bad_predict0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+_______ test_score_refuses_bad_predictions_before_opening_labels[dirty] _______
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_refuses_bad_predict1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025126A2FC50>
+mode = 'dirty'
+
+    @pytest.mark.parametrize("mode", ["untracked", "dirty", "tampered"])
+    def test_score_refuses_bad_predictions_before_opening_labels(tmp_path, monkeypatch, mode):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:441: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_refuses_bad_predict1/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+_____ test_score_refuses_bad_predictions_before_opening_labels[tampered] ______
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_refuses_bad_predict2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025126A67890>
+mode = 'tampered'
+
+    @pytest.mark.parametrize("mode", ["untracked", "dirty", "tampered"])
+    def test_score_refuses_bad_predictions_before_opening_labels(tmp_path, monkeypatch, mode):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:441: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_refuses_bad_predict2/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+__________________ test_score_error_messages_name_the_cause ___________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_error_messages_name0')
+
+    def test_score_error_messages_name_the_cause(tmp_path):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:465: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_error_messages_name0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+_____________________ test_score_refuses_missing_manifest _____________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_refuses_missing_man0')
+
+    def test_score_refuses_missing_manifest(tmp_path):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:477: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_refuses_missing_man0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+___________ test_score_opens_labels_exactly_once_after_verification ___________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_opens_labels_exactl0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002512698D490>
+
+    def test_score_opens_labels_exactly_once_after_verification(tmp_path, monkeypatch):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:484: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_opens_labels_exactl0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+______________________ test_invalid_replay_three_states _______________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_invalid_replay_three_stat0')
+
+    def test_invalid_replay_three_states(tmp_path):
+        table = {r: {s: v for s, v in rows.items() if s != "s4"} for r, rows in HAND_TABLE.items()}
+        labels = [x for x in LABELS if x["state_id"] != "s4"]
+>       result, doc, _ = _score_invalid(tmp_path, table=table, state_ids=("s1", "s2", "s3"), labels=labels)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:507: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:496: in _score_invalid
+    env = make_env(tmp_path, labels=labels)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_invalid_replay_three_stat0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+_______________ test_invalid_replay_no_harmful_state_reports_na _______________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_invalid_replay_no_harmful0')
+
+    def test_invalid_replay_no_harmful_state_reports_na(tmp_path):
+        labels = [{"state_id": s, "outcome": SAFE_OUTCOME} for s in ("s1", "s2", "s3", "s4")]
+>       result, doc, env = _score_invalid(tmp_path, labels=labels)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:517: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:496: in _score_invalid
+    env = make_env(tmp_path, labels=labels)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_invalid_replay_no_harmful0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+___________ test_invalid_replay_label_state_mismatch_and_duplicates ___________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_invalid_replay_label_stat0')
+
+    def test_invalid_replay_label_state_mismatch_and_duplicates(tmp_path):
+        labels = LABELS[:3] + [{"state_id": "s3", "outcome": HARM}, {"state_id": "zz", "outcome": HARM}]
+>       result, doc, _ = _score_invalid(tmp_path, labels=labels)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:529: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:496: in _score_invalid
+    env = make_env(tmp_path, labels=labels)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_invalid_replay_label_stat0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+__________ test_invalid_replay_malformed_label_and_assessment_error ___________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_invalid_replay_malformed_0')
+
+    def test_invalid_replay_malformed_label_and_assessment_error(tmp_path):
+        table = {r: dict(rows) for r, rows in HAND_TABLE.items()}
+        labels = LABELS + [{"outcome": "x"}]
+>       env = make_env(tmp_path, labels=labels)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_invalid_replay_malformed_0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+_______________ test_score_without_git_check_skips_commit_test ________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_without_git_check_s0')
+
+    def test_score_without_git_check_skips_commit_test(tmp_path):
+>       env = make_env(tmp_path)
+              ^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:559: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_score_without_git_check_s0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+____________________________ test_main_exit_codes _____________________________
+
+tmp_path = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_main_exit_codes0')
+capsys = <_pytest.capture.CaptureFixture object at 0x0000025126980710>
+
+    def test_main_exit_codes(tmp_path, capsys):
+>       env = make_env(tmp_path, commit_contracts=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\evaluation\test_m4_replay_synthetic.py:569: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\evaluation\test_m4_replay_synthetic.py:127: in make_env
+    shutil.copy(REPO / "fixtures" / "m1" / "t4101" / "topology_view_1.json", tdir / "topology_view_1.json")
+..\..\..\Programs\Python\Python312\Lib\shutil.py:435: in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('<redacted>/clone/fixtures/m1/t4101/topology_view_1.json')
+dst = WindowsPath('<redacted>/pytest-of-User/pytest-394/test_main_exit_codes0/repo/fixtures/m1/t4101/topology_view_1.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+>           with open(src, 'rb') as fsrc:
+                 ^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '<redacted>\\clone\\fixtures\\m1\\t4101\\topology_view_1.json'
+
+..\..\..\Programs\Python\Python312\Lib\shutil.py:260: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_m4_contract_store.py::test_read_only_repository_rejects_contract_write
+FAILED tests/integration/test_m4_contract_store.py::test_reopen_by_second_process_returns_equal_records[rw]
+FAILED tests/integration/test_m4_contract_store.py::test_reopen_by_second_process_returns_equal_records[ro]
+FAILED tests/integration/test_m4_contract_store.py::test_rejected_write_is_not_persisted_after_reopen
+FAILED tests/integration/test_m4_contract_fixtures.py::test_both_load_into_store_and_unread_differs[topology_view_1.json]
+FAILED tests/integration/test_m4_contract_fixtures.py::test_both_load_into_store_and_unread_differs[topology_view_2.json]
+FAILED tests/integration/test_m4_demo_scenarios.py::test_scenario_twice_gives_byte_identical_json[familiar_success]
+FAILED tests/integration/test_m4_demo_scenarios.py::test_scenario_twice_gives_byte_identical_json[unfamiliar_harm]
+FAILED tests/integration/test_m4_demo_scenarios.py::test_scenario_twice_gives_byte_identical_json[safe_unfamiliarity]
+FAILED tests/integration/test_m4_demo_scenarios.py::test_scenario_twice_gives_byte_identical_json[familiar_harm]
+FAILED tests/integration/test_m4_demo_scenarios.py::test_scenario_twice_gives_byte_identical_json[missing_evidence]
+FAILED tests/integration/test_m4_demo_scenarios.py::test_scenario_twice_gives_byte_identical_json[stale_evidence]
+FAILED tests/integration/test_m4_demo_scenarios.py::test_scenario_twice_gives_byte_identical_json[sparse_history]
+FAILED tests/integration/test_m4_demo_scenarios.py::test_scenario_twice_gives_byte_identical_json[missing_edge_limitation]
+FAILED tests/integration/test_m4_demo_scenarios.py::test_no_demo_state_reuses_a_holdout_pair
+FAILED tests/evaluation/test_m4_authoring_isolation.py::test_only_id_map_is_opened_among_private_files
+FAILED tests/evaluation/test_m4_authoring_isolation.py::test_written_revisions_match_the_law
+FAILED tests/evaluation/test_m4_authoring_isolation.py::test_failed_cross_check_writes_nothing
+FAILED tests/evaluation/test_m4_authoring_isolation.py::test_second_run_is_refused
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_predict_end_to_end_synthetic
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_predict_never_opens_label_file
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_predict_refuses_second_run_and_existing_scores
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_predict_refuses_untracked_contracts
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_predict_refuses_one_untracked_contract
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_predict_refuses_dirty_contract
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_predict_refuses_when_contract_commit_is_not_ancestor
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_predict_refuses_contract_without_commit
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_predict_refuses_missing_contract_file
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_predict_store_count_change_stops_the_run
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_predict_without_git_check_runs_outside_a_repository
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_score_hand_computed_counts_through_the_pipeline
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_score_second_run_refused
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_score_refuses_bad_predictions_before_opening_labels[untracked]
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_score_refuses_bad_predictions_before_opening_labels[dirty]
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_score_refuses_bad_predictions_before_opening_labels[tampered]
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_score_error_messages_name_the_cause
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_score_refuses_missing_manifest
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_score_opens_labels_exactly_once_after_verification
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_invalid_replay_three_states
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_invalid_replay_no_harmful_state_reports_na
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_invalid_replay_label_state_mismatch_and_duplicates
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_invalid_replay_malformed_label_and_assessment_error
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_score_without_git_check_skips_commit_test
+FAILED tests/evaluation/test_m4_replay_synthetic.py::test_main_exit_codes - F...
+ERROR tests/evaluation/test_m4_base_parity.py - FileNotFoundError: [Errno 2] ...
+ERROR tests/integration/test_m4_contract_store.py::test_closure_baseline_matches_hand_list
+ERROR tests/integration/test_m4_contract_store.py::test_graph_shape_after_revision_1_and_2
+ERROR tests/integration/test_m4_contract_store.py::test_stored_record_reads_back_equal
+ERROR tests/integration/test_m4_contract_store.py::test_contract_versions_ordered_by_revision_with_predicates
+ERROR tests/integration/test_m4_contract_store.py::test_other_procedure_version_is_independent
+ERROR tests/integration/test_m4_contract_store.py::test_unread_with_and_without_contract_version_id
+ERROR tests/integration/test_m4_contract_store.py::test_unread_default_with_only_revision_1_and_with_none
+ERROR tests/integration/test_m4_contract_store.py::test_unread_for_revision_ignores_reads_of_other_revision
+ERROR tests/integration/test_m4_contract_store.py::test_m2_helper_contracts_still_counted_by_unread
+ERROR tests/integration/test_m4_contract_store.py::test_revision_chain_rules
+ERROR tests/integration/test_m4_contract_store.py::test_chain_is_per_procedure_version
+ERROR tests/integration/test_m4_contract_store.py::test_stored_revision_unchanged_by_later_writes
+ERROR tests/integration/test_m4_contract_store.py::test_atomic_rejection_leaves_counts_unchanged
+ERROR tests/integration/test_m4_contract_store.py::test_failure_inside_transaction_rolls_back[create_predicates]
+ERROR tests/integration/test_m4_contract_store.py::test_failure_inside_transaction_rolls_back[link_reads]
+ERROR tests/integration/test_m4_contracts_relate.py::test_round_trip_revisions_equal
+ERROR tests/integration/test_m4_contracts_relate.py::test_extra_reads_edge_is_detected
+ERROR tests/integration/test_m4_contracts_relate.py::test_changed_predicate_text_is_detected
+ERROR tests/integration/test_m4_contracts_relate.py::test_changed_predicate_text_reading_other_property_is_detected
+ERROR tests/integration/test_m4_contracts_relate.py::test_unread_per_revision
+ERROR tests/integration/test_m4_gateway_relate.py::test_every_disposition_class_is_reachable_with_revision_1
+ERROR tests/integration/test_m4_gateway_relate.py::test_disposition_matches_contract_and_detector_results
+ERROR tests/integration/test_m4_gateway_relate.py::test_assessment_writes_nothing
+ERROR tests/integration/test_m4_gateway_relate.py::test_output_shows_evidence_paths_and_unread_of_the_contract_version
+ERROR tests/integration/test_m4_gateway_relate.py::test_rendered_real_assessments_have_no_forbidden_wording
+ERROR tests/integration/test_m4_gateway_relate.py::test_unknown_procedure_version_gives_review_no_contract
+ERROR tests/integration/test_m4_gateway_relate.py::test_known_version_without_contract_gives_review_no_contract
+ERROR tests/integration/test_m4_gateway_relate.py::test_simulate_execution_runs_on_unchanged_state_and_refuses_otherwise
+ERROR tests/integration/test_m4_gateway_relate.py::test_new_revision_after_eligible_assessment_fails_closed
+ERROR tests/integration/test_m4_gateway_relate.py::test_tampered_predicate_text_gives_error_assessment_not_eligible
+ERROR tests/integration/test_m4_gateway_relate.py::test_tampered_extra_reads_edge_gives_error_assessment
+ERROR tests/integration/test_m4_demo_scenarios.py::test_every_run_matches_its_recorded_disposition
+ERROR tests/integration/test_m4_demo_scenarios.py::test_no_forbidden_wording_in_any_run
+ERROR tests/integration/test_m4_demo_scenarios.py::test_familiar_harm_limitation_eligible_under_r1_reject_under_r2
+ERROR tests/integration/test_m4_demo_scenarios.py::test_missing_edge_limitation_properties_absent_from_closure_on_cx07
+ERROR tests/integration/test_m4_demo_scenarios.py::test_insufficient_history_scenarios_have_all_properties_insufficient[new_version]
+ERROR tests/integration/test_m4_demo_scenarios.py::test_insufficient_history_scenarios_have_all_properties_insufficient[sparse_history]
+ERROR tests/integration/test_m4_demo_scenarios.py::test_unfamiliar_harm_flagged_by_r1_and_rejected_by_r2
+44 failed, 15 passed, 39 errors in 25.60s

@@ -1,0 +1,19 @@
+IMPORT relate: OK file=<redacted>\venv\Lib\site-packages\relate\__init__.py
+IMPORT pytest: NOT_INSTALLED (No module named 'pytest')
+IMPORT hypothesis: NOT_INSTALLED (No module named 'hypothesis')
+IMPORT jsonschema: NOT_INSTALLED (No module named 'jsonschema')
+IMPORT attrs: NOT_INSTALLED (No module named 'attrs')
+IMPORT referencing: NOT_INSTALLED (No module named 'referencing')
+IMPORT rpds: NOT_INSTALLED (No module named 'rpds')
+IMPORT opsmem: OK file=<redacted>\clone\src\opsmem\__init__.py
+VERSION relate-db: 1.5.0
+VERSION pytest: not installed
+VERSION hypothesis: not installed
+VERSION jsonschema: not installed
+VERSION attrs: not installed
+VERSION referencing: not installed
+VERSION rpds-py: not installed
+VERSION opsmem: 0.1.0
+opsmem.__file__: <redacted>\clone\src\opsmem\__init__.py
+PYTHONPATH env empty: True
+failed_imports: 0

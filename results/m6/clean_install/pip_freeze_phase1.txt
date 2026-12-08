@@ -1,0 +1,2 @@
+-e git+file:///D:/Workspace/relate-ops-mem@9d47f9b83d7edfa351f46cdb113ea1cf95245826#egg=opsmem
+relate-db==1.5.0

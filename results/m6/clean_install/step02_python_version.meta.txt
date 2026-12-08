@@ -1,0 +1,5 @@
+name: step02_python_version
+command: <redacted>\venv\Scripts\python.exe --version
+cwd: <redacted>
+exit_code: 0
+elapsed_s: 0.07

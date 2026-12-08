@@ -1,0 +1,238 @@
+M6 task 2.1: packaging check (editable install in a throwaway venv outside the repository)
+Date: 2026-12-07 (local). Host: <redacted>. Shell: Windows PowerShell 5.1, native Windows.
+Interpreter: py -3.12 (system Python 3.12). Repository branch feature/m6-release, uncommitted pyproject.toml/.gitignore change of task 2.1.
+Redaction: the temporary directory is shown as <redacted>, the repository checkout path as <repo>, user profile paths as <redacted>.
+Each step ran in a child powershell (-NoProfile -File run.ps1 / run2.ps1) with PYTHONPATH removed from the environment.
+Lines "System.Management.Automation.RemoteException" are PowerShell's rendering of blank stderr lines from pip; kept as raw output.
+
+Step 0: py -3.12 -m venv <redacted>\v
+exit code: 0   elapsed: about 70 s (ensurepip installs pip 25.0.1). An earlier attempt in another temp directory was
+abandoned while ensurepip was still running (the agent shell returned early); that directory's processes were stopped
+and the directory deleted before this run. No output from that attempt is used.
+
+==== Run 1 (steps.log): pip install -e . --no-deps, then the checks ====
+
+$ <tmp>\v\Scripts\python.exe -m pip --version
+pip 25.0.1 from <redacted>\v\Lib\site-packages\pip (python 3.12)
+
+
+exit code: 0   elapsed: 0.7 s
+
+$ (cwd <repo>) <tmp>\v\Scripts\python.exe -m pip install -e . --no-deps
+Obtaining file:///<repo>
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: opsmem
+  Building editable for opsmem (pyproject.toml): started
+  Building editable for opsmem (pyproject.toml): finished with status 'done'
+  Created wheel for opsmem: filename=opsmem-0.1.0-0.editable-py3-none-any.whl size=3179 sha256=bae5991f94ba2cd7913f2db002c394dc29b23e34220460ef3feccd320a327322
+  Stored in directory: <redacted>\pip-ephem-wheel-cache-<redacted>\wheels\13\a4\4a\d4fed66b610e7bc3064cb0c93bb6e095ab7c90775499748b88
+Successfully built opsmem
+Installing collected packages: opsmem
+Successfully installed opsmem-0.1.0
+System.Management.Automation.RemoteException
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: <redacted>\v\Scripts\python.exe -m pip install --upgrade pip
+
+exit code: 0   elapsed: 11.9 s
+
+$ (cwd <tmp>\elsewhere, PYTHONPATH unset) <tmp>\v\Scripts\opsmem.exe --help
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<redacted>\v\Scripts\opsmem.exe\__main__.py", line 4, in <module>
+  File "<repo>\src\opsmem\cli\__init__.py", line 3, in <module>
+    from opsmem.cli.main import main
+  File "<repo>\src\opsmem\cli\main.py", line 14, in <module>
+    from opsmem.cli import cmd_check, cmd_demo, cmd_evaluate, cmd_inspect, cmd_seed
+  File "<repo>\src\opsmem\cli\cmd_check.py", line 9, in <module>
+    from opsmem.cli.common import (
+  File "<repo>\src\opsmem\cli\common.py", line 14, in <module>
+    from opsmem.gateway.render import find_forbidden
+  File "<repo>\src\opsmem\gateway\render.py", line 16, in <module>
+    from opsmem.contracts.evaluate import ContractResult, PredicateResult, PredicateState
+  File "<repo>\src\opsmem\contracts\evaluate.py", line 25, in <module>
+    from opsmem.detector.rules import classify_current
+  File "<repo>\src\opsmem\detector\rules.py", line 23, in <module>
+    from opsmem.repository.records import ClosureEntry, StatsGroup
+  File "<repo>\src\opsmem\repository\__init__.py", line 29, in <module>
+    from opsmem.repository.store import OpsMemRepository  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\src\opsmem\repository\store.py", line 16, in <module>
+    import relate
+ModuleNotFoundError: No module named 'relate'
+
+exit code: 1   elapsed: 0.9 s
+
+$ (cwd <tmp>\elsewhere, PYTHONPATH unset) <tmp>\v\Scripts\python.exe -m opsmem evaluate
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<repo>\src\opsmem\__main__.py", line 3, in <module>
+    from opsmem.cli.main import main
+  File "<repo>\src\opsmem\cli\__init__.py", line 3, in <module>
+    from opsmem.cli.main import main
+  File "<repo>\src\opsmem\cli\main.py", line 14, in <module>
+    from opsmem.cli import cmd_check, cmd_demo, cmd_evaluate, cmd_inspect, cmd_seed
+  File "<repo>\src\opsmem\cli\cmd_check.py", line 9, in <module>
+    from opsmem.cli.common import (
+  File "<repo>\src\opsmem\cli\common.py", line 14, in <module>
+    from opsmem.gateway.render import find_forbidden
+  File "<repo>\src\opsmem\gateway\render.py", line 16, in <module>
+    from opsmem.contracts.evaluate import ContractResult, PredicateResult, PredicateState
+  File "<repo>\src\opsmem\contracts\evaluate.py", line 25, in <module>
+    from opsmem.detector.rules import classify_current
+  File "<repo>\src\opsmem\detector\rules.py", line 23, in <module>
+    from opsmem.repository.records import ClosureEntry, StatsGroup
+  File "<repo>\src\opsmem\repository\__init__.py", line 29, in <module>
+    from opsmem.repository.store import OpsMemRepository  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\src\opsmem\repository\store.py", line 16, in <module>
+    import relate
+ModuleNotFoundError: No module named 'relate'
+
+exit code: 1   elapsed: 0.3 s
+
+$ (cwd <tmp>\elsewhere, PYTHONPATH unset) <tmp>\v\Scripts\python.exe -c "import opsmem; print(opsmem.__file__)"
+<repo>\src\opsmem\__init__.py
+
+exit code: 0   elapsed: 0.1 s
+
+$ (cwd <tmp>\elsewhere) <tmp>\v\Scripts\opsmem.exe demo --nope
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<redacted>\v\Scripts\opsmem.exe\__main__.py", line 4, in <module>
+  File "<repo>\src\opsmem\cli\__init__.py", line 3, in <module>
+    from opsmem.cli.main import main
+  File "<repo>\src\opsmem\cli\main.py", line 14, in <module>
+    from opsmem.cli import cmd_check, cmd_demo, cmd_evaluate, cmd_inspect, cmd_seed
+  File "<repo>\src\opsmem\cli\cmd_check.py", line 9, in <module>
+    from opsmem.cli.common import (
+  File "<repo>\src\opsmem\cli\common.py", line 14, in <module>
+    from opsmem.gateway.render import find_forbidden
+  File "<repo>\src\opsmem\gateway\render.py", line 16, in <module>
+    from opsmem.contracts.evaluate import ContractResult, PredicateResult, PredicateState
+  File "<repo>\src\opsmem\contracts\evaluate.py", line 25, in <module>
+    from opsmem.detector.rules import classify_current
+  File "<repo>\src\opsmem\detector\rules.py", line 23, in <module>
+    from opsmem.repository.records import ClosureEntry, StatsGroup
+  File "<repo>\src\opsmem\repository\__init__.py", line 29, in <module>
+    from opsmem.repository.store import OpsMemRepository  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\src\opsmem\repository\store.py", line 16, in <module>
+    import relate
+ModuleNotFoundError: No module named 'relate'
+
+exit code: 1   elapsed: 0.3 s
+
+DONE
+
+Run 1 result: the editable install succeeded (exit 0, setuptools fetched into pip's isolated build environment).
+opsmem --help and python -m opsmem evaluate failed with exit 1 (ModuleNotFoundError: No module named 'relate')
+because --no-deps leaves the declared runtime dependency relate-db uninstalled and opsmem.cli imports the store at
+module load. This is not an entry-point defect: the console script resolved opsmem.cli.main:main and reached the import.
+
+==== Run 2 (steps2.log): install the one declared runtime pin into the same venv, rerun the checks ====
+
+$ <tmp>\v\Scripts\python.exe -m pip install relate-db==1.5.0
+Collecting relate-db==1.5.0
+  Using cached relate_db-1.5.0-cp39-abi3-win_amd64.whl.metadata (8.2 kB)
+Using cached relate_db-1.5.0-cp39-abi3-win_amd64.whl (10.9 MB)
+Installing collected packages: relate-db
+Successfully installed relate-db-1.5.0
+System.Management.Automation.RemoteException
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: <redacted>\v\Scripts\python.exe -m pip install --upgrade pip
+
+exit code: 0   elapsed: 4.2 s
+
+$ <tmp>\v\Scripts\python.exe -m pip freeze
+-e git+https://github.com/pramodh-bn/relate-ops-mem.git@ba7cd2a303916132a7daafcaa094f35fc701ec51#egg=opsmem
+relate-db==1.5.0
+
+exit code: 0   elapsed: 1.1 s
+
+$ (cwd <tmp>\elsewhere, PYTHONPATH unset) <tmp>\v\Scripts\opsmem.exe --help
+usage: opsmem [-h] COMMAND ...
+
+OpsMem advisory procedure-specific familiarity demo. Output is advisory only
+and grants no authorization.
+
+positional arguments:
+  COMMAND
+    seed      Advisory familiarity only: build a local store from the demo
+              fixtures into a new directory.
+    inspect   Advisory familiarity only: show closure, history statistics,
+              contract versions and unread properties.
+    check     Advisory familiarity only: assess one state file against a
+              procedure version and contract revision (advisory).
+    evaluate  Advisory familiarity only: print the committed M3 and M4 results
+              (no scoring is re-run).
+    demo      Advisory familiarity only: run the advisory demo scenarios from
+              committed files.
+
+options:
+  -h, --help  show this help message and exit
+
+exit code: 0   elapsed: 4.0 s
+
+$ (cwd <tmp>\elsewhere, PYTHONPATH unset) <tmp>\v\Scripts\python.exe -m opsmem evaluate
+OpsMem is advisory procedure-specific familiarity. It is not safety certification and not authorization. Evidence is synthetic. In this synthetic setting, connected history added harm detection over contract-only checks and over other-procedure history (H0, with the asymmetric version-compatibility confound), at a high review burden. No familiarity result grants authorization. Mode: TEST.
+
+M3 gate (official condition: main)
+Official M3 gate outcome: NARROW. The claim is narrowed: in this synthetic setting, connected history adds harm detection over contract-only checks and over other-procedure history (H0, with the asymmetric version-compatibility confound), at a high review burden.
+experiment valid: yes
+  incremental harm recall: 809/931
+  drift warnings on no-harm states: 128/204
+  harm flags, C_matched: 809/931
+  harm flags, H0: 604/931
+  C-prime mismatches: 0/2400
+Descriptive conditions (not official):
+  corrupt: NARROW
+  sparse: STOP
+
+M4 replay (4 states)
+replay valid: yes
+revision 1:
+  permitted (no-harm states): 2/2
+  unnecessary blocks: 0/2
+  unnecessary reviews: 0/2
+  rejected harmful: 0/2
+  remaining misses: 2/2
+  unflagged misses: 0/2
+revision 2:
+  permitted (no-harm states): 2/2
+  unnecessary blocks: 0/2
+  unnecessary reviews: 0/2
+  rejected harmful: 2/2
+  remaining misses: 0/2
+  unflagged misses: 0/2
+
+The M4 replay covers four states only and makes no claim of completeness.
+Limitation: the M4 refinement encodes the oracle's own law. It tests the mechanism, not the discovery of an unknown failure mode.
+
+exit code: 0   elapsed: 0.3 s
+
+$ (cwd <tmp>\elsewhere, PYTHONPATH unset) <tmp>\v\Scripts\opsmem.exe demo --nope
+error: unrecognized arguments: --nope
+
+exit code: 2   elapsed: 0.3 s
+
+DONE
+
+Summary
+- pip install -e . --no-deps: exit 0 (build backend setuptools>=77 downloaded into the isolated build env).
+- Needed in addition: pip install relate-db==1.5.0 (the only entry in [project].dependencies); without it the CLI cannot import.
+- opsmem --help from <redacted>\elsewhere: exit 0.
+- python -m opsmem evaluate from <redacted>\elsewhere: exit 0 without --root (D1: find_root falls back to
+  Path(__file__).parents[3], which is the repository for an editable install).
+- opsmem demo --nope: exit 2 (usage error, one "error:" line).
+- No change to src/opsmem/cli/main.py was needed (assumption A16 holds).
+- Throwaway directory deleted after the run; git status checked for *.egg-info and build (see below).

@@ -1,0 +1,5 @@
+name: p1_console_demo_default
+command: <redacted>\venv\Scripts\opsmem.exe demo
+cwd: <redacted>\clone
+exit_code: 0
+elapsed_s: 4.02

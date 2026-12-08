@@ -1,0 +1,21 @@
+IMPORT relate: OK file=<redacted>\venv\Lib\site-packages\relate\__init__.py
+IMPORT pytest: OK file=<redacted>\venv\Lib\site-packages\pytest\__init__.py
+IMPORT hypothesis: OK file=<redacted>\venv\Lib\site-packages\hypothesis\__init__.py
+IMPORT jsonschema: OK file=<redacted>\venv\Lib\site-packages\jsonschema\__init__.py
+IMPORT attrs: OK file=<redacted>\venv\Lib\site-packages\attrs\__init__.py
+IMPORT referencing: OK file=<redacted>\venv\Lib\site-packages\referencing\__init__.py
+IMPORT rpds: OK file=<redacted>\venv\Lib\site-packages\rpds\__init__.py
+IMPORT opsmem: OK file=<redacted>\clone\src\opsmem\__init__.py
+VERSION relate-db: 1.5.0
+VERSION pytest: 9.2.0
+VERSION hypothesis: 6.155.7
+VERSION jsonschema: 4.26.0
+VERSION attrs: 26.1.0
+VERSION referencing: 0.37.0
+VERSION rpds-py: 2026.9.1
+VERSION opsmem: 0.1.0
+hypothesis.__version__: 6.155.7
+hypothesis 6.155.7 expected: True
+opsmem.__file__: <redacted>\clone\src\opsmem\__init__.py
+PYTHONPATH env empty: True
+failed_imports: 0
