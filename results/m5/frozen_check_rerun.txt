@@ -1,0 +1,5 @@
+Frozen paths check vs c1ef444 (task 15.3 rerun, tracked working tree and untracked)
+diff --stat:
+untracked:
+bundle (fixtures/m5/demo_bundle) vs HEAD, data and manifest:
+end

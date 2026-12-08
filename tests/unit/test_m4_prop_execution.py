@@ -1,18 +1,31 @@
-"""Property 9: simulated execution succeeds only for an eligible, unchanged state.
+"""Property 9: recheck outcome matches the mutation (M4 Property 9, rewritten in M5).
 
-**Validates: Requirements 8.2, 8.3, 8.4, 8.5, 8.6, 8.8**
+**Validates: Requirements 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8**
 
-Self-contained fakes (no shared helper) so this file does not depend on other tasks.
+Simulated execution succeeds only for an eligible, unchanged state. The fake
+repository serves real, hash-consistent contract records built with
+``ContractRevision.build`` and ``opsmem.contracts.io.to_record``. Self-contained
+fakes (no shared helper) so this file does not depend on other tasks.
 """
 
 from __future__ import annotations
 
 import copy
+import dataclasses
+import json
 from datetime import datetime, timezone
 
-from hypothesis import given, settings
+from hypothesis import Phase, given, settings
 from hypothesis import strategies as st
 
+from opsmem.contracts.io import to_record
+from opsmem.contracts.types import (
+    BoolPredicate,
+    ContractRevision,
+    LinearPredicate,
+    Provenance,
+    canonical_json,
+)
 from opsmem.detector.config import DETECTOR_VERSION, DetectorConfig
 from opsmem.detector.types import CurrentObservation, DetectionRequest
 from opsmem.gateway.assess import Gateway
@@ -24,7 +37,12 @@ from opsmem.repository.records import ClosureEntry, ContractRecord
 T0 = datetime(2025, 1, 1, tzinfo=timezone.utc)
 PV = "pv-1"
 CFG = DetectorConfig()
-SETTINGS = settings(max_examples=100, deadline=None)
+# Phase.explain is left out: it adds nothing to a reported counterexample here.
+SETTINGS = settings(
+    max_examples=100,
+    deadline=None,
+    phases=[Phase.explicit, Phase.reuse, Phase.generate, Phase.target, Phase.shrink],
+)
 
 ident = st.text(alphabet="abcdefgh0123", min_size=1, max_size=5)
 entry = st.builds(
@@ -36,7 +54,13 @@ entry = st.builds(
     unit=st.one_of(st.none(), st.sampled_from(["W", "s"])),
 )
 closures = st.lists(entry, min_size=1, max_size=5, unique_by=lambda e: e.property_id)
-hashes = st.text(alphabet="0123456789abcdef", min_size=8, max_size=16)
+PROV = Provenance(
+    author_role="test-author",
+    authored_on="2025-01-01",
+    basis="synthetic test records",
+    id_source="test",
+    holdout_labels_viewed=False,
+)
 
 
 class FakeRepo:
@@ -79,16 +103,13 @@ class StubDetector:
         raise AssertionError("detector must not be called during simulate_execution")
 
 
-def _record(rev: int, h: str) -> ContractRecord:
-    return ContractRecord(
-        contract_version_id=f"cv-{rev}",
-        procedure_version_id=PV,
-        revision=rev,
-        supersedes=None if rev == 1 else f"cv-{rev - 1}",
-        content_hash=h,
-        provenance_json="{}",
-        predicates=(),
-    )
+def _revision(rev: int, predicates, supersedes: str | None) -> ContractRevision:
+    return ContractRevision.build(PV, rev, predicates, PROV, supersedes=supersedes)
+
+
+def _record(rev: int, predicates, supersedes: str | None = None) -> ContractRecord:
+    """A real, hash-consistent stored record."""
+    return to_record(_revision(rev, predicates, supersedes))
 
 
 REQUEST = DetectionRequest(
@@ -128,10 +149,38 @@ def _gateway(repo: FakeRepo) -> Gateway:
 
 
 @st.composite
+def predicate_lists(draw, closure):
+    """1 to 3 Bool and Linear predicates over closure property ids, unique ids."""
+    pids = [e.property_id for e in closure]
+    n = draw(st.integers(1, 3))
+    preds = []
+    for i in range(n):
+        if draw(st.booleans()):
+            preds.append(
+                BoolPredicate(f"b{i}", draw(st.sampled_from(pids)), draw(st.booleans()))
+            )
+        else:
+            chosen = draw(st.lists(st.sampled_from(pids), min_size=1, max_size=3, unique=True))
+            terms = tuple((p, draw(st.sampled_from([-3, -2, -1, 1, 2, 3]))) for p in chosen)
+            threshold = draw(
+                st.one_of(
+                    st.integers(-5, 5),
+                    st.floats(-1000, 1000, allow_nan=False, allow_infinity=False),
+                )
+            )
+            preds.append(LinearPredicate(f"l{i}", terms, threshold, "W"))
+    return preds
+
+
+@st.composite
 def worlds(draw):
+    closure = draw(closures)
     n_rev = draw(st.integers(1, 3))
-    records = [_record(i, draw(hashes) + f"-{i}") for i in range(1, n_rev + 1)]
-    return FakeRepo(True, records, draw(closures))
+    records = []
+    for i in range(1, n_rev + 1):
+        prev = records[-1].contract_version_id if records else None
+        records.append(_record(i, draw(predicate_lists(closure)), prev))
+    return FakeRepo(True, records, closure)
 
 
 MUTATIONS = [
@@ -143,7 +192,38 @@ MUTATIONS = [
     "raise_has_pv",
     "raise_closure",
     "raise_contract_versions",
+    "predicate_text",
+    "predicate_text_rehash",
+    "reads",
+    "not_json",
+    "provenance_keys",
 ]
+
+
+def _alter_text(spec_json: str) -> str:
+    """Change the predicate text without changing the property ids it reads."""
+    spec = json.loads(spec_json)
+    if spec["kind"] == "bool_equals":
+        spec["required"] = not spec["required"]
+    else:
+        spec["threshold"] = spec["threshold"] + 1
+    out = canonical_json(spec)
+    assert out != spec_json
+    return out
+
+
+def _replace_active(repo: FakeRepo, **changes) -> None:
+    top = max(repo.records, key=lambda r: r.revision)
+    new = dataclasses.replace(top, **changes)
+    assert new != top  # every mutation changes the record
+    repo.records[repo.records.index(top)] = new
+
+
+def _replace_predicate(repo: FakeRepo, index: int, **changes) -> None:
+    top = max(repo.records, key=lambda r: r.revision)
+    preds = list(top.predicates)
+    preds[index] = dataclasses.replace(preds[index], **changes)
+    _replace_active(repo, predicates=tuple(preds))
 
 
 def _mutate(repo: FakeRepo, name: str, extra: ClosureEntry) -> set[str]:
@@ -151,8 +231,9 @@ def _mutate(repo: FakeRepo, name: str, extra: ClosureEntry) -> set[str]:
     if name == "none":
         return set()
     if name == "new_revision":
-        top = max(r.revision for r in repo.records)
-        repo.records.append(_record(top + 1, "newhash-new"))
+        top = max(repo.records, key=lambda r: r.revision)
+        new_pred = BoolPredicate("n0", repo.closure_entries[0].property_id, True)
+        repo.records.append(_record(top.revision + 1, [new_pred], top.contract_version_id))
         return {"contract_version_id", "contract_hash"}
     if name == "closure":
         repo.closure_entries.append(
@@ -161,16 +242,34 @@ def _mutate(repo: FakeRepo, name: str, extra: ClosureEntry) -> set[str]:
         return {"closure_fingerprint"}
     if name == "hash":
         top = max(repo.records, key=lambda r: r.revision)
-        repo.records[repo.records.index(top)] = ContractRecord(
-            top.contract_version_id,
-            top.procedure_version_id,
-            top.revision,
-            top.supersedes,
-            top.content_hash + "-tampered",
-            top.provenance_json,
-            top.predicates,
+        _replace_active(repo, content_hash=top.content_hash + "-tampered")
+        return {"contract_hash", "contract_integrity"}
+    if name == "predicate_text":
+        # text changed, reads unchanged, stored hash kept
+        top = max(repo.records, key=lambda r: r.revision)
+        _replace_predicate(repo, 0, spec_json=_alter_text(top.predicates[0].spec_json))
+        return {"contract_integrity"}
+    if name == "predicate_text_rehash":
+        # text changed on the last predicate; stored hash explicitly equal to the
+        # snapshot hash (the M4 fail-open path: stored-hash comparison alone passes)
+        top = max(repo.records, key=lambda r: r.revision)
+        snapshot_hash = top.content_hash
+        _replace_predicate(
+            repo, -1, spec_json=_alter_text(top.predicates[-1].spec_json)
         )
-        return {"contract_hash"}
+        assert max(repo.records, key=lambda r: r.revision).content_hash == snapshot_hash
+        return {"contract_integrity"}
+    if name == "reads":
+        top = max(repo.records, key=lambda r: r.revision)
+        old = top.predicates[0].reads
+        _replace_predicate(repo, 0, reads=tuple(sorted(old + ("zz-extra",))))
+        return {"contract_integrity"}
+    if name == "not_json":
+        _replace_predicate(repo, 0, spec_json="not json {")
+        return {"contract_integrity"}
+    if name == "provenance_keys":
+        _replace_active(repo, provenance_json="{}")
+        return {"contract_integrity"}
     if name == "unknown_pv":
         repo.known = False
         return {"procedure_version_id", "contract_version_id", "contract_hash", "closure_fingerprint"}

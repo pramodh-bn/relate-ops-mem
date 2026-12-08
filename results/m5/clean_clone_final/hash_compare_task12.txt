@@ -1,0 +1,11 @@
+check_familiar_success_r2.meta.txt equal=True
+check_missing_edge_limitation_r1.meta.txt equal=True
+check_missing_evidence_r2.meta.txt equal=True
+check_safe_unfamiliarity_r2.meta.txt equal=True
+check_stale_evidence_r2.meta.txt equal=True
+check_unfamiliar_harm_r1.meta.txt equal=True
+check_unfamiliar_harm_r2.meta.txt equal=True
+demo_text.meta.txt equal=True
+inspect.meta.txt equal=True
+seed.meta.txt equal=True
+(task 12 meta files compared with the same name here)

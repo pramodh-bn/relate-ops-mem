@@ -1,0 +1,31 @@
+command: python -m opsmem.evaluation.demo_bundle build
+wrote fixtures/m5/demo_bundle/counterexamples/cx03/evaluation.json size=3727 sha256=98943acb39f3b04254a80a21d3983f46c25902730d135c3f13fe4f6a7c85f5be
+wrote fixtures/m5/demo_bundle/counterexamples/cx03/history.json size=87530 sha256=10bf65337527f274a1c644f054d1fb2af9dc060ed67b3dff59310467c421e41f
+wrote fixtures/m5/demo_bundle/counterexamples/cx07/topology.json size=3244 sha256=e2a93f4f6acbd279952a1e9b973374e910a38830fecdec59b50b489ad3f9a2e2
+wrote fixtures/m5/demo_bundle/t4101/history_procedure_1.json size=149332 sha256=354bae174a0ac0273bf1a2a5b76f08bf36cae8f32c3e0e108789eb9ba6ecc848
+wrote fixtures/m5/demo_bundle/t4101/history_procedure_1_sparse.json size=36543 sha256=5530943cf018751fc3d0238a5a5f2b7d93a756a27b6cbcb08cf73fdf4481f0f2
+wrote fixtures/m5/demo_bundle/t4101/topology_view_2.json size=3292 sha256=4f452dac65f85472d8f690df1d64f83d1989fb22bf81aad7d7badb6740239e6c
+wrote fixtures/m5/demo_bundle/bundle_manifest.json size=1462 sha256=e08a40e3f64725b7dc92abed297ed9ef32ddf1332de328fc2cfd8816dbfe05ba
+exit code: 0
+
+command: python -m opsmem.evaluation.demo_bundle build (second run, expect refusal)
+error: bundle exists: fixtures/m5/demo_bundle (use --allow-overwrite)
+exit code: 4
+
+command: python -m opsmem.evaluation.demo_bundle check
+bundle check: OK
+exit code: 0
+
+file list:
+fixtures/m5/demo_bundle/bundle_manifest.json 1462 e08a40e3f64725b7dc92abed297ed9ef32ddf1332de328fc2cfd8816dbfe05ba
+fixtures/m5/demo_bundle/counterexamples/cx03/evaluation.json 3727 98943acb39f3b04254a80a21d3983f46c25902730d135c3f13fe4f6a7c85f5be
+fixtures/m5/demo_bundle/counterexamples/cx03/history.json 87530 10bf65337527f274a1c644f054d1fb2af9dc060ed67b3dff59310467c421e41f
+fixtures/m5/demo_bundle/counterexamples/cx07/topology.json 3244 e2a93f4f6acbd279952a1e9b973374e910a38830fecdec59b50b489ad3f9a2e2
+fixtures/m5/demo_bundle/t4101/history_procedure_1.json 149332 354bae174a0ac0273bf1a2a5b76f08bf36cae8f32c3e0e108789eb9ba6ecc848
+fixtures/m5/demo_bundle/t4101/history_procedure_1_sparse.json 36543 5530943cf018751fc3d0238a5a5f2b7d93a756a27b6cbcb08cf73fdf4481f0f2
+fixtures/m5/demo_bundle/t4101/topology_view_2.json 3292 4f452dac65f85472d8f690df1d64f83d1989fb22bf81aad7d7badb6740239e6c
+
+private/label/cx02 files in bundle: 0
+manifest sha256: e08a40e3f64725b7dc92abed297ed9ef32ddf1332de328fc2cfd8816dbfe05ba
+CR bytes in manifest: 0
+git check-ignore: 

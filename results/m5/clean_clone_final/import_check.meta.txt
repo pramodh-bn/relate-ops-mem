@@ -1,0 +1,2 @@
+command: python -c "import opsmem;print(opsmem.__file__)" (run in a second fresh clone of bc78bc5; PYTHONPATH=<redacted>\clone\src, cwd=<redacted>\clone; argument embedded in quotes, the first attempt in the main script exited 1 on the same quoting issue, see README)
+exit_code: 0

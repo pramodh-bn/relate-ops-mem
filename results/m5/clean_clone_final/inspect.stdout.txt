@@ -1,0 +1,69 @@
+OpsMem is advisory procedure-specific familiarity. It is not safety certification and not authorization. Evidence is synthetic. In this synthetic setting, connected history added harm detection over contract-only checks and over other-procedure history (H0, with the asymmetric version-compatibility confound), at a high review burden. No familiarity result grants authorization. Mode: TEST.
+
+procedure version: t4101-procedure_1-v1
+
+CLOSURE (property id, type, unit, explanation path)
+  t4101-c01-availability  type=bool  unit=NA
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-availability
+  t4101-c01-maintenance  type=bool  unit=NA
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-maintenance
+  t4101-c01-permission  type=bool  unit=NA
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-c01-permission
+  t4101-p01  type=float  unit=count
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p01
+  t4101-p05  type=float  unit=A
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p05
+  t4101-p08  type=float  unit=h
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p08
+  t4101-p09  type=float  unit=kPa
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p09
+  t4101-p10  type=float  unit=C
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p10
+  t4101-p11  type=float  unit=V
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p11
+  t4101-p13  type=float  unit=rpm
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p13
+  t4101-p14  type=float  unit=mm/s
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p14
+  t4101-p15  type=float  unit=W
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p15
+  t4101-p16  type=float  unit=%
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p16
+  t4101-p17  type=category  unit=NA
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[HAS_PROPERTY]-> t4101-p17
+  t4101-p18  type=float  unit=W
+    path: t4101-procedure_1-v1 -[ACTUATES]-> t4101-c01 -[DEPENDS_ON]-> t4101-c05 -[DEPENDS_ON]-> t4101-psu02 -[HAS_PROPERTY]-> t4101-p18
+
+HISTORY STATISTICS (counts and ranges only)
+  t4101-c01-availability  type=bool  unit=NA  executions=30  observations=30  min=NA  max=NA  distinct_seen=2  evidence=30
+  t4101-c01-maintenance  type=bool  unit=NA  executions=30  observations=30  min=NA  max=NA  distinct_seen=2  evidence=30
+  t4101-c01-permission  type=bool  unit=NA  executions=30  observations=30  min=NA  max=NA  distinct_seen=2  evidence=30
+  t4101-p01  type=float  unit=count  executions=30  observations=30  min=16.0  max=82.0  distinct_seen=28  evidence=30
+  t4101-p05  type=float  unit=A  executions=30  observations=30  min=25.0  max=90.0  distinct_seen=26  evidence=30
+  t4101-p08  type=float  unit=h  executions=30  observations=30  min=20.0  max=86.0  distinct_seen=26  evidence=30
+  t4101-p09  type=float  unit=kPa  executions=30  observations=30  min=15.0  max=90.0  distinct_seen=28  evidence=30
+  t4101-p10  type=float  unit=C  executions=30  observations=30  min=18.0  max=35.0  distinct_seen=14  evidence=30
+  t4101-p11  type=float  unit=V  executions=30  observations=30  min=15.0  max=87.0  distinct_seen=26  evidence=30
+  t4101-p13  type=float  unit=rpm  executions=30  observations=30  min=16.0  max=89.0  distinct_seen=24  evidence=30
+  t4101-p14  type=float  unit=mm/s  executions=30  observations=30  min=15.0  max=88.0  distinct_seen=26  evidence=30
+  t4101-p15  type=float  unit=W  executions=30  observations=30  min=100.0  max=150.0  distinct_seen=2  evidence=30
+  t4101-p16  type=float  unit=%  executions=30  observations=30  min=19.0  max=84.0  distinct_seen=27  evidence=30
+  t4101-p17  type=category  unit=NA  executions=30  observations=30  min=NA  max=NA  distinct_seen=2  evidence=30
+  t4101-p18  type=float  unit=W  executions=30  observations=30  min=15.0  max=82.0  distinct_seen=24  evidence=30
+
+CONTRACT VERSIONS
+  t4101-procedure_1-v1-contract-r1  revision=1  supersedes=NA
+    content hash: 0d1c40016e5c65c5f8dcb4b10378050c3e825eb0201416345e0069c5ada1e9f6
+    hash_verified: true
+    predicate t4101-procedure_1-v1-contract-r1-pr01 (bool_equals) reads: t4101-c01-availability
+    predicate t4101-procedure_1-v1-contract-r1-pr02 (bool_equals) reads: t4101-c01-maintenance
+    predicate t4101-procedure_1-v1-contract-r1-pr03 (bool_equals) reads: t4101-c01-permission
+    unread: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p15, t4101-p16, t4101-p17, t4101-p18
+  t4101-procedure_1-v1-contract-r2  revision=2  supersedes=t4101-procedure_1-v1-contract-r1
+    content hash: f470a40f0472c2422142e5250388035cd150b4d8b5e9be3a4e02daf15514fcf9
+    hash_verified: true
+    predicate t4101-procedure_1-v1-contract-r2-pr01 (bool_equals) reads: t4101-c01-availability
+    predicate t4101-procedure_1-v1-contract-r2-pr02 (bool_equals) reads: t4101-c01-maintenance
+    predicate t4101-procedure_1-v1-contract-r2-pr03 (bool_equals) reads: t4101-c01-permission
+    predicate t4101-procedure_1-v1-contract-r2-pr04 (linear_ge) reads: t4101-p15, t4101-p18
+    unread: t4101-p01, t4101-p05, t4101-p08, t4101-p09, t4101-p10, t4101-p11, t4101-p13, t4101-p14, t4101-p16, t4101-p17

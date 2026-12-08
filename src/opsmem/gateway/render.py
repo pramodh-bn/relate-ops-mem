@@ -64,6 +64,14 @@ for _t in _TEMPLATES:
         raise RuntimeError(f"forbidden wording in render template: {_hits}")
 
 
+def _safe_request_hash(req: Any) -> str:
+    """Request hash, or ``unavailable`` when the request cannot be hashed (non-finite value)."""
+    try:
+        return request_hash(req)
+    except ValueError:
+        return "unavailable"
+
+
 def _iso(dt: Any) -> str | None:
     return dt.isoformat() if isinstance(dt, datetime) else None
 
@@ -118,7 +126,7 @@ def to_dict(assessment: Assessment) -> dict:
         "request": {
             "procedure_version_id": a.request.procedure_version_id,
             "decision_time": _iso(a.request.decision_time),
-            "request_hash": request_hash(a.request),
+            "request_hash": _safe_request_hash(a.request),
         },
         "contract": _contract_dict(a.contract),
         "detector": _jsonable(det.to_dict()) if det is not None else None,
@@ -173,7 +181,7 @@ def render_text(assessment: Assessment) -> str:
     out.append("REQUEST")
     out.append(f"  procedure version: {a.request.procedure_version_id}")
     out.append(f"  decision time: {_iso(a.request.decision_time)}")
-    out.append(f"  request hash: {request_hash(a.request)}")
+    out.append(f"  request hash: {_safe_request_hash(a.request)}")
     out.append("")
 
     out.append("CONTRACT")

@@ -1,0 +1,91 @@
+M5 task 2.2 negative check: rewritten Property 9 (tests/unit/test_m4_prop_execution.py) on unfixed (cfbdb49) vs fixed gateway
+Export: git archive cfbdb49 src, extracted into <redacted> (temporary directory outside the repository, deleted afterwards)
+Note: an earlier run had provenance_keys failing on the new code because of a wrong expectation (recheck_error instead of contract_integrity); corrected as D-M5-2.
+Note: -o pythonpath= clears pyproject's pythonpath=['src'], which otherwise puts the repo src ahead of PYTHONPATH (D-M5-3).
+
+== OLD code (git archive cfbdb49 src) ==
+PYTHONPATH=<redacted>\src
+pytest session loaded opsmem from: <redacted>\src\opsmem\__init__.py
+
+Command: .venv312\Scripts\python.exe -m pytest -o pythonpath= -p no:cacheprovider tests/unit/test_m4_prop_execution.py -q --tb=line -rf
+Exit code: 1  Elapsed: 12.3s
+F....                                                                    [100%]
+================================== FAILURES ===================================
+  + Exception Group Traceback (most recent call last):
+  |   File "<repo>\tests\unit\test_m4_prop_execution.py", line 285, in test_eligible_recheck_outcome_matches_mutation
+  |     @given(repo=worlds(), mutation=st.sampled_from(MUTATIONS), extra=entry)
+  |                    ^^^
+  | ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "<repo>\tests\unit\test_m4_prop_execution.py", line 298, in test_eligible_recheck_outcome_matches_mutation
+    |     assert attempt.status is ExecStatus.FAILED_CLOSED
+    | AssertionError: assert <ExecStatus.SIMULATED_RAN: 'SIMULATED_RAN'> is <ExecStatus.FAILED_CLOSED: 'FAILED_CLOSED'>
+    |  +  where <ExecStatus.SIMULATED_RAN: 'SIMULATED_RAN'> = ExecutionAttempt(status=<ExecStatus.SIMULATED_RAN: 'SIMULATED_RAN'>, reasons=('simulated run in TEST mode; nothing executed',), changed_fields=(), mode='TEST').status
+    |  +  and   <ExecStatus.FAILED_CLOSED: 'FAILED_CLOSED'> = ExecStatus.FAILED_CLOSED
+    | Falsifying example: test_eligible_recheck_outcome_matches_mutation(
+    |     repo=<test_m4_prop_execution.FakeRepo object at 0x000001EB366AC620>,
+    |     mutation='predicate_text',
+    |     extra=ClosureEntry(property_id='0', path_nodes=('0',), path_rels=(), type='float', unit=None),
+    | )
+    +---------------- 2 ----------------
+    | Traceback (most recent call last):
+    |   File "<repo>\tests\unit\test_m4_prop_execution.py", line 299, in test_eligible_recheck_outcome_matches_mutation
+    |     assert set(attempt.changed_fields) == expected
+    | AssertionError: assert {'contract_hash'} == {'contract_ha...ct_integrity'}
+    |   
+    |   Extra items in the right set:
+    |   'contract_integrity'
+    |   Use -v to get more diff
+    | Falsifying example: test_eligible_recheck_outcome_matches_mutation(
+    |     repo=<test_m4_prop_execution.FakeRepo object at 0x000001EB367CE390>,
+    |     mutation='hash',
+    |     extra=ClosureEntry(property_id='0', path_nodes=('0',), path_rels=(), type='float', unit=None),
+    | )
+    +------------------------------------
+<repo>\tests\unit\test_m4_prop_execution.py:285: ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)
+=========================== short test summary info ===========================
+FAILED tests/unit/test_m4_prop_execution.py::test_eligible_recheck_outcome_matches_mutation
+1 failed, 4 passed in 10.78s
+
+Per-mutation command: .venv312\Scripts\python.exe <redacted>\per_mut.py <repo>  (100 examples each, same assertions via inner_test)
+Exit code: 0  Elapsed: 30.5s
+opsmem loaded from: <redacted>\src\opsmem\__init__.py
+none: PASS (100 examples)
+new_revision: PASS (100 examples)
+closure: PASS (100 examples)
+hash: FAIL  AssertionError
+unknown_pv: PASS (100 examples)
+raise_has_pv: PASS (100 examples)
+raise_closure: PASS (100 examples)
+raise_contract_versions: PASS (100 examples)
+predicate_text: FAIL  AssertionError
+predicate_text_rehash: FAIL  AssertionError
+reads: FAIL  AssertionError
+not_json: FAIL  AssertionError
+provenance_keys: FAIL  AssertionError
+== NEW code (working tree src, task 2.2 fix) ==
+PYTHONPATH=src
+pytest session loaded opsmem from: <repo>\src\opsmem\__init__.py
+
+Command: .venv312\Scripts\python.exe -m pytest -o pythonpath= -p no:cacheprovider tests/unit/test_m4_prop_execution.py -q --tb=line -rf
+Exit code: 0  Elapsed: 13.3s
+.....                                                                    [100%]
+5 passed in 11.91s
+
+Per-mutation command: .venv312\Scripts\python.exe <redacted>\per_mut.py <repo>  (100 examples each, same assertions via inner_test)
+Exit code: 0  Elapsed: 26.3s
+opsmem loaded from: <repo>\src\opsmem\__init__.py
+none: PASS (100 examples)
+new_revision: PASS (100 examples)
+closure: PASS (100 examples)
+hash: PASS (100 examples)
+unknown_pv: PASS (100 examples)
+raise_has_pv: PASS (100 examples)
+raise_closure: PASS (100 examples)
+raise_contract_versions: PASS (100 examples)
+predicate_text: PASS (100 examples)
+predicate_text_rehash: PASS (100 examples)
+reads: PASS (100 examples)
+not_json: PASS (100 examples)
+provenance_keys: PASS (100 examples)

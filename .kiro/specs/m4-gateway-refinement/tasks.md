@@ -136,57 +136,57 @@ Rules that apply to every task (AGENTS.md, ADR-007):
     - `tests/integration/test_m4_contract_fixtures.py`: both fixtures read back with a valid hash, r2 supersedes r1 and holds the three Base predicates plus one linear predicate with the expected terms, unit and threshold, provenance fields complete with `holdout_labels_viewed` false; both load into a `t4101` store; `unread` lists the capacity and load ids for r1 and not for r2 (when in the closure)
     - _Requirements: 4.7, 5.9, 9.1, 9.2, 9.5, 9.6_
 
-- [-] 9. Commit the authored contract revision BEFORE the holdout evaluation (about 0.1 h)
+- [x] 9. Commit the authored contract revision BEFORE the holdout evaluation (about 0.1 h)
   - Confirm that `results/m4/replay/` does not exist and that no replay code has been run on real holdout data; confirm `labels.json` was not opened (tests 8.2 passed)
   - Run `tests/unit/test_m4_*` and the contract tests of tasks 8.1 to 8.3; save output to `results/m4/pytest_pre_commit.txt`
   - Stage by name: the two contract fixtures, `fixtures/m4/provenance/id_resolution.json`, `src/opsmem/evaluation/m4_authoring.py`, `results/m4/authoring_transcript.txt`, the contracts, gateway and repository sources and their tests; commit with the message "M4 task 9: commit authored contract revisions r1 and r2 before holdout evaluation"
   - Write `results/m4/contract_commit.txt` with the commit id, timestamp (`git show -s --format=%H%n%cI`), the Content_Hash of each revision, and the output of `git ls-files --error-unmatch` for both fixtures; commit that file in a second commit. No contract fixture may change after this commit; a later change is a new revision and a recorded deviation
   - _Requirements: 10.1, 10.2, 9.5_
 
-- [ ] 10. Replay runner (about 0.35 h)
-  - [~] 10.1 Implement `src/opsmem/evaluation/m4_replay.py`
+- [x] 10. Replay runner (about 0.35 h)
+  - [x] 10.1 Implement `src/opsmem/evaluation/m4_replay.py`
     - Phase `predict`: git checks (both contract fixtures tracked, clean in the working tree, containing commit is an ancestor of HEAD); clean-view lookup with the existing `read_clean_view_file`; Sandbox_Store in a temporary directory loaded with the clean view, `history_procedure_1.json` and both contract revisions; locate the Holdout_States through `cx_map.json` (category holdout) and read `evaluation.json` of that directory; assess each state under r1 and r2 through the Gateway in TEST mode; compare `counts()` before and after; write `results/m4/replay/predictions.json` and `predictions_manifest.json` (SHA-256, contract hashes, detector version and configuration); close the store
     - Phase `score`: verify predictions are committed; refuse if `scores.json` exists; open the Holdout_Labels once; join by state id; compute the Requirement 12 counts with NA on a zero denominator; report invalid if not four states, fewer than two safe or fewer than two harmful; write `results/m4/replay/scores.json` and `scores.md`
     - A test-only flag disables git checks for temporary repositories
     - _Requirements: 10.3, 10.4, 10.5, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.3_
-  - [~] 10.2 Write tests for the replay runner on synthetic data
+  - [x] 10.2 Write tests for the replay runner on synthetic data
     - `tests/evaluation/test_m4_replay_synthetic.py` with a temporary git repository, four hand-built states and a synthetic label file in `tmp_path` (never the real `cx02` labels): git checks refuse an untracked, dirty or non-ancestor contract; score refuses uncommitted predictions; the label file is not opened in predict (patched `open`); second score run refused; count change stops the run; invalid-replay report for 3 states or no harmful state; NA on zero denominators; metric arithmetic on a hand-computed example
     - _Requirements: 10.3, 10.4, 10.5, 11.5, 11.6, 11.8, 12.2, 12.3, 14.5_
 
-- [ ] 11. Demo catalog (about 0.5 h)
-  - [~] 11.1 Implement the demo builder and build the catalog
+- [x] 11. Demo catalog (about 0.5 h)
+  - [x] 11.1 Implement the demo builder and build the catalog
     - `src/opsmem/evaluation/m4_demo_build.py`: reads the id map and uses the simulator `Oracle` at build time only; hand-builds the states for the nine scenarios of the design table from a visible evaluation-state template with overrides by resolved id; writes detector-visible files under `fixtures/m4/demo/` (scenario list with fixtures, contract revision, expected disposition, statement), `fixtures/m4/private/demo_labels.json` (oracle intent per scenario), and `results/m4/demo_build_log.txt`
     - Verify each scenario by running the gateway; on mismatch adjust the hand-built values (never the detector or contracts) and log each adjustment; fail if a state's (capacity, load) pair equals a Holdout_State pair (compare against the visible `cx02/evaluation.json` values only)
     - Scenarios reuse `cx03` (familiar_harm), `cx07` view (missing_edge_limitation), the sparse history file, and a new procedure version `t4101-procedure_1-v2` topology file with its own contract revision 1 (new_version)
     - _Requirements: 13.1, 13.2, 13.4, 13.5, 13.6, 13.7, 13.8_
-  - [~] 11.2 Implement `gateway/demo.py`
+  - [x] 11.2 Implement `gateway/demo.py`
     - `run_scenario` and `run_all`: build a temporary store from detector-visible files only, load contract fixtures, assess, close, return a dictionary; refuse any path with a `private` component
     - _Requirements: 13.3, 13.9, 1.5_
-  - [~] 11.3 Write integration tests for the demo catalog
+  - [x] 11.3 Write integration tests for the demo catalog
     - `tests/integration/test_m4_demo_scenarios.py`: each of the nine scenarios returns its recorded expected Disposition (familiar_harm: ELIGIBLE under r1 and REJECT under r2; missing_edge_limitation: the absent property has no detector result on the cx07 view and is not in `unread`; new_version and sparse_history: all properties INSUFFICIENT); each scenario twice gives byte-identical JSON; no demo state reuses a holdout pair; intent classes in `fixtures/m4/private/demo_labels.json` match the scenario roles (harmful or safe) in an evaluation-side test
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 14.2_
 
-- [~] 12. Checkpoint 3 - Ensure all tests pass and commit the code
+- [x] 12. Checkpoint 3 - Ensure all tests pass and commit the code
   - Run the full suite (`python -m pytest tests -q`) including M1, M2 and M3 tests unmodified; save to `results/m4/pytest_checkpoint3.txt` with exit code and elapsed time; run the frozen check again. Commit the replay, demo and test code by specific paths; the replay has not been run on real data. Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 13. Single holdout replay in test mode (about 0.3 h)
-  - [~] 13.1 Run the predict phase on the real Holdout_States
+- [x] 13. Single holdout replay in test mode (about 0.3 h)
+  - [x] 13.1 Run the predict phase on the real Holdout_States
     - Run `python -m opsmem.evaluation.m4_replay predict`; save stdout, stderr, exit code and elapsed time under `results/m4/replay/`; verify the store counts check passed; do not open any label file
     - _Requirements: 11.1, 11.2, 11.3, 11.6, 11.7_
-  - [~] 13.2 Commit the predictions before any label is read
+  - [x] 13.2 Commit the predictions before any label is read
     - Stage `results/m4/replay/predictions.json` and `predictions_manifest.json` by name and commit with the message "M4 task 13.2: commit holdout predictions before any label is read"; record the commit id, timestamp and predictions hash in `results/m4/replay/predictions_commit.txt` (committed in the next commit)
     - _Requirements: 10.4, 11.3_
-  - [~] 13.3 Run the score phase once
+  - [x] 13.3 Run the score phase once
     - Run `python -m opsmem.evaluation.m4_replay score` exactly once; save output, exit code and elapsed time; if the run is invalid (Requirement 11.8) record it and stop. Do not change any contract, detector rule, fixture or threshold afterwards, whatever the result
     - _Requirements: 11.4, 11.5, 11.7, 12.1, 12.2, 12.3, 12.7_
 
-- [~] 14. Write the M4 report (about 0.35 h)
+- [x] 14. Write the M4 report (about 0.35 h)
   - Write `docs/M4_REPORT.md`: status and advisory recommendation; environment; commands, exit codes and elapsed times; files created or changed; test counts; the nine scenario results (expected and actual Disposition) with the familiar-harm limitation stated plainly; the replay table for r1 and r2 with raw numerators and denominators, unnecessary blocks, unnecessary reviews, remaining misses and unflagged misses; the sentence that no claim of completeness is made; the statement that the predicate encodes the oracle's law and tests the mechanism, not discovery; the holdout exposure (A11); the id-resolution decision and its implication (A9); deviations D-M4-1 to D-M4-4 and any other, each with date, reason, impact; the freshness difference to the M3 contract evaluator and the parity result (Requirement 3.5); the recheck limitation (history changes not covered); limitations (synthetic, Windows only, linear predicate minimal, float arithmetic, single topology and procedure refined, high review burden, no production gateway claim); wall-clock time against the 4.2 h estimate
   - Add a line to `docs/JOURNAL.md`; write `results/m4/EVIDENCE_INDEX.md` listing raw outputs; keep all wording inside the ADR-007 narrowed claim
   - Do not edit PREREG, EXPERIMENT_PROTOCOL, M3 results or any frozen file
   - _Requirements: 12.4, 12.5, 12.6, 12.7, 15.1, 15.2, 15.3, 15.4, 15.5_
 
-- [~] 15. Final checkpoint - Ensure all tests pass, then stop
+- [x] 15. Final checkpoint - Ensure all tests pass, then stop
   - Run the full suite once more, save output to `results/m4/pytest_final.txt`; run the frozen check and `git status --short`; commit the report, evidence and results by specific paths. Confirm that no contract fixture changed after task 9 (`git log --follow` on both files shows one commit). Ensure all tests pass, ask the user if questions arise. Stop: the M4 gate and the M5 start belong to the Owner (Requirement 15.6).
   - _Requirements: 1.6, 1.7, 14.6, 15.6_
 

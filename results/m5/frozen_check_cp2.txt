@@ -1,0 +1,4 @@
+base c1ef444
+git diff --name-status c1ef444 (tracked, incl. working tree):
+untracked (not ignored):
+END (empty lists above = no change)

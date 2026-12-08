@@ -1,0 +1,4 @@
+command: git clone --branch feature/m5-cli <main-repo> <redacted>\clone
+exit_code: 0
+clone_head: bc78bc5a7d9ba4fea35a8a61e1ce59c6e4c54c26
+fixtures/m1 exists in clone: False

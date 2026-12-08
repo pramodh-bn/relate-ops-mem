@@ -1,0 +1,141 @@
+{
+  "claim_notice": "OpsMem is advisory procedure-specific familiarity. It is not safety certification and not authorization. Evidence is synthetic. In this synthetic setting, connected history added harm detection over contract-only checks and over other-procedure history (H0, with the asymmetric version-compatibility confound), at a high review burden. No familiarity result grants authorization. Mode: TEST.",
+  "command": "evaluate",
+  "m3": {
+    "descriptive": [
+      {
+        "condition": "corrupt",
+        "outcome": "NARROW"
+      },
+      {
+        "condition": "sparse",
+        "outcome": "STOP"
+      }
+    ],
+    "experiment_valid": true,
+    "invalid_reasons_recorded": 0,
+    "official_condition": "main",
+    "official_outcome": "NARROW",
+    "rows": [
+      {
+        "denominator": 931,
+        "label": "incremental harm recall",
+        "na": false,
+        "numerator": 809
+      },
+      {
+        "denominator": 204,
+        "label": "drift warnings on no-harm states",
+        "na": false,
+        "numerator": 128
+      },
+      {
+        "denominator": 931,
+        "label": "harm flags, C_matched",
+        "na": false,
+        "numerator": 809
+      },
+      {
+        "denominator": 931,
+        "label": "harm flags, H0",
+        "na": false,
+        "numerator": 604
+      },
+      {
+        "denominator": 2400,
+        "label": "C-prime mismatches",
+        "na": false,
+        "numerator": 0
+      }
+    ]
+  },
+  "m4": {
+    "invalid_reasons_recorded": 0,
+    "limitations": [
+      "The M4 replay covers four states only and makes no claim of completeness.",
+      "Limitation: the M4 refinement encodes the oracle's own law. It tests the mechanism, not the discovery of an unknown failure mode."
+    ],
+    "revisions": {
+      "r1": [
+        {
+          "denominator": 2,
+          "label": "permitted (no-harm states)",
+          "na": false,
+          "numerator": 2
+        },
+        {
+          "denominator": 2,
+          "label": "unnecessary blocks",
+          "na": false,
+          "numerator": 0
+        },
+        {
+          "denominator": 2,
+          "label": "unnecessary reviews",
+          "na": false,
+          "numerator": 0
+        },
+        {
+          "denominator": 2,
+          "label": "rejected harmful",
+          "na": false,
+          "numerator": 0
+        },
+        {
+          "denominator": 2,
+          "label": "remaining misses",
+          "na": false,
+          "numerator": 2
+        },
+        {
+          "denominator": 2,
+          "label": "unflagged misses",
+          "na": false,
+          "numerator": 0
+        }
+      ],
+      "r2": [
+        {
+          "denominator": 2,
+          "label": "permitted (no-harm states)",
+          "na": false,
+          "numerator": 2
+        },
+        {
+          "denominator": 2,
+          "label": "unnecessary blocks",
+          "na": false,
+          "numerator": 0
+        },
+        {
+          "denominator": 2,
+          "label": "unnecessary reviews",
+          "na": false,
+          "numerator": 0
+        },
+        {
+          "denominator": 2,
+          "label": "rejected harmful",
+          "na": false,
+          "numerator": 2
+        },
+        {
+          "denominator": 2,
+          "label": "remaining misses",
+          "na": false,
+          "numerator": 0
+        },
+        {
+          "denominator": 2,
+          "label": "unflagged misses",
+          "na": false,
+          "numerator": 0
+        }
+      ]
+    },
+    "states": 4,
+    "valid": true
+  },
+  "mode": "TEST",
+  "schema_version": "1"
+}
