@@ -51,3 +51,16 @@ PRs #11 (M2 Codex fixes) and #12 (M3) merged by the owner. Owner accepted the of
 2. Owner approved the wording "no-harm states" in the `evaluate` output (replaces the Oracle label word for harmless states, which the forbidden-wording scan rejects). Numbers are unchanged.
 3. Owner approved the changed-field name `contract_integrity` for a stored contract record whose recomputed hash, READS edges or stored text do not verify in the simulated-execution recheck (ADR-008 item 2).
 4. The M4 leftovers (final task status and two empty stderr captures) were committed separately as 91bba14. M5 estimate is now about 4.05 h; the M5 gate stays with the owner.
+# ADR-010 - M5 gate accepted; deferred findings listed; M6 GO (2026-12-07, owner approved)
+1. Owner accepted the M5 gate. PR #15 (feature/m5-cli -> dev) was merged by Antigravity on the owner's instruction: merge commit 27fd620 (checked with `gh pr view 15 --json state,mergeCommit,mergedAt`: state MERGED, mergedAt 2026-12-08T01:33:24Z, which is the evening of 2026-12-07 in US Eastern time; `dev` fast-forwarded to 27fd620). The M5 evidence stands as reported in docs/M5_REPORT.md. The narrowed claim of ADR-007 is unchanged.
+2. These review findings stay deferred as documented limitations (sources: results/m4/review_agy.md and results/m5/review_agy.md); they are to be listed in the README limitations:
+   - M5 finding 8 (contracts/evaluate.py): `int * coef + float` can raise OverflowError before the finiteness check. `Gateway.assess` already fails closed (REVIEW with an error); the case needs a value near the float limit.
+   - M5 finding 12 (tests): two M5 test files call `main(...)` in-process instead of in a subprocess; behavior is covered by subprocess evidence runs and test_m5_cli_demo.py.
+   - M4 finding 4 (assess.py): the gateway uses its own config and DETECTOR_VERSION, not the detector's.
+   - M4 finding 5 (assess.py): `unread=()` for a known procedure version with no contract.
+   - M4 finding 6 (io.py): PredicateError, ContractFormatError and ContractChainError escape instead of ContractIntegrityError on tampered records; still fail closed through the generic assess handler.
+   - M4 finding 7 (store.py, queries.py): `unread(contract_version_id=...)` is not scoped to the procedure version.
+   - M4 finding 9 (m4_replay.py): `permitted_safe` counts a None verdict; replay code, committed scores unchanged.
+   - M4 finding 12 (m4_authoring.py, id_resolution.json): the overload predicate text "safe iff capacity - load >= draw" overstates the predicate; committed provenance is not edited.
+   Also still open, not in the owner's list (docs/M5_REPORT.md section 11 and requirement A10 of the M5 spec): M4 finding 8 (demo.py `_guard` does not resolve symlinks). It is listed in the README with the others unless the owner says otherwise. M4 findings 1, 2, 10 and 11 were fixed in M5; M4 findings 3, 13, 14, 15 and 16 were fixed in M4.
+3. Owner authorized M6: README, clean install guide, packaging, and video script and preparation, strictly within the ADR-007 narrowed claim and without any new feature. The M6 gate, any PR from dev into main, the recording of the video and the Devpost submission belong to the owner. Deadline: code complete Thursday 2026-12-10, submission Friday 2026-12-11 9 PM ET (6 PM PST).
