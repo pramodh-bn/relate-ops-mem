@@ -108,10 +108,10 @@ Rules that apply to every task (AGENTS.md, ADR-007, ADR-010):
   - _Requirements: 4.9, 5.3, 12.1, 12.4, 12.6_
 
 - [ ] 12. Final checkpoint and independent review
-  - [-] 12.1 Run the final full suite (about 0.05 h of attention, 15 min background)
+  - [x] 12.1 Run the final full suite (about 0.05 h of attention, 15 min background)
     - Run the full suite; save to `results/m6/pytest_final.txt` with exit code and elapsed time (expected: 1646 plus the new M6 tests, no failure, skips with reasons); run the frozen check into `results/m6/frozen_check_final.txt`
     - _Requirements: 10.3, 10.4, 1.1_
-  - [ ] 12.2 Run the Antigravity read-only review (about 0.1 h of attention, 10 min waiting)
+  - [-] 12.2 Run the Antigravity read-only review (about 0.1 h of attention, 10 min waiting)
     - Run `agy -p "<review prompt>" --mode plan --print-timeout 1500s --output-format json` on the `feature/m6-release` diff against `dev`; the prompt names ADR-007, ADR-010, the requirements, the frozen paths, the deferred-findings list and the official rules, asks for claim drift, wrong commands, wrong numbers, install-guide gaps and packaging defects, and states that the reviewer may read files only and must not run any shell command
     - Keep the raw JSON locally under `.review_tmp/` (not committed); write `results/m6/review_agy.md` with conversation id, verdict, findings and proposed dispositions (host name redacted)
     - _Requirements: 12.2, 12.3_
