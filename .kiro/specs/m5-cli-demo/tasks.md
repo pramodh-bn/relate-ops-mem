@@ -144,13 +144,13 @@ Rules that apply to every task (AGENTS.md, ADR-007, ADR-008):
   - Save commands, exit codes and outputs under `results/m5/clean_clone/` (redact the host name and temporary paths as `<redacted>`); expected result: `demo` exit 0 with 13 matching runs over 9 Scenarios, `seed`, `check` and `inspect` exit 0; report the committed bundle size in bytes (sum of `git cat-file -s` over `git ls-files fixtures/m5/demo_bundle`) and the manifest SHA-256 in `results/m5/clean_clone/bundle_size.txt`
   - If any step fails because a file was not committed or a path was absolute, fix it, recommit and rerun; record each failure as a deviation
   - _Requirements: 12.7, 13.4, 13.9, 3.4_
-- [-] 14. Write the M5 report (about 0.25 h)
+- [x] 14. Write the M5 report (about 0.25 h)
   - Write `docs/M5_REPORT.md` with the content of Requirement 12.3: status and advisory recommendation; environment; commands, exit codes and elapsed times; commits; files created or changed; test counts; demo result (13 runs, 9 Scenarios); the `evaluate` output; the Property 9 rewrite and its negative check; the Demo_Bundle (files, sizes, committed size, manifest hash) and the clean-clone result; the deferred review findings (4, 5, 6, 7, 8, 9, 12) as not addressed; deviations with date, reason and impact (the bundle copies of detector-visible `fixtures/m1` files, `scenarios.json` unchanged, the `path_map` option in `gateway/demo.py`); limitations (the bundle is a copy verified against `fixtures/m1` only where that directory exists, the oracle-law limitation of M4, synthetic evidence, Windows only, TEST mode only, no console script); wall-clock time against the 4.05 h estimate
   - Add one line to `docs/JOURNAL.md` (the ADR-009 and journal lines for the Owner decisions of 2026-12-07 were already added with this spec update); keep all wording inside the ADR-007 narrowed claim; do not edit PREREG, EXPERIMENT_PROTOCOL, M3 or M4 results
   - _Requirements: 12.3, 12.4, 12.6_
 
 - [ ] 15. Final checkpoint and independent review (about 0.3 h of attention, about 25 min waiting)
-  - [~] 15.1 Run the final full suite
+  - [-] 15.1 Run the final full suite
     - Run the full suite; save to `results/m5/pytest_final.txt` with exit code and elapsed time; run the frozen check; rerun the clean-clone check of task 13 on the final commit into `results/m5/clean_clone_final/`
     - _Requirements: 11.8, 1.7_
   - [~] 15.2 Run the Antigravity read-only review
