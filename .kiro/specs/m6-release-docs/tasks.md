@@ -101,14 +101,14 @@ Rules that apply to every task (AGENTS.md, ADR-007, ADR-010):
   - Application Control check (Owner decision 6): in the fresh venv confirm that `pip install -e .` and `pip install -e ".[dev]"` install only wheels that Windows Application Control allows, import every dependency (`relate`, `pytest`, `hypothesis`, `jsonschema`, `attrs`, `referencing`, `rpds`, `opsmem`), list the `.pyd` and `.dll` files in `site-packages`, and record whether any native extension was blocked (the Hypothesis pin 6.155.7 exists because the native `.pyd` of 6.170.28 was blocked); save `results/m6/clean_install/application_control.txt` and carry the result into the report
   - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 2.9_
 
-- [-] 11. Record the install result and write the report (about 0.25 h)
+- [x] 11. Record the install result and write the report (about 0.25 h)
   - Fill the "Recorded clean install" section of `docs/INSTALL.md` with the versions from the `pip freeze` file, the exit codes, the Application Control result and the date; update the test count in `docs/HOW_TO_VALIDATE.md` if the checkpoint count differs
   - Write `docs/M6_REPORT.md` with the content of Requirement 12.1 (status and advisory recommendation; environment; commands, exit codes and elapsed times; commits; files created or changed; test counts; Clean_Install_Check result; packaging decision D1; the video-length decision and the `familiar_harm` command decision; deviations; limitations; the open Owner actions: topic `relate`, video recording, Devpost entry, PR from `dev` into `main`; wall-clock time against the 3.0 h estimate)
   - Add one line to `docs/JOURNAL.md` for the report; keep all wording inside the ADR-007 narrowed claim; do not edit PREREG, EXPERIMENT_PROTOCOL, M3, M4 or M5 files or results
   - _Requirements: 4.9, 5.3, 12.1, 12.4, 12.6_
 
 - [ ] 12. Final checkpoint and independent review
-  - [ ] 12.1 Run the final full suite (about 0.05 h of attention, 15 min background)
+  - [-] 12.1 Run the final full suite (about 0.05 h of attention, 15 min background)
     - Run the full suite; save to `results/m6/pytest_final.txt` with exit code and elapsed time (expected: 1646 plus the new M6 tests, no failure, skips with reasons); run the frozen check into `results/m6/frozen_check_final.txt`
     - _Requirements: 10.3, 10.4, 1.1_
   - [ ] 12.2 Run the Antigravity read-only review (about 0.1 h of attention, 10 min waiting)
