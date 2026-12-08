@@ -1,5 +1,10 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "6.2 Write tests for the framework (about 0.1 h)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796687002859
+    }
+  },
   "executionHistory": {
     "1. Preflight and scaffolding (about 0.1 h)": [
       {
@@ -113,6 +118,11 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796685734516
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686503392
       }
     ],
     "5.1 Write the build script and build the bundle (about 0.15 h)": [
@@ -120,6 +130,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684336063
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686503919
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686565361
       }
     ],
     "5.2 Add the path mapping to the demo runner and the bundle verification (about 0.1 h)": [
@@ -127,6 +147,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684336155
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686565856
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686647447
       }
     ],
     "5.3 Write tests for the bundle (about 0.1 h)": [
@@ -134,6 +164,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684336248
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686650508
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686766661
       }
     ],
     "6.1 Implement the package skeleton, entry point and shared code (about 0.2 h)": [
@@ -141,6 +181,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684336476
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686651080
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686767362
       }
     ],
     "6.2 Write tests for the framework (about 0.1 h)": [
@@ -148,6 +198,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684336603
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686902395
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687014149
       }
     ],
     "7.1 Implement `cli/cmd_demo.py` (about 0.15 h)": [
@@ -155,6 +215,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684336718
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686773262
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686889355
       }
     ],
     "7.2 Write integration tests for `demo` (about 0.1 h)": [
@@ -162,6 +232,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684336841
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687017575
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687203133
       }
     ],
     "8.1 Implement `cli/cmd_evaluate.py` (about 0.15 h)": [
@@ -169,6 +249,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684336956
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686773446
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686890842
       }
     ],
     "8.2 Write tests for `evaluate` (about 0.15 h)": [
@@ -176,6 +266,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684337089
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687018601
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687203793
       }
     ],
     "9.1 Implement `cli/cmd_seed.py` (about 0.15 h)": [
@@ -183,6 +283,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684337462
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686773839
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686891365
       }
     ],
     "9.2 Implement `cli/cmd_check.py` (about 0.15 h)": [
@@ -190,6 +300,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684337623
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686775344
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686892863
       }
     ],
     "9.3 Implement `cli/cmd_inspect.py` (about 0.15 h)": [
@@ -197,6 +317,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684337796
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686775984
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686893211
       }
     ],
     "9.4 Write tests for the store commands (about 0.15 h)": [
@@ -204,6 +334,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684337980
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687019218
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687202137
       }
     ],
     "10.1 Extend the static isolation tests to the CLI package (about 0.1 h)": [
@@ -211,6 +351,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684338151
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687207067
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687301934
       }
     ],
     "10.2 Write the claim and wording tests (about 0.1 h)": [
@@ -218,6 +368,16 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684338380
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687207645
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687302483
       }
     ],
     "11. Checkpoint 2 - Ensure all tests pass and commit the CLI (about 0.1 h of attention, 9 min background)": [
@@ -225,6 +385,11 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796684338637
+      },
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687305160
       }
     ],
     "12. Evidence runs (about 0.1 h)": [
@@ -288,6 +453,48 @@
         "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
         "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
         "timestamp": 1796685733957
+      }
+    ],
+    "5. Self-contained demo bundle (about 0.35 h)": [
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796686766772
+      }
+    ],
+    "6. CLI framework (about 0.3 h)": [
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687014214
+      }
+    ],
+    "9. The `seed`, `check` and `inspect` subcommands (about 0.6 h)": [
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687202319
+      }
+    ],
+    "7. The `demo` subcommand (about 0.25 h)": [
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687203278
+      }
+    ],
+    "8. The `evaluate` subcommand (about 0.3 h)": [
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687203956
+      }
+    ],
+    "10. Isolation and claim tests (about 0.2 h)": [
+      {
+        "executionId": "c22b0e22-2893-4a53-a93c-7f0803b40b90",
+        "chatSessionId": "sess_0a28fc17-4935-42f4-87d3-9f0ac03af4f3",
+        "timestamp": 1796687302598
       }
     ]
   }

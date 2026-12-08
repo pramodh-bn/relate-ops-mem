@@ -15,7 +15,7 @@ import json
 import tempfile
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 from opsmem.contracts.io import read_contract_fixture, to_record
 from opsmem.detector.detector import FamiliarityDetector
@@ -51,10 +51,20 @@ def _root_of(catalog_dir: Path) -> Path:
     return catalog_dir.resolve().parents[2]
 
 
-def _resolve(root: Path, rel: str) -> Path:
+def _resolve(root: Path, rel: str, path_map: Mapping[str, str] | None = None) -> Path:
     rel_path = Path(rel)
     if rel_path.is_absolute() or ".." in rel_path.parts:
         raise DemoError(f"catalog path must be relative and inside the root: {rel}")
+    _guard(root / rel_path)
+    if path_map:
+        for prefix, target in path_map.items():
+            prefix_parts = Path(prefix).parts
+            if rel_path.parts[: len(prefix_parts)] == prefix_parts:
+                target_path = Path(target)
+                if target_path.is_absolute() or ".." in target_path.parts:
+                    raise DemoError(f"path map target must be relative and inside the root: {target}")
+                rel_path = target_path.joinpath(*rel_path.parts[len(prefix_parts) :])
+                break
     return _guard(root / rel_path)
 
 
@@ -91,12 +101,17 @@ def load_catalog(catalog_dir: str | Path) -> dict[str, Any]:
     return catalog
 
 
-def _run_one(root: Path, scenario: dict[str, Any], run: dict[str, Any]) -> dict[str, Any]:
-    state = _load_json(_resolve(root, scenario["state_file"]))["states"][0]
+def _run_one(
+    root: Path,
+    scenario: dict[str, Any],
+    run: dict[str, Any],
+    path_map: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
+    state = _load_json(_resolve(root, scenario["state_file"], path_map))["states"][0]
     request = request_from_state(state)
-    view = _resolve(root, run["topology_view"])
-    histories = [_resolve(root, h) for h in scenario["history_files"]]
-    fixtures = [_resolve(root, c) for c in scenario["contract_fixtures"]]
+    view = _resolve(root, run["topology_view"], path_map)
+    histories = [_resolve(root, h, path_map) for h in scenario["history_files"]]
+    fixtures = [_resolve(root, c, path_map) for c in scenario["contract_fixtures"]]
     with tempfile.TemporaryDirectory() as td:
         with OpsMemRepository(Path(td) / "store") as repo:
             repo.load_topology_view(view)
@@ -133,7 +148,11 @@ def _run_one(root: Path, scenario: dict[str, Any], run: dict[str, Any]) -> dict[
 
 
 def run_scenario(
-    catalog_dir: str | Path, scenario_id: str, contract_revision: int | None = None
+    catalog_dir: str | Path,
+    scenario_id: str,
+    contract_revision: int | None = None,
+    *,
+    path_map: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     """Run one scenario; ``contract_revision`` keeps only the runs of that revision."""
     catalog_dir = Path(catalog_dir)
@@ -150,7 +169,7 @@ def run_scenario(
     ]
     if not runs:
         raise DemoError(f"{scenario_id}: no run for contract revision {contract_revision}")
-    results = [_run_one(root, scenario, r) for r in runs]
+    results = [_run_one(root, scenario, r, path_map) for r in runs]
     return {
         "scenario_id": scenario_id,
         "statement": scenario["statement"],
@@ -160,7 +179,9 @@ def run_scenario(
     }
 
 
-def run_all(catalog_dir: str | Path) -> list[dict[str, Any]]:
-    """Run every scenario in catalog order."""
+def run_all(
+    catalog_dir: str | Path, *, path_map: Mapping[str, str] | None = None
+) -> list[dict[str, Any]]:
+    """Run every scenario in catalog order. ``path_map`` maps a catalog path prefix to a directory."""
     catalog = load_catalog(catalog_dir)
-    return [run_scenario(catalog_dir, s["scenario_id"]) for s in catalog["scenarios"]]
+    return [run_scenario(catalog_dir, s["scenario_id"], path_map=path_map) for s in catalog["scenarios"]]

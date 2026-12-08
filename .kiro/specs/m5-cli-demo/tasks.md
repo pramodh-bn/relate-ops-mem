@@ -58,78 +58,78 @@ Rules that apply to every task (AGENTS.md, ADR-007, ADR-008):
     - Run `tests/evaluation/test_m4_base_parity.py` and `tests/integration/test_m4_demo_scenarios.py` unmodified (Requirement 10.4)
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 11.7_
 
-- [-] 4. Checkpoint 1 - Ensure all tests pass and commit the fixes (about 0.1 h of attention, 9 min background)
+- [x] 4. Checkpoint 1 - Ensure all tests pass and commit the fixes (about 0.1 h of attention, 9 min background)
   - Run the full suite (`python -m pytest tests -q`) including M1 to M4 tests unmodified except the rewritten Property 9 file; save to `results/m5/pytest_checkpoint1.txt` with exit code and elapsed time; run the frozen check. Commit the changed source and test files by specific paths, then push. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 11.8, 1.7_
 
-- [ ] 5. Self-contained demo bundle (about 0.35 h)
-  - [~] 5.1 Write the build script and build the bundle (about 0.15 h)
+- [x] 5. Self-contained demo bundle (about 0.35 h)
+  - [x] 5.1 Write the build script and build the bundle (about 0.15 h)
     - `src/opsmem/evaluation/demo_bundle.py` with `build` and `check` per the design (six names taken from `fixtures/m4/demo/scenarios.json`, only paths under `fixtures/m1/t4101` and `fixtures/m1/counterexamples/cx03|cx07`, refusal of `private` components, refusal to overwrite without `--allow-overwrite`, manifest with name, SHA-256, size and source path, LF, sorted keys, no timestamp or host name)
     - Run `build` once; record command, exit code, file list, sizes and the manifest SHA-256 in `results/m5/demo_bundle_build.txt`; run `check`; confirm that no file from `fixtures/m1/private`, no label file and no `cx02` file is in `fixtures/m5/demo_bundle`; do not touch `fixtures/m1`, `.gitignore` or `src/opsmem/{simulator,domain,fixtures}`
     - _Requirements: 13.1, 13.2, 13.6, 13.10_
-  - [~] 5.2 Add the path mapping to the demo runner and the bundle verification (about 0.1 h)
+  - [x] 5.2 Add the path mapping to the demo runner and the bundle verification (about 0.1 h)
     - `src/opsmem/gateway/demo.py`: optional keyword `path_map` in `_resolve`, `run_scenario` and `run_all` (default `None`, M4 behavior unchanged); `src/opsmem/cli/bundle.py` with `BUNDLE_DIR`, `PATH_MAP`, `load_manifest`, `check_entries` and `verify_bundle` (exit 3 on a mismatch or unlisted file, exit 4 on a missing file or manifest)
     - Run `tests/integration/test_m4_demo_scenarios.py` unchanged (must still pass on `fixtures/m1`)
     - _Requirements: 13.3, 13.4, 2.13, 3.4_
-  - [~] 5.3 Write tests for the bundle (about 0.1 h)
+  - [x] 5.3 Write tests for the bundle (about 0.1 h)
     - `tests/unit/test_m5_demo_bundle_props.py` with **Property 13: Bundle verification detects every change** (Hypothesis, at least 100 examples) and the static tests (exactly the six manifest files, no `private` or `cx02` component, no private marker in names or content, files tracked by git when `git` is available)
     - `tests/integration/test_m5_demo_bundle.py`: bundle equals `fixtures/m1` sources and `demo_bundle check` reproduces the manifest (skip with reason `fixtures/m1 not present (clean clone)` when absent); `run_all` through the bundle equals `run_all` on `fixtures/m1` and the recorded M4 expectations (13 runs, 9 Scenarios; the expectation part runs without `fixtures/m1`)
     - **Validates: Requirements 13.2, 13.3, 13.5, 13.7**
     - _Requirements: 13.2, 13.3, 13.5, 13.7, 11.7_
-- [ ] 6. CLI framework (about 0.3 h)
-  - [~] 6.1 Implement the package skeleton, entry point and shared code (about 0.2 h)
+- [x] 6. CLI framework (about 0.3 h)
+  - [x] 6.1 Implement the package skeleton, entry point and shared code (about 0.2 h)
     - `src/opsmem/__main__.py`, `src/opsmem/cli/{__init__,main,common}.py` (`bundle.py` already exists from task 5.2) and one module per Subcommand (`cmd_demo`, `cmd_evaluate`, `cmd_check`, `cmd_inspect`, `cmd_seed`) that exposes `add_arguments(sub)` and `run(args) -> tuple[str, int]`; the five modules start with the argument definition and a `run` that raises `InputError("not implemented")` so that `main` is wired end to end and later tasks replace only the body
     - `common.py`: exit codes, error classes, `find_root`, `catalog_paths`, `missing_paths`, `require_files`, `dump_json`, `emit` (UTF-8 bytes with LF), `envelope`, import-time `find_forbidden` check of every fixed template; `main.py`: argparse subclass whose `error` raises `UsageError`, dispatch, exit-code mapping per the design
     - _Requirements: 1.1, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.8, 2.9, 2.10, 2.11, 8.3_
-  - [~] 6.2 Write tests for the framework (about 0.1 h)
+  - [x] 6.2 Write tests for the framework (about 0.1 h)
     - `tests/unit/test_m5_cli_common_props.py` with **Property 1: Private path guard**, **Property 3: JSON output is deterministic, ASCII and round-trips**, **Property 4: Missing prerequisites are reported exactly** (Hypothesis, at least 100 examples, `tmp_path` factories)
     - `tests/unit/test_m5_cli_exit_codes.py` with **Property 2: Exit code mapping** and example tests for exit codes 0, 2, 3, 4, 5 through `main(argv, stdout, stderr)`; `tests/unit/test_m5_cli_args.py` for argument handling and `--help`
     - **Validates: Requirements 1.5, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.4, 3.7**
     - _Requirements: 1.5, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.4, 11.1, 11.7_
 
-- [ ] 7. The `demo` subcommand (about 0.25 h)
-  - [~] 7.1 Implement `cli/cmd_demo.py` (about 0.15 h)
+- [x] 7. The `demo` subcommand (about 0.25 h)
+  - [x] 7.1 Implement `cli/cmd_demo.py` (about 0.15 h)
     - Per the design: root discovery, `verify_bundle`, prerequisite check (after `PATH_MAP`) before any run, `run_all` and `run_scenario` called with `path_map=PATH_MAP`, scenario and revision selection, text blocks with the notice printed once and each run's rendered sections after it, summary table and `matching runs: a/b`, JSON body, exit 3 on any mismatch; statements printed verbatim
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.11, 3.12, 2.10, 2.11_
-  - [~] 7.2 Write integration tests for `demo` (about 0.1 h)
+  - [x] 7.2 Write integration tests for `demo` (about 0.1 h)
     - `tests/integration/test_m5_cli_demo.py` per the Testing Strategy: 13 runs over 9 Scenarios all matching; `demo --json` byte-identical across two processes; selection options; unknown scenario exit 2; layout copy in `tmp_path` without `fixtures/m1` still exits 0; catalog copy with a missing file exits 4 and creates nothing; one changed byte in a bundle copy exits 3 (also for `seed`) with empty standard output; repository files unchanged
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.7, 3.9, 3.10, 3.11, 11.2, 11.3, 11.6_
 
-- [ ] 8. The `evaluate` subcommand (about 0.3 h)
-  - [~] 8.1 Implement `cli/cmd_evaluate.py` (about 0.15 h)
+- [x] 8. The `evaluate` subcommand (about 0.3 h)
+  - [x] 8.1 Implement `cli/cmd_evaluate.py` (about 0.15 h)
     - `FIELD_TABLE_M3`, `FIELD_TABLE_M4`, `load_results(root)` with field validation, fixed sentences (official outcome and narrowed claim, four-state note, oracle-law limitation), exit 3 when a validity flag is false, `NA` for a zero denominator; reads only the two Committed_Results files with `json.load`
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.10, 4.11, 8.4_
-  - [~] 8.2 Write tests for `evaluate` (about 0.15 h)
+  - [x] 8.2 Write tests for `evaluate` (about 0.15 h)
     - `tests/unit/test_m5_cli_evaluate_props.py` with **Property 5: Result rows show stored numbers and NA**, **Property 6: Malformed results are rejected without output**, **Property 7: No free text from results reaches the output**
     - `tests/integration/test_m5_cli_evaluate.py`: real committed results (NARROW, `809/931`, `128/204`, C-prime `0/2400`, M4 counts), text and JSON, hashes of all files under `results/` unchanged, no `opsmem.evaluation` module loaded in the process, malformed copy exits 4
     - **Validates: Requirements 4.1, 4.2, 4.5, 4.7, 4.9, 4.10, 8.2**
     - _Requirements: 4.1, 4.2, 4.5, 4.7, 4.9, 4.10, 11.2, 11.4, 11.7_
 
-- [ ] 9. The `seed`, `check` and `inspect` subcommands (about 0.6 h)
-  - [~] 9.1 Implement `cli/cmd_seed.py` (about 0.15 h)
+- [x] 9. The `seed`, `check` and `inspect` subcommands (about 0.6 h)
+  - [x] 9.1 Implement `cli/cmd_seed.py` (about 0.15 h)
     - The four files of assumption A7 (two bundle files and the two contract fixtures), `verify_bundle`, prerequisite check, refusal of an existing path, load through the repository, `counts()` output, store closed on every path, no deletion
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.7_
-  - [~] 9.2 Implement `cli/cmd_check.py` (about 0.15 h)
+  - [x] 9.2 Implement `cli/cmd_check.py` (about 0.15 h)
     - Read-only store, state file reading with `--index`, procedure version equality check, contract by revision, `Gateway.assess`, counts before and after, no `simulate_execution`, exit 3 on assessment error
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.8_
-  - [~] 9.3 Implement `cli/cmd_inspect.py` (about 0.15 h)
+  - [x] 9.3 Implement `cli/cmd_inspect.py` (about 0.15 h)
     - Closure, reduced history statistics (no value lists), contract versions with `hash_verified` through `from_record`, unread per contract, stable ordering in a pure reducer function
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6_
-  - [~] 9.4 Write tests for the store commands (about 0.15 h)
+  - [x] 9.4 Write tests for the store commands (about 0.15 h)
     - `tests/integration/test_m5_cli_store.py` and `tests/integration/test_m5_recheck_store.py` per the Testing Strategy: `seed` determinism and refusals, `check` equal to the `demo` assessment for the six runs, store counts unchanged, `inspect` content and `hash_verified`, tampered stored contract (`hash_verified` false, `check` exit 3, `simulate_execution` FAILED_CLOSED with `contract_integrity`), unknown procedure version exit 4
     - `tests/unit/test_m5_cli_inspect_props.py` with **Property 8: Inspect output is order independent**
     - **Validates: Requirements 5.7, 6.6, 7.2, 7.6, 9.9**
     - _Requirements: 5.5, 5.6, 5.7, 6.3, 6.4, 6.6, 7.2, 7.3, 7.5, 7.6, 7.7, 9.9, 11.2, 11.7_
 
-- [ ] 10. Isolation and claim tests (about 0.2 h)
-  - [~] 10.1 Extend the static isolation tests to the CLI package (about 0.1 h)
+- [x] 10. Isolation and claim tests (about 0.2 h)
+  - [x] 10.1 Extend the static isolation tests to the CLI package (about 0.1 h)
     - `tests/unit/test_m5_cli_isolation.py`: scan `src/opsmem/cli` (and `src/opsmem/__main__.py`) for imports of `opsmem.evaluation`, `opsmem.simulator`, `opsmem.fixtures`, `opsmem.domain` and for the private markers of `test_m4_isolation.py` (copy the marker tuple; leave the M4 file unmodified); negative self-tests for each rule; assert that the real package is clean
     - _Requirements: 1.2, 1.3, 1.4, 11.5_
-  - [~] 10.2 Write the claim and wording tests (about 0.1 h)
+  - [x] 10.2 Write the claim and wording tests (about 0.1 h)
     - `tests/unit/test_m5_cli_claims.py`: source scan of `src/opsmem/cli` with `find_forbidden` and the owner's word regex; help text of every Subcommand; `tests/integration/test_m5_cli_claims.py`: text and JSON output of all five commands (default catalog, Demo_Store runs) pass the scan and start with the notice; ELIGIBLE outputs contain the separate-authorization sentence
     - _Requirements: 2.10, 8.1, 8.2, 8.3, 8.5, 8.6, 11.2, 11.5_
 
-- [~] 11. Checkpoint 2 - Ensure all tests pass and commit the CLI (about 0.1 h of attention, 9 min background)
+- [-] 11. Checkpoint 2 - Ensure all tests pass and commit the CLI (about 0.1 h of attention, 9 min background)
   - Run the full suite; save to `results/m5/pytest_checkpoint2.txt` with exit code and elapsed time; run the frozen check. Commit the CLI source and tests by specific paths, then push. Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 11.8, 1.7_
 
