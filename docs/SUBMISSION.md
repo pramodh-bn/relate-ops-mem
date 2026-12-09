@@ -1,17 +1,18 @@
-# OpsMem submission text (draft for the Devpost entry)
+# OpsMem submission text for the Devpost entry
 
-Draft by the agent. The Owner pastes it into the Devpost form, records the video and submits.
-
-Note for the Owner: the links in this file use `blob/main/`, because the submission points at `main` after you merge `dev` into `main`. Until that merge, `main` does not contain the M6 files (for example `docs/INSTALL.md`), so those links return 404 until then.
 All wording stays inside the narrowed claim of ADR-007.
 
 ## Title
 
-OpsMem: advisory procedure familiarity from connected history in Relate
+OpsMem: ask the past before you run a fix
 
 ## Description (at most 120 words)
 
-OpsMem is an advisory second look before an operational procedure runs. It loads a synthetic equipment graph and execution history into an embedded Relate store, follows dependencies to properties that a contract never reads, and compares the current state with past successful runs of the exact procedure version. A human-written contract revision can then be tested in a sandbox. In this synthetic setting it flags 809 of 931 harmful states, at a high review burden. OpsMem is advisory procedure-specific familiarity, not safety certification and not authorization. It needs no key, network, hardware or LLM: run `python -m opsmem demo`.
+At 3 AM, an on-call engineer's checklist says a restart looks fine. OpsMem asks the past first. It keeps every past run of a fix, and how the machines connect, in an embedded Relate graph. Before the fix runs, it follows the dependencies to properties the checklist never reads and compares today with earlier successful runs of the exact same procedure. If today looks new, it asks for a second look, and a team rule can reject with the reason. In this synthetic setting it flagged 809 of 931 harmful states, missed 24 that looked familiar, and warned on 128 of 204 harmless ones. Advisory only: a person decides. Run `python -m opsmem demo`; no key, network or LLM.
+
+## Demo video story
+
+Maya, a fictional on-call engineer, is paged at 3:07 AM: node c01 is down. Her checklist is green and her teammate says to restart it. OpsMem, the narrator, remembers the 41 earlier runs of that restart in the Relate graph and follows the chain c01 → c05 → power supply psu02. Tonight the supply carries 90 W, outside every good run (15 to 82 W), so OpsMem asks for a second look. A teammate's rule (keep 45 W spare) then rejects the restart: only 10 W are spare. The video also shows the honest limits: a harmful case that looks familiar gets past memory and only the rule catches it, and a harmless new case still raises a false alarm. Every product screen in the video is real CLI output.
 
 ## Long description
 
@@ -54,7 +55,9 @@ No LLM, key, network call or paid service is used at run time.
 
 ## AI tools used
 
-Kiro, Codex and Antigravity. Kiro was the primary writer of the code and documents. Codex ran independent reviews of milestones M1 and M2. Antigravity ran read-only reviews of milestones M3 to M5. The runtime uses no AI tool.
+Kiro, Codex and Antigravity. Kiro was the primary writer of the code and documents. Codex ran independent reviews of milestones M1 and M2, of the dev branch before M6 and of the M6 pull request. Antigravity ran read-only reviews of milestones M3 to M5 and merged pull requests on the owner's instruction. The runtime uses no AI tool.
+
+Demo video: the visuals, animation, music and edit were generated with AI assistance (Kiro, with storyboard reviews by Kiro sub-agents and an alternative cut by Antigravity). The story and creative direction are the author's. The narration is the author's own voice. Every product screen in the video is real CLI output captured from the repository.
 
 ## Reuse statement
 
@@ -77,12 +80,11 @@ Limitations in short:
 
 The agent does none of these. Rule sources refer to https://relate.devpost.com/rules.
 
-- [ ] Add the GitHub topic `relate` and keep the repository public: `gh repo edit pramodh-bn/relate-ops-mem --add-topic relate`. Source: rules section 3 (public repository with the topic).
-- [ ] Record, edit and upload a video of at most 2 minutes, publicly visible without login, using `docs/VIDEO_SCRIPT.md`. The Owner films it. Source: rules section 4 (video up to 2 minutes).
+- [x] Add the GitHub topic `relate` and keep the repository public. Done: the repository is public with the topic `relate`. Source: rules section 3 (public repository with the topic).
+- [ ] Watch the final video once, then upload it (at most 2 minutes, publicly visible without login) and paste its link into the form. Source: rules section 4 (video up to 2 minutes).
 - [ ] Check that the setup instructions let a judge install and run the project (`docs/INSTALL.md`, README quick start). Source: rules section 3.
 - [ ] Paste the title, description, long description, Relate capabilities, third-party tools and AI tools from this file into the Devpost form. Source: rules sections 3 and 4 (disclosure of Product capabilities, third-party tools and AI tools).
 - [ ] Submit before 9 PM ET (6 PM PST) on Friday 2026-12-11. Source: rules, contest period (Friday, December 11, 2026, 6:00 PM PST).
-- [ ] Decide on the pull request from `dev` into `main` (Owner decision, no rule source).
 
 The license is decided: MIT, see `LICENSE`. It is not an open action.
 
