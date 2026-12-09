@@ -8,7 +8,7 @@ OpsMem: ask the past before you run a fix
 
 ## Description (at most 120 words)
 
-At 3 AM, an on-call engineer's checklist says a restart looks fine. OpsMem asks the past first. It keeps every past run of a fix, and how the machines connect, in an embedded Relate graph. Before the fix runs, it follows the dependencies to properties the checklist never reads and compares today with earlier successful runs of the exact same procedure. If today looks new, it asks for a second look, and a team rule can reject with the reason. In this synthetic setting it flagged 809 of 931 harmful states, missed 24 that looked familiar, and warned on 128 of 204 harmless ones. Advisory only: a person decides. Run `python -m opsmem demo`; no key, network or LLM.
+At 3 AM, an on-call engineer's checklist says a restart looks fine. OpsMem asks the past first. It keeps every past run of a fix, and how the machines connect, in an embedded Relate graph. Before the fix runs, it follows dependencies to properties the checklist never reads and compares today with earlier successful runs of the same procedure. If today looks new, it asks for a second look; a team rule can reject with the reason. In this synthetic test it flagged 809 of 931 harmful states, missed 24 that looked familiar, and warned on 128 of 204 harmless drift states. Advisory only: a person decides. Run `python -m opsmem demo`.
 
 ## Demo video story
 
@@ -70,7 +70,7 @@ Narrowed claim (ADR-007, verbatim): in this synthetic setting, connected history
 Limitations in short:
 
 - Synthetic evaluation only; no real system was examined. No significance claim.
-- High review burden: 128 of 204 no-harm drift states receive a warning.
+- High review burden: 128 of 204 no-harm drift states receive a warning (239 of all 498 no-harm contract-VALID states, counting 111 of 294 history states).
 - Tested on native Windows with Python 3.12.10 only. TEST mode only.
 - The M4 refinement encodes the oracle's own law. `familiar_harm` is a stated limitation: revision 1 returns ELIGIBLE for that state and only revision 2 rejects it.
 - Deferred review findings, listed in the README: M5 finding 8 (possible OverflowError in `contracts/evaluate.py` near the float limit, the gateway still fails closed); M5 finding 12 (two test files call `main` in-process); M4 finding 4 (gateway has its own config and detector version); M4 finding 5 (`unread=()` for a version with no contract); M4 finding 6 (some tampered-record errors surface as other exception types, still failing closed); M4 finding 7 (`unread(contract_version_id=...)` not scoped to the procedure version); M4 finding 9 (replay counts a None verdict as permitted); M4 finding 12 (predicate text in provenance overstates the predicate).
@@ -84,6 +84,7 @@ The agent does none of these. Rule sources refer to https://relate.devpost.com/r
 - [ ] Watch the final video once, then upload it (at most 2 minutes, publicly visible without login) and paste its link into the form. Source: rules section 4 (video up to 2 minutes).
 - [ ] Check that the setup instructions let a judge install and run the project (`docs/INSTALL.md`, README quick start). Source: rules section 3.
 - [ ] Paste the title, description, long description, Relate capabilities, third-party tools and AI tools from this file into the Devpost form. Source: rules sections 3 and 4 (disclosure of Product capabilities, third-party tools and AI tools).
+- [ ] Merge this text into `main` (`dev` → `main` pull request) so the repository shows the final version (Owner decision, no rule source).
 - [ ] Submit before 9 PM ET (6 PM PST) on Friday 2026-12-11. Source: rules, contest period (Friday, December 11, 2026, 6:00 PM PST).
 
 The license is decided: MIT, see `LICENSE`. It is not an open action.
