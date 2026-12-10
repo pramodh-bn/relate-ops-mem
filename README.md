@@ -268,7 +268,7 @@ The claim and command checks for the documents run in seconds: `python -m pytest
 
 ## AI use and reuse
 
-The code, tests and documents were written with AI coding tools: Kiro (primary writer), Codex (independent reviews of M1 and M2 and of the dev branch before M6) and Antigravity (read-only reviews of M3 to M5). The owner approves each milestone. The demo video's visuals, animation, music and edit were generated with AI assistance (Kiro); the narration is the author's own voice, and every product screen in it is real CLI output. The runtime itself uses no LLM, no key and no network. No earlier code is reused: the project started on 2026-12-03, after the contest start of 2026-11-11. Third-party packages: `relate-db` (runtime); `pytest`, `hypothesis` and `jsonschema` (development).
+The code, tests and documents were written with AI coding tools: Kiro (primary writer), Codex (independent reviews of M1 and M2 and of the dev branch before M6) and Antigravity (read-only reviews of M3 to M5). The owner approves each milestone. Codex also reviewed the M6 pull request, and Antigravity merged pull requests on the owner's instruction. Demo video: the visuals, animation, music and edit were generated with AI assistance (Kiro, with storyboard reviews by Kiro sub-agents and an alternative cut by Antigravity); the story and creative direction are the author's, the narration is the author's own voice, and every product screen in it is real CLI output. The runtime itself uses no LLM, no key and no network. No earlier code is reused: the project started on 2026-12-03, after the contest start of 2026-11-11. Third-party packages: `relate-db` (runtime); `pytest`, `hypothesis` and `jsonschema` (development).
 
 ## Project history
 
